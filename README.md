@@ -8,10 +8,10 @@ This project automatically fetches official daily NAVs from AMFI, Total Expense 
 
 ## 📁 Generated Datasets & Files
 
-All data files are stored in the [data/](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data) directory:
+All data files are stored in the [data/](file:///home/gotham/Projects/MututalFundResearch/data) directory:
 
 ### 1. Master Multi-Sheet Excel Workbook
-* **[Indian_Equity_Mutual_Funds_Master.xlsx](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data/Indian_Equity_Mutual_Funds_Master.xlsx)**: A single comprehensive OpenXML Excel workbook containing 11 sheets/tabs:
+* **[Indian_Equity_Mutual_Funds_Master.xlsx](file:///home/gotham/Projects/MututalFundResearch/data/Indian_Equity_Mutual_Funds_Master.xlsx)**: A single comprehensive OpenXML Excel workbook containing 11 sheets/tabs:
   1. `All Equity Funds` (Master Sheet of all categories)
   2. `Large Cap`
   3. `Mid Cap`
@@ -26,20 +26,20 @@ All data files are stored in the [data/](file:///home/gotham/.gemini/antigravity
 
 ### 2. Category-Specific CSV Sheets
 Each category is also exported as an individual, clean CSV file, sorted with **"BEST" (Rank 1)** at the top:
-* **[all_equity_summary.csv](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data/all_equity_summary.csv)** (Complete Master CSV)
-* **[large_cap_summary.csv](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data/large_cap_summary.csv)** (34 Large Cap Funds)
-* **[mid_cap_summary.csv](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data/mid_cap_summary.csv)** (33 Mid Cap Funds)
-* **[small_cap_summary.csv](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data/small_cap_summary.csv)** (36 Small Cap Funds)
-* **[flexi_cap_summary.csv](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data/flexi_cap_summary.csv)** (46 Flexi Cap Funds)
-* **[multi_cap_summary.csv](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data/multi_cap_summary.csv)** (32 Multi Cap Funds)
-* **[large_mid_cap_summary.csv](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data/large_mid_cap_summary.csv)** (36 Large & Mid Cap Funds)
-* **[elss_summary.csv](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data/elss_summary.csv)** (38 ELSS Tax Saver Funds)
-* **[focused_fund_summary.csv](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data/focused_fund_summary.csv)** (28 Focused Funds)
-* **[value_contra_summary.csv](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data/value_contra_summary.csv)** (28 Value & Contra Funds)
-* **[dividend_yield_summary.csv](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data/dividend_yield_summary.csv)** (12 Dividend Yield Funds)
+* **[all_equity_summary.csv](file:///home/gotham/Projects/MututalFundResearch/data/all_equity_summary.csv)** (Complete Master CSV)
+* **[large_cap_summary.csv](file:///home/gotham/Projects/MututalFundResearch/data/large_cap_summary.csv)** (34 Large Cap Funds)
+* **[mid_cap_summary.csv](file:///home/gotham/Projects/MututalFundResearch/data/mid_cap_summary.csv)** (33 Mid Cap Funds)
+* **[small_cap_summary.csv](file:///home/gotham/Projects/MututalFundResearch/data/small_cap_summary.csv)** (36 Small Cap Funds)
+* **[flexi_cap_summary.csv](file:///home/gotham/Projects/MututalFundResearch/data/flexi_cap_summary.csv)** (46 Flexi Cap Funds)
+* **[multi_cap_summary.csv](file:///home/gotham/Projects/MututalFundResearch/data/multi_cap_summary.csv)** (32 Multi Cap Funds)
+* **[large_mid_cap_summary.csv](file:///home/gotham/Projects/MututalFundResearch/data/large_mid_cap_summary.csv)** (36 Large & Mid Cap Funds)
+* **[elss_summary.csv](file:///home/gotham/Projects/MututalFundResearch/data/elss_summary.csv)** (38 ELSS Tax Saver Funds)
+* **[focused_fund_summary.csv](file:///home/gotham/Projects/MututalFundResearch/data/focused_fund_summary.csv)** (28 Focused Funds)
+* **[value_contra_summary.csv](file:///home/gotham/Projects/MututalFundResearch/data/value_contra_summary.csv)** (28 Value & Contra Funds)
+* **[dividend_yield_summary.csv](file:///home/gotham/Projects/MututalFundResearch/data/dividend_yield_summary.csv)** (12 Dividend Yield Funds)
 
 ### 3. Relational Database
-* **[mutual_funds.db](file:///home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/data/mutual_funds.db)**: SQLite database containing indexed scheme metadata, processed metrics, ratings, and daily historical NAV series.
+* **[mutual_funds.db](file:///home/gotham/Projects/MututalFundResearch/data/mutual_funds.db)**: SQLite database containing indexed scheme metadata, processed metrics, ratings, and daily historical NAV series.
 
 ---
 
@@ -177,6 +177,6 @@ To run the sync automatically every night on your local machine or server:
    ```
 2. Add the following cron entry (runs weekdays at 23:30 IST / 18:00 UTC):
    ```cron
-   30 23 * * 1-5 /home/gotham/.gemini/antigravity-ide/scratch/MututalFundResearch/scripts/daily_update.sh
+   30 23 * * 1-5 /home/gotham/Projects/MututalFundResearch/scripts/daily_update.sh
    ```
    *(Or if your system timezone is UTC, use `0 18 * * 1-5`).*

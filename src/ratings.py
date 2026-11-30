@@ -20,7 +20,7 @@ import time
 from typing import Dict, List, Optional, Tuple, Any
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (MutualFundResearchBot/2.0)"}
-ONE_FINANCE_EQUITY_URL = "https://onehub.1finance.co.in/scoring-ranking/mutual-funds/v2/schemes?type=Equity&page={page}&limit=100"
+ONE_FINANCE_EQUITY_URL = "https://onehub.1finance.co.in/scoring-ranking/mutual-funds/v2/schemes?type={inv_type}&page={page}&limit=100"
 MC_MAP_URL = "https://api.moneycontrol.com/swiftapi/v1/mutualfunds/getMcMfMapping?searchKey=ISIN&value={isin}&responseType=json"
 MC_PAGE_URL = "https://www.moneycontrol.com/mutual-funds/nav/{slug}"
 
@@ -111,32 +111,32 @@ VR_CRISIL_MEDALIST_MAP = {
 
 def fetch_all_equity_one_finance_data() -> Dict[str, Dict]:
     """
-    Fetches real-time scores, ranks, and live AUM for all equity categories across India.
-    Loops pages 1 to 6 to ingest all 560+ schemes.
+    Fetches real-time scores, ranks, and live AUM for all equity and hybrid categories across India.
     """
     isin_map = {}
-    for page in range(1, 8):
-        try:
-            url = ONE_FINANCE_EQUITY_URL.format(page=page)
-            req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                fund_list = data.get("data", {}).get("data", [])
-                if not fund_list:
-                    break
-                for f in fund_list:
-                    isin = f.get("isin")
-                    if isin:
-                        isin_map[isin] = {
-                            "one_f_score": f.get("one_f_score"),
-                            "category_rank": f.get("category_rank"),
-                            "live_aum": round(f.get("live_aum", 0.0), 2) if f.get("live_aum") else None,
-                            "raw_name": f.get("scheme_name"),
-                            "category": f.get("category"),
-                        }
-        except Exception as e:
-            print(f"[Warning] 1 Finance page {page} fetch failed: {e}")
-            break
+    for inv_type, max_pages in [("Equity", 8), ("Hybrid", 5)]:
+        for page in range(1, max_pages):
+            try:
+                url = ONE_FINANCE_EQUITY_URL.format(inv_type=inv_type, page=page)
+                req = urllib.request.Request(url, headers=HEADERS)
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                    fund_list = data.get("data", {}).get("data", [])
+                    if not fund_list:
+                        break
+                    for f in fund_list:
+                        isin = f.get("isin")
+                        if isin:
+                            isin_map[isin] = {
+                                "one_f_score": f.get("one_f_score"),
+                                "category_rank": f.get("category_rank"),
+                                "live_aum": round(f.get("live_aum", 0.0), 2) if f.get("live_aum") else None,
+                                "raw_name": f.get("scheme_name"),
+                                "category": f.get("category"),
+                            }
+            except Exception as e:
+                print(f"[Warning] 1 Finance {inv_type} page {page} fetch failed: {e}")
+                break
     return isin_map
 
 
@@ -169,48 +169,54 @@ def fetch_morningstar_rating_via_mc(isin: str) -> Optional[int]:
 
 
 def fetch_crisil_rankings(
-    inv_type: str = "Equity",
+    inv_type: str = "All",
     plan_name: str = "Direct Plan",
     cache_path: Optional[str] = None
 ) -> List[Dict[str, Any]]:
     """
     Fetches real-time official CRISIL Mutual Fund Rankings (CMFR) directly from
     CRISIL's research intelligence platform (intelligence.crisil.com).
-    Returns list of scheme rating objects from CRISIL's interactive dataset.
+    When inv_type is 'All', fetches and merges both Equity and Hybrid rankings.
     """
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if cache_path is None:
         cache_path = os.path.join(repo_root, "data", "crisil_rankings.json")
 
-    params = {
-        "invType": inv_type,
-        "limit": "1000",
-        "planName": plan_name,
-    }
-    url = f"{CRISIL_RANKING_URL}?{urllib.parse.urlencode(params)}"
-    print(f"[CRISIL] Fetching live CMFR rankings from intelligence.crisil.com ({inv_type} - {plan_name})...")
+    inv_types = ["Equity", "Hybrid"] if inv_type == "All" else [inv_type]
+    docs: List[Dict[str, Any]] = []
 
-    try:
-        req = urllib.request.Request(url, headers=CRISIL_HEADERS)
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            docs = data.get("docs", [])
-            if docs:
-                os.makedirs(os.path.dirname(cache_path), exist_ok=True)
-                with open(cache_path, "w", encoding="utf-8") as f:
-                    json.dump({
-                        "source": "intelligence.crisil.com",
-                        "inv_type": inv_type,
-                        "plan_name": plan_name,
-                        "total_funds": len(docs),
-                        "cpr_date": docs[0].get("cprDate") if docs else None,
-                        "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                        "docs": docs,
-                    }, f, indent=2)
-                print(f"[CRISIL] Successfully fetched {len(docs)} funds; cached to {cache_path}.")
-                return docs
-    except Exception as e:
-        print(f"[Warning] CRISIL live fetch failed: {e}. Attempting cache fallback...")
+    for itype in inv_types:
+        params = {
+            "invType": itype,
+            "limit": "1000",
+            "planName": plan_name,
+        }
+        url = f"{CRISIL_RANKING_URL}?{urllib.parse.urlencode(params)}"
+        print(f"[CRISIL] Fetching live CMFR rankings from intelligence.crisil.com ({itype} - {plan_name})...")
+        try:
+            req = urllib.request.Request(url, headers=CRISIL_HEADERS)
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                type_docs = data.get("docs", [])
+                if type_docs:
+                    docs.extend(type_docs)
+        except Exception as e:
+            print(f"[Warning] CRISIL live fetch failed for {itype}: {e}")
+
+    if docs:
+        os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+        with open(cache_path, "w", encoding="utf-8") as f:
+            json.dump({
+                "source": "intelligence.crisil.com",
+                "inv_type": inv_type,
+                "plan_name": plan_name,
+                "total_funds": len(docs),
+                "cpr_date": docs[0].get("cprDate") if docs else None,
+                "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "docs": docs,
+            }, f, indent=2)
+        print(f"[CRISIL] Successfully fetched {len(docs)} funds; cached to {cache_path}.")
+        return docs
 
     # Fallback to local cache if available
     if os.path.exists(cache_path):
@@ -238,7 +244,7 @@ def get_or_load_crisil_rankings(
     if cache_path is None:
         cache_path = os.path.join(repo_root, "data", "crisil_rankings.json")
 
-    # If cache exists and is fresh (< 7 days) and force_refresh is False, load it
+    # If cache exists, is fresh (< 7 days), and already includes Equity+Hybrid (inv_type == "All"), load it
     if not force_refresh and os.path.exists(cache_path):
         try:
             mtime = os.path.getmtime(cache_path)
@@ -246,12 +252,12 @@ def get_or_load_crisil_rankings(
                 with open(cache_path, "r", encoding="utf-8") as f:
                     data = json.load(f)
                     docs = data.get("docs", [])
-                    if docs:
+                    if docs and data.get("inv_type") == "All":
                         return docs
         except Exception:
             pass
 
-    return fetch_crisil_rankings(cache_path=cache_path)
+    return fetch_crisil_rankings(inv_type="All", cache_path=cache_path)
 
 
 def compute_advisorkhoj_category_volatility_rankings(
@@ -429,6 +435,16 @@ AMC_PATTERNS = [
     ("the wealth company", "the wealth company"),
     ("alphagrep", "alphagrep"),
     ("zerodha", "zerodha"),
+    ("axis", "axis"),
+    ("jioblackrock", "jioblackrock"),
+    ("jio blackrock", "jioblackrock"),
+    ("capitalmind", "capitalmind"),
+    ("templeton india", "franklin"),
+    ("templeton", "franklin"),
+    ("mahindramanulife", "mahindra manulife"),
+    ("carnelian", "carnelian"),
+    ("choice", "choice"),
+    ("angel one", "angel one"),
 ]
 
 
@@ -443,12 +459,21 @@ def extract_amc(name: str) -> str:
 
 def clean_fund_tokens(name: str) -> str:
     """Normalizes fund name for tokenized similarity matching."""
-    s = name.lower()
+    s = name.lower().rstrip("#").strip()
     s = re.sub(r"\(.*?\)", "", s)
     s = re.sub(r" - direct.*| direct.*| growth.*", "", s)
     s = s.replace("midcap", "mid cap").replace("flexicap", "flexi cap")
     s = s.replace("largecap", "large cap").replace("multicap", "multi cap")
     s = s.replace("smallcap", "small cap")
+    s = s.replace("multi-asset", "multi asset")
+    s = re.sub(r"\badvtg\b", "advantage", s)
+    s = re.sub(r"\bagrssv\b", "aggressive", s)
+    s = re.sub(r"\bdyn\b", "dynamic", s)
+    s = re.sub(r"\beqt\b", "equity", s)
+    s = re.sub(r"\bincm\b", "income", s)
+    s = re.sub(r"\barbtg\b", "arbitrage", s)
+    s = re.sub(r"\bretrmnt\b", "retirement", s)
+    s = s.replace("balanced advantage", "dynamic asset allocation")
     for pat, canonical in AMC_PATTERNS:
         s = re.sub(r"\b" + re.escape(pat) + r"\b", canonical, s)
     s = s.replace("&", "and")
@@ -463,14 +488,18 @@ def parse_value_research_pdf_scoreboard(
     cache_path: Optional[str] = None
 ) -> List[Dict[str, Any]]:
     """
-    Parses official Value Research Fund Ratings & Metrics from the reference PDF
-    starting from page 85 onwards (Scoreboard pages 87-111).
+    Parses official Value Research Fund Ratings & Metrics from the reference PDF.
+    Uses Mutual Fund Insight Nov 2026.pdf (pages 104-128) with pdftotext -raw
+    so diagonal watermarks never split fund rows. Falls back to May 2026 PDF if absent.
     """
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if pdf_path is None:
-        default_pdf = os.path.join(repo_root, "reference", "mutual-fund-insight - May 2026.pdf")
-        if os.path.exists(default_pdf):
-            pdf_path = default_pdf
+        nov_pdf = os.path.join(repo_root, "reference", "Mutual Fund Insight Nov 2026.pdf")
+        may_pdf = os.path.join(repo_root, "reference", "mutual-fund-insight - May 2026.pdf")
+        if os.path.exists(nov_pdf):
+            pdf_path = nov_pdf
+        elif os.path.exists(may_pdf):
+            pdf_path = may_pdf
         else:
             candidates = glob.glob(os.path.join(repo_root, "reference", "*.pdf"))
             if candidates:
@@ -483,41 +512,55 @@ def parse_value_research_pdf_scoreboard(
     if cache_path is None:
         cache_path = os.path.join(repo_root, "data", "valueresearch_pdf_ratings.json")
 
-    print(f"[Value Research PDF] Extracting Scoreboard ratings from: {os.path.basename(pdf_path)} (Pages 87-111)...")
-    parsed_funds: List[Dict[str, Any]] = []
+    is_may_2026 = "may 2026" in os.path.basename(pdf_path).lower()
+    start_page, end_page = (87, 111) if is_may_2026 else (104, 128)
+    pdftotext_mode = "-layout" if is_may_2026 else "-raw"
 
-    for page in range(87, 112):
+    print(f"[Value Research PDF] Extracting Scoreboard ratings from: {os.path.basename(pdf_path)} (Pages {start_page}-{end_page})...")
+    parsed_funds: List[Dict[str, Any]] = []
+    current_category = None
+
+    for page in range(start_page, end_page + 1):
         try:
-            cmd = ["pdftotext", "-layout", "-f", str(page), "-l", str(page), pdf_path, "-"]
+            cmd = ["pdftotext", pdftotext_mode, "-f", str(page), "-l", str(page), pdf_path, "-"]
             out = subprocess.check_output(cmd).decode("utf-8", errors="replace")
         except Exception as e:
             print(f"[Warning] Failed to parse page {page} with pdftotext: {e}")
             continue
 
-        current_category = None
-        for line in out.splitlines():
-            # Detect category header e.g. 'Equity: Large Cap', 'Equity: Mid Cap', etc.
-            m_cat = re.search(r"(?:Equity|Debt|Hybrid):\s*([A-Za-z0-9 &\'\.-]+?)(?:\s+[-0-9]|$)", line)
+        for raw_line in out.splitlines():
+            line = raw_line.strip()
+            if not line or "https://telegram.me" in line or "Subscription copy" in line or "Mutual Fund Insight" in line:
+                continue
+
+            # Detect category header e.g. 'Equity: Large Cap', 'Hybrid: Aggressive Hybrid', etc.
+            m_cat = re.search(r"(?:Equity|Debt|Hybrid|Commodities):\s*([A-Za-z0-9 &\'\.-]+?)(?:\s+[-0-9]|$)", line)
             if m_cat:
                 c_name = m_cat.group(1).strip()
                 if len(c_name) > 2 and not c_name.startswith("Funds"):
                     current_category = c_name
+                if pdftotext_mode == "-raw":
+                    continue
 
             # Detect fund line starting with serial number
-            m_fund = re.match(r"^\s*(\d+)\s+([A-Za-z0-9 &\'\.-]+?)\s{2,}", line)
+            if pdftotext_mode == "-raw":
+                m_fund = re.match(r"^(\d+)\s+([A-Za-z0-9 &\'\.\(\)\+#-]+?)\s+(-?\d+\.\d+|-)\s+", line)
+            else:
+                m_fund = re.match(r"^\s*(\d+)\s+([A-Za-z0-9 &\'\.-]+?)\s{2,}", raw_line)
+
             if not m_fund:
                 continue
 
             s_no = int(m_fund.group(1))
-            raw_name = m_fund.group(2).strip()
+            raw_name = m_fund.group(2).strip().rstrip("#").strip()
 
             # Skip header repeats or page footers
-            if "Mutual Fund Insight" in raw_name or raw_name in ["Fund Name", "Equity", "Debt", "Hybrid"]:
+            if "Mutual Fund Insight" in raw_name or raw_name in ["Fund Name", "Equity", "Debt", "Hybrid", "Commodities"]:
                 continue
 
             # In Value Research PDFs, star symbols are rendered as byte \x90 (char 144)
             stars = line.count("\x90")
-            is_nr = "NR" in line
+            is_nr = bool(re.search(r"\bNR\b", line))
             # Rating: 1 to 5 stars, or 0 for NR (Not Rated / insufficient history)
             rating = stars if stars > 0 else (0 if is_nr else None)
 
@@ -537,10 +580,11 @@ def parse_value_research_pdf_scoreboard(
             avg_m = re.search(r"([0-9]+\.[0-9]+)\s*$", line)
             avg_rating = float(avg_m.group(1)) if avg_m else None
 
-            # Expense ratio and AUM if present in line
-            # Format: ... [Risk] [Expense] [AUM] [Stars] [AvgRating]
-            exp_aum_m = re.search(r"\s([0-9]+\.[0-9]{2})\s+([0-9,]+)\s+", line)
-            expense_ratio = float(exp_aum_m.group(1)) if exp_aum_m else None
+            # Expense ratio and AUM right before rating/NR
+            exp_aum_m = re.search(r"\s([0-9]+\.[0-9]{2}|-)\s+([0-9,]+)\s+(?:[\x90]+|NR)", line)
+            if not exp_aum_m:
+                exp_aum_m = re.search(r"\s([0-9]+\.[0-9]{2})\s+([0-9,]+)\s+", line)
+            expense_ratio = float(exp_aum_m.group(1)) if (exp_aum_m and exp_aum_m.group(1) != "-") else None
             assets_cr = float(exp_aum_m.group(2).replace(",", "")) if exp_aum_m else None
 
             fund_entry = {
@@ -589,16 +633,18 @@ def get_or_load_vr_pdf_ratings(
         cache_path = os.path.join(repo_root, "data", "valueresearch_pdf_ratings.json")
 
     if pdf_path is None:
-        pdf_path = os.path.join(repo_root, "reference", "mutual-fund-insight - May 2026.pdf")
+        nov_pdf = os.path.join(repo_root, "reference", "Mutual Fund Insight Nov 2026.pdf")
+        may_pdf = os.path.join(repo_root, "reference", "mutual-fund-insight - May 2026.pdf")
+        pdf_path = nov_pdf if os.path.exists(nov_pdf) else may_pdf
 
-    # If cache exists and is newer than PDF, load from cache
+    # If cache exists, is newer than PDF, and matches the target PDF filename, load from cache
     if os.path.exists(cache_path) and os.path.exists(pdf_path):
         if os.path.getmtime(cache_path) >= os.path.getmtime(pdf_path):
             try:
                 with open(cache_path, "r", encoding="utf-8") as f:
                     data = json.load(f)
                     funds = data.get("funds", [])
-                    if funds:
+                    if funds and data.get("source_pdf") == os.path.basename(pdf_path):
                         return funds
             except Exception:
                 pass
@@ -638,11 +684,21 @@ def match_scheme_to_vr_pdf(
         "Multi Cap": ["Multi Cap"],
         "Large & Mid Cap": ["Large & MidCap", "Large & Mid Cap"],
         "ELSS": ["ELSS"],
-        "Focused Fund": ["Flexi Cap"],  # VR scorecard lists Focused funds in Flexi Cap
+        "Focused Fund": ["Focused", "Flexi Cap"],
         "Value & Contra": ["Value Oriented"],
         "Dividend Yield": ["Thematic-Dividend Yield", "Thematic"],
+        "Aggressive Hybrid": ["Aggressive Hybrid"],
+        "Balanced Hybrid": ["Balanced Hybrid", "Aggressive Hybrid"],
+        "Conservative Hybrid": ["Conservative Hybrid", "Income plus Arbitrage"],
+        "Dynamic Asset Allocation": ["Dynamic Asset Allocation"],
+        "Multi Asset Allocation": ["Multi Asset Allocation"],
+        "Equity Savings": ["Equity Savings"],
+        "Arbitrage": ["Arbitrage", "Income plus Arbitrage"],
     }
     preferred_vr_cats = cat_aliases.get(category, [category])
+    candidates = [c for c in candidates if c.get("category") in preferred_vr_cats]
+    if not candidates:
+        return None
 
     for cand in candidates:
         cand_clean = cand.get("clean_name", "")
@@ -652,10 +708,7 @@ def match_scheme_to_vr_pdf(
             continue
 
         score = len(inter) / max(len(db_words), len(cand_words))
-
-        # Category bonus
-        if cand.get("category") in preferred_vr_cats:
-            score += 0.25
+        score += 0.25  # Category matched preferred_vr_cats
 
         if score > best_score:
             best_score = score
@@ -678,6 +731,13 @@ CRISIL_CAT_ALIASES = {
     "Focused Fund": ["Focused Fund"],
     "Value & Contra": ["Value/Contra Fund", "Value Fund", "Contra Fund"],
     "Dividend Yield": ["Dividend Yield Fund", "Thematic-Dividend Yield"],
+    "Aggressive Hybrid": ["Aggressive Hybrid Fund"],
+    "Balanced Hybrid": ["Balanced Hybrid Fund", "Aggressive Hybrid Fund"],
+    "Conservative Hybrid": ["Conservative Hybrid Fund"],
+    "Dynamic Asset Allocation": ["Dynamic Asset Allocation Fund", "Balanced Advantage Fund"],
+    "Multi Asset Allocation": ["Multi Asset Allocation Fund"],
+    "Equity Savings": ["Equity Savings Fund"],
+    "Arbitrage": ["Arbitrage Fund"],
 }
 
 

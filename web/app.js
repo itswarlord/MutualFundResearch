@@ -14,65 +14,21 @@ const state = {
   selectedFund: null,
   showChart: true,
   chartHorizon: "3y",
-  chartViewMode: "3d", // "2d" or "3d"
-  chartThirdDim: "sharpe_ratio", // metric key for 3rd dim / Z-axis
   chartHoveredFund: null,
   chartPoints: [],
-  camera3D: {
-    yaw: -0.65,
-    pitch: 0.38,
+  view2D: {
     zoom: 1.0,
-    isDragging: false,
-    lastMouseX: 0,
-    lastMouseY: 0,
+    panX: 0,
+    panY: 0,
+    isPanning: false,
+    didPan: false,
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastY: 0,
+    bounds: null,
   },
   activeInspectedFund: null,
-};
-
-// 3rd Dimension Metric Configurations
-const THIRD_DIM_CONFIG = {
-  sharpe_ratio: {
-    key: "sharpe_ratio",
-    label: "Sharpe Ratio",
-    shortLabel: "Sharpe",
-    format: (v) => (v !== null && v !== undefined ? Number(v).toFixed(2) : "N/A"),
-    getVal: (f) => f.sharpe_ratio,
-  },
-  alpha: {
-    key: "alpha",
-    label: "Jensen's Alpha (%)",
-    shortLabel: "Alpha",
-    format: (v) => (v !== null && v !== undefined ? `${v > 0 ? "+" : ""}${Number(v).toFixed(2)}%` : "N/A"),
-    getVal: (f) => f.alpha,
-  },
-  beta: {
-    key: "beta",
-    label: "Market Beta (β)",
-    shortLabel: "Beta",
-    format: (v) => (v !== null && v !== undefined ? Number(v).toFixed(2) : "N/A"),
-    getVal: (f) => f.beta,
-  },
-  aum_cr: {
-    key: "aum_cr",
-    label: "Live AUM (₹ Cr)",
-    shortLabel: "AUM",
-    format: (v) => (v !== null && v !== undefined ? `₹${Math.round(Number(v)).toLocaleString()} Cr` : "N/A"),
-    getVal: (f) => f.aum_cr,
-  },
-  sortino_ratio: {
-    key: "sortino_ratio",
-    label: "Sortino Ratio",
-    shortLabel: "Sortino",
-    format: (v) => (v !== null && v !== undefined ? Number(v).toFixed(2) : "N/A"),
-    getVal: (f) => f.sortino_ratio,
-  },
-  capture_ratio: {
-    key: "capture_ratio",
-    label: "Overall Capture Ratio",
-    shortLabel: "Capture",
-    format: (v) => (v !== null && v !== undefined ? Number(v).toFixed(2) : "N/A"),
-    getVal: (f) => f.capture_ratio,
-  },
 };
 
 // Category Description Mapping
@@ -87,6 +43,13 @@ const CATEGORY_DESCRIPTIONS = {
   "Focused Fund": "High-conviction portfolio with maximum 30 stocks across market caps. Mandated benchmark: NIFTY 500 TRI.",
   "Value & Contra": "Value investing or contrarian strategy with minimum 65% in equity. Mandated benchmark: NIFTY 500 TRI.",
   "Dividend Yield": "Minimum 65% in dividend-yielding companies offering defensive cash-flow yields. Mandated benchmark: NIFTY 500 TRI.",
+  "Aggressive Hybrid": "65%-80% in equities and 20%-35% in debt instruments for growth with fixed-income cushioning. Benchmark: CRISIL Hybrid 35+65 - Aggressive Index.",
+  "Dynamic Asset Allocation": "Balanced Advantage / Dynamic Asset Allocation models shifting dynamically between equity and debt. Benchmark: NIFTY 50 Hybrid Composite Debt 50:50 Index.",
+  "Multi Asset Allocation": "Diversified across at least 3 asset classes (Equity, Debt, Gold/Commodities) with minimum 10% in each. Benchmark: NIFTY 500 + Debt + Gold Composite Index.",
+  "Equity Savings": "Combines hedged equity arbitrage, directional equity, and debt for tax-efficient conservative growth. Benchmark: NIFTY Equity Savings Index.",
+  "Arbitrage": "Captures risk-free cash-futures price spreads with minimum 65% hedged equity exposure. Benchmark: NIFTY 50 Arbitrage Index.",
+  "Conservative Hybrid": "75%-90% in debt instruments and 10%-25% in equities for steady income with mild equity upside. Benchmark: CRISIL Hybrid 85+15 - Conservative Index.",
+  "Balanced Hybrid": "40%-60% structural allocation in equities and 40%-60% in debt without arbitrage. Benchmark: NIFTY 50 Hybrid Composite Debt 50:50 Index.",
 };
 
 // Benchmark Proxy Details
@@ -101,6 +64,13 @@ const BENCHMARK_DETAILS = {
   "Focused Fund": { name: "NIFTY 500 TRI", proxy: "Motilal Oswal Nifty 500 Index Fund (147625)" },
   "Value & Contra": { name: "NIFTY 500 TRI", proxy: "Motilal Oswal Nifty 500 Index Fund (147625)" },
   "Dividend Yield": { name: "NIFTY 500 TRI", proxy: "Motilal Oswal Nifty 500 Index Fund (147625)" },
+  "Aggressive Hybrid": { name: "CRISIL Hybrid 35+65 - Aggressive Index", proxy: "HDFC Nifty 50 Index Fund (119063)" },
+  "Dynamic Asset Allocation": { name: "NIFTY 50 Hybrid Composite Debt 50:50 Index", proxy: "HDFC Nifty 50 Index Fund (119063)" },
+  "Multi Asset Allocation": { name: "NIFTY 500 + Debt + Gold Composite Index", proxy: "HDFC Nifty 50 Index Fund (119063)" },
+  "Equity Savings": { name: "NIFTY Equity Savings Index", proxy: "HDFC Nifty 50 Index Fund (119063)" },
+  "Arbitrage": { name: "NIFTY 50 Arbitrage Index", proxy: "HDFC Liquid Fund (119091)" },
+  "Conservative Hybrid": { name: "CRISIL Hybrid 85+15 - Conservative Index", proxy: "HDFC Liquid Fund (119091)" },
+  "Balanced Hybrid": { name: "NIFTY 50 Hybrid Composite Debt 50:50 Index", proxy: "HDFC Nifty 50 Index Fund (119063)" },
 };
 
 // Initialize Application
@@ -182,6 +152,7 @@ function setupEventListeners() {
       btn1y.classList.remove("active");
       const labelEl = document.getElementById("chart-y-axis-label");
       if (labelEl) labelEl.textContent = "3Y CAGR (%)";
+      reset2DView(false);
       if (state.showChart) drawRiskReturnChart();
     });
     btn1y.addEventListener("click", () => {
@@ -191,73 +162,26 @@ function setupEventListeners() {
       btn3y.classList.remove("active");
       const labelEl = document.getElementById("chart-y-axis-label");
       if (labelEl) labelEl.textContent = "1Y Return (%)";
+      reset2DView(false);
       if (state.showChart) drawRiskReturnChart();
     });
   }
 
-  // View Mode Switcher (2D Bubble vs 3D Perspective)
-  const btn2d = document.getElementById("btn-view-2d");
-  const btn3d = document.getElementById("btn-view-3d");
-  const resetCamBtn = document.getElementById("btn-reset-camera");
-  const aumScaleLegend = document.getElementById("chart-aum-scale-legend");
-  const hintOverlay = document.getElementById("chart-hint-overlay");
-  const zSubText = document.getElementById("chart-z-axis-sub");
-
-  if (btn2d && btn3d) {
-    btn2d.addEventListener("click", () => {
-      if (state.chartViewMode === "2d") return;
-      state.chartViewMode = "2d";
-      btn2d.classList.add("active");
-      btn3d.classList.remove("active");
-      if (resetCamBtn) resetCamBtn.style.display = "none";
-      if (aumScaleLegend) aumScaleLegend.style.display = "flex";
-      if (zSubText) zSubText.textContent = "Bubble Size: AUM";
-      if (hintOverlay) {
-        hintOverlay.innerHTML = `<span>💡 Hover bubble for Rank &amp; details &bull; Click to open full scheme analysis</span>`;
-      }
-      if (state.showChart) drawRiskReturnChart();
-    });
-
-    btn3d.addEventListener("click", () => {
-      if (state.chartViewMode === "3d") return;
-      state.chartViewMode = "3d";
-      btn3d.classList.add("active");
-      btn2d.classList.remove("active");
-      if (resetCamBtn) resetCamBtn.style.display = "inline-flex";
-      if (aumScaleLegend) aumScaleLegend.style.display = "none";
-      const dimCfg = THIRD_DIM_CONFIG[state.chartThirdDim] || THIRD_DIM_CONFIG.sharpe_ratio;
-      if (zSubText) zSubText.textContent = `Z-Axis: ${dimCfg.label} | Bubble Size: AUM`;
-      if (hintOverlay) {
-        hintOverlay.innerHTML = `<span>🖱️ Click &amp; drag to rotate 3D view &bull; Scroll to zoom &bull; Hover for 3D stats &bull; Click for scheme</span>`;
-      }
-      if (state.showChart) drawRiskReturnChart();
-    });
+  // 2D Zoom Buttons
+  const btnZoomIn = document.getElementById("btn-zoom-in");
+  const btnZoomOut = document.getElementById("btn-zoom-out");
+  const btnZoomReset = document.getElementById("btn-zoom-reset");
+  if (btnZoomIn) {
+    btnZoomIn.addEventListener("click", () => apply2DZoomFactor(1.25));
+  }
+  if (btnZoomOut) {
+    btnZoomOut.addEventListener("click", () => apply2DZoomFactor(1 / 1.25));
+  }
+  if (btnZoomReset) {
+    btnZoomReset.addEventListener("click", () => reset2DView(true));
   }
 
-  // 3rd Dimension Selector Dropdown
-  const thirdDimSelect = document.getElementById("select-third-dim");
-  if (thirdDimSelect) {
-    thirdDimSelect.addEventListener("change", (e) => {
-      state.chartThirdDim = e.target.value;
-      const dimCfg = THIRD_DIM_CONFIG[state.chartThirdDim] || THIRD_DIM_CONFIG.sharpe_ratio;
-      if (state.chartViewMode === "3d" && zSubText) {
-        zSubText.textContent = `Z-Axis: ${dimCfg.label} | Bubble Size: AUM`;
-      }
-      if (state.showChart) drawRiskReturnChart();
-    });
-  }
-
-  // Reset 3D Camera button
-  if (resetCamBtn) {
-    resetCamBtn.addEventListener("click", () => {
-      state.camera3D.yaw = -0.65;
-      state.camera3D.pitch = 0.38;
-      state.camera3D.zoom = 1.0;
-      if (state.showChart) drawRiskReturnChart();
-    });
-  }
-
-  // Setup interactive hover/click listeners on the chart
+  // Setup interactive hover/click listeners on the 2D chart
   setupChartInteractions();
 
   // Day / Night Theme Mode Setup
@@ -385,10 +309,17 @@ const CAT_CODES = {
   "Small Cap": "04 / SML",
   "Large & Mid Cap": "05 / L&M",
   "Multi Cap": "06 / MLT",
-  "ELSS (Tax Saving)": "07 / ELS",
+  "ELSS": "07 / ELS",
   "Focused Fund": "08 / FCS",
   "Value & Contra": "09 / VAL",
   "Dividend Yield": "10 / DIV",
+  "Aggressive Hybrid": "11 / AGH",
+  "Dynamic Asset Allocation": "12 / DAA",
+  "Multi Asset Allocation": "13 / MAA",
+  "Equity Savings": "14 / EQS",
+  "Arbitrage": "15 / ARB",
+  "Conservative Hybrid": "16 / CNH",
+  "Balanced Hybrid": "17 / BLH",
 };
 
 function setupModal(openBtnId, modalId, closeBtnId, ackBtnId) {
@@ -483,25 +414,58 @@ function renderCategoryTabs() {
   const container = document.getElementById("category-tabs-container");
   container.innerHTML = "";
 
-  // Synchronize Alternate Category Dropdown
+  // Synchronize Alternate Category Dropdown with Equity & Hybrid Optgroups
   const dropdown = document.getElementById("category-dropdown-select");
   if (dropdown) {
     dropdown.innerHTML = "";
 
-    state.categories.forEach((cat) => {
-      const opt = document.createElement("option");
-      opt.value = cat.name;
-      opt.textContent = `${cat.name} (${cat.count} schemes)`;
-      dropdown.appendChild(opt);
-    });
+    const equityCats = state.categories.filter((c) => c.group !== "Hybrid");
+    const hybridCats = state.categories.filter((c) => c.group === "Hybrid");
+
+    if (hybridCats.length > 0) {
+      const eqGroup = document.createElement("optgroup");
+      eqGroup.label = `Equity Categories (${equityCats.length})`;
+      equityCats.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat.name;
+        opt.textContent = `${cat.name} (${cat.count} schemes)`;
+        eqGroup.appendChild(opt);
+      });
+      dropdown.appendChild(eqGroup);
+
+      const hybGroup = document.createElement("optgroup");
+      hybGroup.label = `Hybrid Categories (${hybridCats.length})`;
+      hybridCats.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat.name;
+        opt.textContent = `${cat.name} (${cat.count} schemes)`;
+        hybGroup.appendChild(opt);
+      });
+      dropdown.appendChild(hybGroup);
+    } else {
+      state.categories.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat.name;
+        opt.textContent = `${cat.name} (${cat.count} schemes)`;
+        dropdown.appendChild(opt);
+      });
+    }
     dropdown.value = state.activeCategory;
   }
 
   // Individual Category Tabs
+  let insertedHybridDivider = false;
   state.categories.forEach((cat, idx) => {
+    if (!insertedHybridDivider && cat.group === "Hybrid") {
+      insertedHybridDivider = true;
+      const div = document.createElement("span");
+      div.className = "cat-group-divider";
+      div.textContent = "HYBRID";
+      container.appendChild(div);
+    }
     const code = CAT_CODES[cat.name] || `${String(idx + 1).padStart(2, "0")}`;
     const btn = document.createElement("button");
-    btn.className = `cat-tab-btn ${state.activeCategory === cat.name ? "active" : ""}`;
+    btn.className = `cat-tab-btn ${cat.group === "Hybrid" ? "cat-tab-hybrid" : ""} ${state.activeCategory === cat.name ? "active" : ""}`;
     btn.innerHTML = `<span style="font-family: var(--font-mono); font-size: 10px; color: var(--accent-brass);">${code}</span> ${cat.name} <span class="cat-tab-count">${cat.count}</span>`;
     btn.addEventListener("click", () => selectCategory(cat.name));
     container.appendChild(btn);
@@ -527,6 +491,7 @@ function selectCategory(categoryName) {
   }
 
   updateCategoryBanner();
+  reset2DView(false);
   renderTable();
   const filtered = getFilteredFunds();
   if (filtered.length > 0) {
@@ -1016,7 +981,69 @@ function calculateBubbleRadius(aum, minAum, maxAum) {
   return minR + fraction * (maxR - minR);
 }
 
-// Interactive Canvas-based Risk-Return Scatter Plot (2D & 3D)
+// 2D Zoom & Pan Helpers
+function updateZoomDisplay() {
+  const el = document.getElementById("zoom-level-display");
+  if (el) {
+    el.textContent = `${Math.round(state.view2D.zoom * 100)}%`;
+  }
+}
+
+function clamp2DPan(zoom, panX, panY) {
+  const b = state.view2D.bounds;
+  if (!b || zoom <= 1.0) return { panX: 0, panY: 0 };
+  const baseSpanVol = b.baseMaxVol - b.baseMinVol;
+  const baseSpanRet = b.baseMaxRet - b.baseMinRet;
+  const maxPanX = Math.max(0, (baseSpanVol - baseSpanVol / zoom) / 2);
+  const maxPanY = Math.max(0, (baseSpanRet - baseSpanRet / zoom) / 2);
+  return {
+    panX: Math.max(-maxPanX, Math.min(maxPanX, panX)),
+    panY: Math.max(-maxPanY, Math.min(maxPanY, panY)),
+  };
+}
+
+function reset2DView(redraw = true) {
+  state.view2D.zoom = 1.0;
+  state.view2D.panX = 0;
+  state.view2D.panY = 0;
+  state.view2D.isPanning = false;
+  state.view2D.didPan = false;
+  updateZoomDisplay();
+  if (redraw && state.showChart) {
+    drawRiskReturnChart();
+  }
+}
+
+function apply2DZoomFactor(factor, anchorFracX = 0.5, anchorFracY = 0.5) {
+  const b = state.view2D.bounds;
+  const oldZoom = state.view2D.zoom;
+  const newZoom = Math.max(1.0, Math.min(6.0, oldZoom * factor));
+
+  if (b && newZoom > 1.0) {
+    const cursorVol = b.minVol + anchorFracX * (b.maxVol - b.minVol);
+    const cursorRet = b.minRet + anchorFracY * (b.maxRet - b.minRet);
+    const baseSpanVol = b.baseMaxVol - b.baseMinVol;
+    const baseSpanRet = b.baseMaxRet - b.baseMinRet;
+    const newSpanVol = baseSpanVol / newZoom;
+    const newSpanRet = baseSpanRet / newZoom;
+    const baseCenterVol = (b.baseMinVol + b.baseMaxVol) / 2;
+    const baseCenterRet = (b.baseMinRet + b.baseMaxRet) / 2;
+    const rawPanX = cursorVol - anchorFracX * newSpanVol + newSpanVol / 2 - baseCenterVol;
+    const rawPanY = cursorRet - anchorFracY * newSpanRet + newSpanRet / 2 - baseCenterRet;
+    const clamped = clamp2DPan(newZoom, rawPanX, rawPanY);
+    state.view2D.panX = clamped.panX;
+    state.view2D.panY = clamped.panY;
+  } else {
+    state.view2D.panX = 0;
+    state.view2D.panY = 0;
+  }
+
+  state.view2D.zoom = newZoom;
+  updateZoomDisplay();
+  if (state.showChart) drawRiskReturnChart();
+}
+
+// Interactive Canvas-based 2D Risk-Return Scatter Plot
 let isChartInteractionsSetup = false;
 
 function setupChartInteractions() {
@@ -1030,49 +1057,59 @@ function setupChartInteractions() {
 
   function findPointAt(mouseX, mouseY) {
     if (!state.chartPoints || state.chartPoints.length === 0) return null;
+    const b = state.view2D.bounds;
+    if (b) {
+      if (
+        mouseX < b.padding.left - 4 ||
+        mouseX > b.padding.left + b.plotW + 4 ||
+        mouseY < b.padding.top - 4 ||
+        mouseY > b.padding.top + b.plotH + 4
+      ) {
+        return null;
+      }
+    }
+
     let closest = null;
     let minDistance = Infinity;
 
     for (const pt of state.chartPoints) {
-      const px = state.chartViewMode === "3d" ? pt.screenX : pt.x;
-      const py = state.chartViewMode === "3d" ? pt.screenY : pt.y;
-      const pr = state.chartViewMode === "3d" ? pt.projectedR : pt.r;
-
-      const dist = Math.hypot(px - mouseX, py - mouseY);
-      const hitRadius = Math.max(pr + 8, 14);
-
-      if (dist <= hitRadius) {
-        if (state.chartViewMode === "3d") {
-          // In 3D, pick nearest depth (foreground)
-          if (!closest || pt.depth < closest.depth || (Math.abs(pt.depth - closest.depth) < 0.25 && dist < minDistance)) {
-            minDistance = dist;
-            closest = pt;
-          }
-        } else {
-          if (dist < minDistance) {
-            minDistance = dist;
-            closest = pt;
-          }
+      if (b) {
+        if (
+          pt.x < b.padding.left - pt.r ||
+          pt.x > b.padding.left + b.plotW + pt.r ||
+          pt.y < b.padding.top - pt.r ||
+          pt.y > b.padding.top + b.plotH + pt.r
+        ) {
+          continue;
         }
+      }
+      const dist = Math.hypot(pt.x - mouseX, pt.y - mouseY);
+      const hitRadius = Math.max(pt.r + 8, 14);
+
+      if (dist <= hitRadius && dist < minDistance) {
+        minDistance = dist;
+        closest = pt;
       }
     }
     return closest;
   }
 
-  // Mouse Down for 3D Drag Orbit
   canvas.addEventListener("mousedown", (e) => {
-    if (state.chartViewMode === "3d") {
-      state.camera3D.isDragging = true;
-      state.camera3D.lastMouseX = e.clientX;
-      state.camera3D.lastMouseY = e.clientY;
+    state.view2D.isPanning = true;
+    state.view2D.didPan = false;
+    state.view2D.startX = e.clientX;
+    state.view2D.startY = e.clientY;
+    state.view2D.lastX = e.clientX;
+    state.view2D.lastY = e.clientY;
+    if (state.view2D.zoom > 1.0) {
       canvas.style.cursor = "grabbing";
     }
   });
 
   window.addEventListener("mouseup", () => {
-    if (state.camera3D.isDragging) {
-      state.camera3D.isDragging = false;
-      canvas.style.cursor = state.chartHoveredFund ? "pointer" : "default";
+    if (state.view2D.isPanning) {
+      state.view2D.isPanning = false;
+      canvas.style.cursor = state.chartHoveredFund ? "pointer" : (state.view2D.zoom > 1.0 ? "grab" : "default");
     }
   });
 
@@ -1081,30 +1118,40 @@ function setupChartInteractions() {
     const mouseX = e.clientX - rect.left;
     const mouseY = e.clientY - rect.top;
 
-    // Handle 3D Drag Rotation
-    if (state.chartViewMode === "3d" && state.camera3D.isDragging) {
-      const dx = e.clientX - state.camera3D.lastMouseX;
-      const dy = e.clientY - state.camera3D.lastMouseY;
-      state.camera3D.yaw += dx * 0.008;
-      state.camera3D.pitch = Math.max(-1.15, Math.min(1.15, state.camera3D.pitch + dy * 0.008));
-      state.camera3D.lastMouseX = e.clientX;
-      state.camera3D.lastMouseY = e.clientY;
-      drawRiskReturnChart();
+    if (state.view2D.isPanning && state.view2D.zoom > 1.0 && state.view2D.bounds) {
+      const totalMoved = Math.hypot(e.clientX - state.view2D.startX, e.clientY - state.view2D.startY);
+      if (totalMoved > 3) {
+        state.view2D.didPan = true;
+      }
+      const dx = e.clientX - state.view2D.lastX;
+      const dy = e.clientY - state.view2D.lastY;
+      state.view2D.lastX = e.clientX;
+      state.view2D.lastY = e.clientY;
+
+      const b = state.view2D.bounds;
+      const rawPanX = state.view2D.panX - (dx / b.plotW) * (b.maxVol - b.minVol);
+      const rawPanY = state.view2D.panY + (dy / b.plotH) * (b.maxRet - b.minRet);
+      const clamped = clamp2DPan(state.view2D.zoom, rawPanX, rawPanY);
+      state.view2D.panX = clamped.panX;
+      state.view2D.panY = clamped.panY;
+
+      canvas.style.cursor = "grabbing";
       tooltip.style.display = "none";
+      drawRiskReturnChart();
       return;
     }
 
     const hit = findPointAt(mouseX, mouseY);
 
     if (hit) {
-      canvas.style.cursor = state.camera3D.isDragging ? "grabbing" : "pointer";
+      canvas.style.cursor = "pointer";
       if (!state.chartHoveredFund || state.chartHoveredFund.fund.scheme_code !== hit.fund.scheme_code) {
         state.chartHoveredFund = hit;
         drawRiskReturnChart();
       }
       updateChartTooltip(hit);
     } else {
-      canvas.style.cursor = state.camera3D.isDragging ? "grabbing" : "default";
+      canvas.style.cursor = state.view2D.zoom > 1.0 ? "grab" : "default";
       if (state.chartHoveredFund !== null) {
         state.chartHoveredFund = null;
         drawRiskReturnChart();
@@ -1122,19 +1169,34 @@ function setupChartInteractions() {
     }
   });
 
-  // Wheel Zoom in 3D
+  // Wheel Zoom anchored at cursor position
   canvas.addEventListener("wheel", (e) => {
-    if (state.chartViewMode === "3d") {
-      e.preventDefault();
-      const factor = e.deltaY < 0 ? 1.08 : 0.92;
-      state.camera3D.zoom = Math.max(0.65, Math.min(2.4, state.camera3D.zoom * factor));
-      drawRiskReturnChart();
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    const b = state.view2D.bounds;
+    let fracX = 0.5;
+    let fracY = 0.5;
+    if (b) {
+      fracX = Math.max(0, Math.min(1, (mouseX - b.padding.left) / b.plotW));
+      fracY = Math.max(0, Math.min(1, (b.padding.top + b.plotH - mouseY) / b.plotH));
     }
+    const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+    apply2DZoomFactor(factor, fracX, fracY);
   }, { passive: false });
+
+  // Double-click resets zoom & pan
+  canvas.addEventListener("dblclick", () => {
+    reset2DView(true);
+  });
 
   // Bubble Click -> Open Detail Drawer
   canvas.addEventListener("click", (e) => {
-    if (state.camera3D.isDragging) return;
+    if (state.view2D.didPan) {
+      state.view2D.didPan = false;
+      return;
+    }
     const rect = canvas.getBoundingClientRect();
     const mouseX = e.clientX - rect.left;
     const mouseY = e.clientY - rect.top;
@@ -1158,8 +1220,7 @@ function updateChartTooltip(pt) {
   const retVal = horizon === "1y" ? fund.return_1y : fund.return_3y_cagr;
   const isPos = retVal !== null && retVal >= 0;
 
-  const dimCfg = THIRD_DIM_CONFIG[state.chartThirdDim] || THIRD_DIM_CONFIG.sharpe_ratio;
-  const zFormatted = dimCfg.format(dimCfg.getVal(fund));
+  const sharpeFormatted = fund.sharpe_ratio !== null && fund.sharpe_ratio !== undefined ? fund.sharpe_ratio.toFixed(2) : "N/A";
 
   const tier = fund.rating_tier || "Unrated";
   let tierClass = "below";
@@ -1197,8 +1258,8 @@ function updateChartTooltip(pt) {
         <span class="metric-box-val">${fund.standard_deviation !== null ? fund.standard_deviation.toFixed(2) + "%" : "N/A"}</span>
       </div>
       <div class="tooltip-metric-box">
-        <span class="metric-box-label">Z-Dim (${dimCfg.shortLabel})</span>
-        <span class="metric-box-val" style="color: var(--accent-brass);">${zFormatted}</span>
+        <span class="metric-box-label">Sharpe Ratio</span>
+        <span class="metric-box-val" style="color: var(--accent-brass);">${sharpeFormatted}</span>
       </div>
       <div class="tooltip-metric-box">
         <span class="metric-box-label">Live AUM (Size)</span>
@@ -1216,17 +1277,13 @@ function updateChartTooltip(pt) {
   const ttWidth = tooltip.offsetWidth || 310;
   const ttHeight = tooltip.offsetHeight || 160;
 
-  const posX = state.chartViewMode === "3d" ? pt.screenX : pt.x;
-  const posY = state.chartViewMode === "3d" ? pt.screenY : pt.y;
-  const posR = state.chartViewMode === "3d" ? pt.projectedR : pt.r;
-
-  let left = posX + posR + 14;
+  let left = pt.x + pt.r + 14;
   if (left + ttWidth > wrapperRect.width - 12) {
-    left = posX - posR - ttWidth - 14;
+    left = pt.x - pt.r - ttWidth - 14;
   }
   if (left < 10) left = 10;
 
-  let top = posY - ttHeight / 2;
+  let top = pt.y - ttHeight / 2;
   if (top + ttHeight > wrapperRect.height - 10) {
     top = wrapperRect.height - ttHeight - 10;
   }
@@ -1281,43 +1338,72 @@ function drawRiskReturnChart() {
   }
 
   const isLight = document.documentElement.getAttribute("data-theme") === "light";
-
-  if (state.chartViewMode === "3d") {
-    draw3DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight);
-  } else {
-    draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight);
-  }
+  draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight);
 }
 
-// 2D Bubble Scatter Plot with Enhanced AUM Extremes
+// 2D Bubble Scatter Plot with Enhanced AUM Extremes & Zoom/Pan
 function draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight) {
-  let minVol = Infinity, maxVol = -Infinity;
-  let minRet = Infinity, maxRet = -Infinity;
+  let baseMinVol = Infinity, baseMaxVol = -Infinity;
+  let baseMinRet = Infinity, baseMaxRet = -Infinity;
   let minAum = Infinity, maxAum = -Infinity;
 
   categoryFunds.forEach((f) => {
     const vol = f.standard_deviation;
     const ret = horizon === "1y" ? f.return_1y : f.return_3y_cagr;
     const aum = f.aum_cr || 100;
-    if (vol < minVol) minVol = vol;
-    if (vol > maxVol) maxVol = vol;
-    if (ret < minRet) minRet = ret;
-    if (ret > maxRet) maxRet = ret;
+    if (vol < baseMinVol) baseMinVol = vol;
+    if (vol > baseMaxVol) baseMaxVol = vol;
+    if (ret < baseMinRet) baseMinRet = ret;
+    if (ret > baseMaxRet) baseMaxRet = ret;
     if (aum < minAum) minAum = aum;
     if (aum > maxAum) maxAum = aum;
   });
 
-  minVol = Math.max(0, Math.floor(minVol - 1));
-  maxVol = Math.ceil(maxVol + 2);
-  minRet = Math.floor(minRet - 2);
-  maxRet = Math.ceil(maxRet + 2);
+  baseMinVol = Math.max(0, Math.floor(baseMinVol - 1));
+  baseMaxVol = Math.ceil(baseMaxVol + 2);
+  baseMinRet = Math.floor(baseMinRet - 2);
+  baseMaxRet = Math.ceil(baseMaxRet + 2);
 
-  if (maxVol <= minVol) maxVol = minVol + 5;
-  if (maxRet <= minRet) maxRet = minRet + 5;
+  if (baseMaxVol <= baseMinVol) baseMaxVol = baseMinVol + 5;
+  if (baseMaxRet <= baseMinRet) baseMaxRet = baseMinRet + 5;
 
   const padding = { top: 35, right: 40, bottom: 50, left: 65 };
   const plotW = width - padding.left - padding.right;
   const plotH = height - padding.top - padding.bottom;
+
+  // Apply 2D Zoom & Pan viewport transformation
+  const zoom = state.view2D.zoom || 1.0;
+  const baseSpanVol = baseMaxVol - baseMinVol;
+  const baseSpanRet = baseMaxRet - baseMinRet;
+  const spanVol = baseSpanVol / zoom;
+  const spanRet = baseSpanRet / zoom;
+  const maxPanX = Math.max(0, (baseSpanVol - spanVol) / 2);
+  const maxPanY = Math.max(0, (baseSpanRet - spanRet) / 2);
+  const panX = Math.max(-maxPanX, Math.min(maxPanX, state.view2D.panX || 0));
+  const panY = Math.max(-maxPanY, Math.min(maxPanY, state.view2D.panY || 0));
+  state.view2D.panX = panX;
+  state.view2D.panY = panY;
+
+  const centerVol = (baseMinVol + baseMaxVol) / 2 + panX;
+  const centerRet = (baseMinRet + baseMaxRet) / 2 + panY;
+  const minVol = centerVol - spanVol / 2;
+  const maxVol = centerVol + spanVol / 2;
+  const minRet = centerRet - spanRet / 2;
+  const maxRet = centerRet + spanRet / 2;
+
+  state.view2D.bounds = {
+    baseMinVol,
+    baseMaxVol,
+    baseMinRet,
+    baseMaxRet,
+    minVol,
+    maxVol,
+    minRet,
+    maxRet,
+    padding,
+    plotW,
+    plotH,
+  };
 
   // Calculate Median Volatility & Return for quadrant lines
   const volValues = categoryFunds.map((f) => f.standard_deviation).sort((a, b) => a - b);
@@ -1329,33 +1415,6 @@ function draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight
 
   const medX = padding.left + ((medVol - minVol) / (maxVol - minVol)) * plotW;
   const medY = padding.top + plotH - ((medRet - minRet) / (maxRet - minRet)) * plotH;
-
-  // Subtle Quadrant Shading & Divider Lines
-  ctx.save();
-  ctx.setLineDash([4, 4]);
-  ctx.strokeStyle = isLight ? "rgba(15, 23, 42, 0.12)" : "rgba(255, 255, 255, 0.10)";
-  ctx.lineWidth = 1;
-
-  if (medX >= padding.left && medX <= width - padding.right) {
-    ctx.beginPath();
-    ctx.moveTo(medX, padding.top);
-    ctx.lineTo(medX, height - padding.bottom);
-    ctx.stroke();
-  }
-
-  if (medY >= padding.top && medY <= height - padding.bottom) {
-    ctx.beginPath();
-    ctx.moveTo(padding.left, medY);
-    ctx.lineTo(width - padding.right, medY);
-    ctx.stroke();
-  }
-  ctx.restore();
-
-  // Quadrant Annotation
-  ctx.fillStyle = isLight ? "rgba(16, 185, 129, 0.55)" : "rgba(52, 211, 153, 0.4)";
-  ctx.font = "600 11px 'Plus Jakarta Sans', sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText("✨ Optimal Zone (High Return, Lower Volatility)", padding.left + 12, padding.top + 18);
 
   // Grid lines
   ctx.strokeStyle = isLight ? "rgba(15, 23, 42, 0.07)" : "rgba(255, 255, 255, 0.05)";
@@ -1379,6 +1438,7 @@ function draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight
   // X-axis grid
   ctx.textAlign = "center";
   const xSteps = 6;
+  const xPrecision = zoom > 1.35 ? 1 : 0;
   for (let i = 0; i <= xSteps; i++) {
     const val = minVol + ((maxVol - minVol) / xSteps) * i;
     const x = padding.left + (i / xSteps) * plotW;
@@ -1386,7 +1446,7 @@ function draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight
     ctx.moveTo(x, padding.top);
     ctx.lineTo(x, height - padding.bottom);
     ctx.stroke();
-    ctx.fillText(`${val.toFixed(0)}%`, x, height - padding.bottom + 18);
+    ctx.fillText(`${val.toFixed(xPrecision)}%`, x, height - padding.bottom + 18);
   }
 
   // Axis Labels
@@ -1450,6 +1510,39 @@ function draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight
   // CRITICAL: Sort by radius descending so larger bubbles are drawn in background, smaller bubbles on top!
   const sortedToDraw = [...state.chartPoints].sort((a, b) => b.r - a.r);
 
+  // Clip plot area so zoomed bubbles & median lines never overflow onto axes
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(padding.left, padding.top, plotW, plotH);
+  ctx.clip();
+
+  // Subtle Quadrant Shading & Divider Lines
+  ctx.save();
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = isLight ? "rgba(15, 23, 42, 0.12)" : "rgba(255, 255, 255, 0.10)";
+  ctx.lineWidth = 1;
+
+  if (medX >= padding.left && medX <= width - padding.right) {
+    ctx.beginPath();
+    ctx.moveTo(medX, padding.top);
+    ctx.lineTo(medX, height - padding.bottom);
+    ctx.stroke();
+  }
+
+  if (medY >= padding.top && medY <= height - padding.bottom) {
+    ctx.beginPath();
+    ctx.moveTo(padding.left, medY);
+    ctx.lineTo(width - padding.right, medY);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Quadrant Annotation
+  ctx.fillStyle = isLight ? "rgba(16, 185, 129, 0.55)" : "rgba(52, 211, 153, 0.4)";
+  ctx.font = "600 11px 'Plus Jakarta Sans', sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("✨ Optimal Zone (High Return, Lower Volatility)", padding.left + 12, padding.top + 18);
+
   // Draw Bubbles (Non-hovered first)
   sortedToDraw.forEach((p) => {
     if (hoveredPt && p.fund.scheme_code === hoveredPt.fund.scheme_code) return;
@@ -1490,7 +1583,7 @@ function draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight
     }
   });
 
-  // Highlight Hovered Fund in 2D
+  // Highlight Hovered Fund in 2D (dashed lines + halo inside plot clip)
   if (hoveredPt) {
     ctx.save();
     ctx.setLineDash([3, 3]);
@@ -1508,34 +1601,6 @@ function draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight
     ctx.lineTo(padding.left, hoveredPt.y);
     ctx.stroke();
     ctx.restore();
-
-    // Axis coordinate callout badges
-    const xBadgeText = `${hoveredPt.vol.toFixed(2)}% σ`;
-    ctx.font = "bold 10.5px 'JetBrains Mono', monospace";
-    const xBadgeW = ctx.measureText(xBadgeText).width + 12;
-    ctx.fillStyle = isLight ? "#0f172a" : "#1e293b";
-    ctx.beginPath();
-    ctx.roundRect(hoveredPt.x - xBadgeW / 2, height - padding.bottom + 4, xBadgeW, 18, 4);
-    ctx.fill();
-    ctx.strokeStyle = hoveredPt.color;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.fillStyle = "#ffffff";
-    ctx.textAlign = "center";
-    ctx.fillText(xBadgeText, hoveredPt.x, height - padding.bottom + 17);
-
-    const yBadgeText = `${hoveredPt.ret > 0 ? "+" : ""}${hoveredPt.ret.toFixed(2)}%`;
-    const yBadgeW = ctx.measureText(yBadgeText).width + 12;
-    ctx.fillStyle = isLight ? "#0f172a" : "#1e293b";
-    ctx.beginPath();
-    ctx.roundRect(padding.left - yBadgeW - 6, hoveredPt.y - 9, yBadgeW, 18, 4);
-    ctx.fill();
-    ctx.strokeStyle = hoveredPt.color;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.fillStyle = "#ffffff";
-    ctx.textAlign = "center";
-    ctx.fillText(yBadgeText, padding.left - yBadgeW / 2 - 6, hoveredPt.y + 4);
 
     // Outer Halo
     ctx.save();
@@ -1566,277 +1631,37 @@ function draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight
       ctx.fillText(`#${hoveredPt.rank || ""}`, hoveredPt.x, hoveredPt.y + 4);
     }
   }
-}
 
-// 3D Perspective Orbit Scatter Plot
-function draw3DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight) {
-  const dimCfg = THIRD_DIM_CONFIG[state.chartThirdDim] || THIRD_DIM_CONFIG.sharpe_ratio;
+  ctx.restore(); // End plot area clip
 
-  let minVol = Infinity, maxVol = -Infinity;
-  let minRet = Infinity, maxRet = -Infinity;
-  let minZ = Infinity, maxZ = -Infinity;
-  let minAum = Infinity, maxAum = -Infinity;
-
-  categoryFunds.forEach((f) => {
-    const vol = f.standard_deviation;
-    const ret = horizon === "1y" ? f.return_1y : f.return_3y_cagr;
-    const zVal = dimCfg.getVal(f);
-    const aum = f.aum_cr || 100;
-
-    if (vol < minVol) minVol = vol;
-    if (vol > maxVol) maxVol = vol;
-    if (ret < minRet) minRet = ret;
-    if (ret > maxRet) maxRet = ret;
-    if (zVal !== null && zVal !== undefined) {
-      const numZ = Number(zVal);
-      if (numZ < minZ) minZ = numZ;
-      if (numZ > maxZ) maxZ = numZ;
-    }
-    if (aum < minAum) minAum = aum;
-    if (aum > maxAum) maxAum = aum;
-  });
-
-  if (minZ === Infinity || maxZ === -Infinity) { minZ = 0; maxZ = 1; }
-  if (minVol === maxVol) maxVol = minVol + 5;
-  if (minRet === maxRet) maxRet = minRet + 5;
-  if (minZ === maxZ) maxZ = minZ + 1;
-
-  minVol = Math.max(0, minVol - 1);
-  maxVol += 1.5;
-  minRet -= 1.5;
-  maxRet += 1.5;
-  minZ -= (maxZ - minZ) * 0.08;
-  maxZ += (maxZ - minZ) * 0.08;
-
-  // 3D Projection function
-  function project(x, y, z) {
-    const cosY = Math.cos(state.camera3D.yaw);
-    const sinY = Math.sin(state.camera3D.yaw);
-    const cosP = Math.cos(state.camera3D.pitch);
-    const sinP = Math.sin(state.camera3D.pitch);
-
-    const x1 = x * cosY + z * sinY;
-    const z1 = -x * sinY + z * cosY;
-
-    const y2 = y * cosP - z1 * sinP;
-    const z2 = y * sinP + z1 * cosP;
-
-    const fov = 3.6 / state.camera3D.zoom;
-    const camZ = z2 + fov;
-    const perspective = fov / Math.max(camZ, 0.2);
-
-    const scale = Math.min(width, height) * 0.38;
-    const screenX = width / 2 + x1 * scale * perspective;
-    const screenY = height / 2 - y2 * scale * perspective;
-
-    return { screenX, screenY, depth: camZ, perspective };
-  }
-
-  // Draw 3D Floor Grid at Y = -1
-  ctx.save();
-  ctx.strokeStyle = isLight ? "rgba(15, 23, 42, 0.12)" : "rgba(255, 255, 255, 0.12)";
-  ctx.lineWidth = 1;
-  const gridSteps = 4;
-
-  for (let i = 0; i <= gridSteps; i++) {
-    const t = -1 + (2 / gridSteps) * i;
-    const pA = project(t, -1, -1);
-    const pB = project(t, -1, 1);
+  // Axis coordinate callout badges (drawn outside clip so they sit cleanly on the axes)
+  if (hoveredPt && hoveredPt.x >= padding.left && hoveredPt.x <= width - padding.right && hoveredPt.y >= padding.top && hoveredPt.y <= height - padding.bottom) {
+    const xBadgeText = `${hoveredPt.vol.toFixed(2)}% σ`;
+    ctx.font = "bold 10.5px 'JetBrains Mono', monospace";
+    const xBadgeW = ctx.measureText(xBadgeText).width + 12;
+    ctx.fillStyle = isLight ? "#0f172a" : "#1e293b";
     ctx.beginPath();
-    ctx.moveTo(pA.screenX, pA.screenY);
-    ctx.lineTo(pB.screenX, pB.screenY);
-    ctx.stroke();
-
-    const pC = project(-1, -1, t);
-    const pD = project(1, -1, t);
-    ctx.beginPath();
-    ctx.moveTo(pC.screenX, pC.screenY);
-    ctx.lineTo(pD.screenX, pD.screenY);
-    ctx.stroke();
-  }
-
-  // 3D Axes
-  ctx.strokeStyle = isLight ? "rgba(15, 23, 42, 0.3)" : "rgba(255, 255, 255, 0.3)";
-  ctx.lineWidth = 1.5;
-
-  const axX0 = project(-1, -1, -1);
-  const axX1 = project(1, -1, -1);
-  ctx.beginPath();
-  ctx.moveTo(axX0.screenX, axX0.screenY);
-  ctx.lineTo(axX1.screenX, axX1.screenY);
-  ctx.stroke();
-
-  const axY0 = project(-1, -1, -1);
-  const axY1 = project(-1, 1, -1);
-  ctx.beginPath();
-  ctx.moveTo(axY0.screenX, axY0.screenY);
-  ctx.lineTo(axY1.screenX, axY1.screenY);
-  ctx.stroke();
-
-  const axZ0 = project(-1, -1, -1);
-  const axZ1 = project(-1, -1, 1);
-  ctx.beginPath();
-  ctx.moveTo(axZ0.screenX, axZ0.screenY);
-  ctx.lineTo(axZ1.screenX, axZ1.screenY);
-  ctx.stroke();
-
-  // 3D Axis Labels
-  ctx.font = "bold 11px 'Plus Jakarta Sans', sans-serif";
-  ctx.fillStyle = isLight ? "#1e293b" : "#94a3b8";
-
-  const lblX = project(1.15, -1, -1);
-  ctx.textAlign = "left";
-  ctx.fillText("Volatility (σ) →", lblX.screenX, lblX.screenY);
-
-  const lblY = project(-1, 1.15, -1);
-  ctx.textAlign = "center";
-  ctx.fillText(horizon === "1y" ? "1Y Return (%) ↑" : "3Y CAGR (%) ↑", lblY.screenX, lblY.screenY - 4);
-
-  const lblZ = project(-1, -1, 1.18);
-  ctx.textAlign = "right";
-  ctx.fillText(`3rd Dim: ${dimCfg.shortLabel} ↗`, lblZ.screenX, lblZ.screenY);
-  ctx.restore();
-
-  // Project all funds into 3D
-  const points3D = [];
-  categoryFunds.forEach((f) => {
-    const vol = f.standard_deviation;
-    const ret = horizon === "1y" ? f.return_1y : f.return_3y_cagr;
-    let zVal = dimCfg.getVal(f);
-    if (zVal === null || zVal === undefined) zVal = (minZ + maxZ) / 2;
-
-    const normX = ((vol - minVol) / (maxVol - minVol)) * 2 - 1;
-    const normY = ((ret - minRet) / (maxRet - minRet)) * 2 - 1;
-    const normZ = ((zVal - minZ) / (maxZ - minZ)) * 2 - 1;
-
-    const baseR = calculateBubbleRadius(f.aum_cr, minAum, maxAum);
-    const proj = project(normX, normY, normZ);
-    const floorProj = project(normX, -1, normZ);
-
-    let color = "#64748b";
-    const tier = f.rating_tier || "";
-    if (tier.includes("BEST")) color = "#22c55e";
-    else if (tier.includes("Tier 2")) color = "#c59b27";
-    else if (tier.includes("Tier 3")) color = "#94a3b8";
-
-    points3D.push({
-      fund: f,
-      normX,
-      normY,
-      normZ,
-      vol,
-      ret,
-      zVal,
-      screenX: proj.screenX,
-      screenY: proj.screenY,
-      depth: proj.depth,
-      projectedR: Math.max(3.5, baseR * proj.perspective),
-      baseR,
-      floorX: floorProj.screenX,
-      floorY: floorProj.screenY,
-      color,
-      tier,
-      rank: f.composite_rank,
-    });
-  });
-
-  state.chartPoints = points3D;
-
-  let hoveredPt = null;
-  if (state.chartHoveredFund) {
-    hoveredPt = state.chartPoints.find((p) => p.fund.scheme_code === state.chartHoveredFund.fund.scheme_code);
-    if (!hoveredPt) {
-      state.chartHoveredFund = null;
-      const tooltip = document.getElementById("chart-tooltip");
-      if (tooltip) tooltip.style.display = "none";
-    }
-  }
-
-  // Painter's Algorithm: render from farthest to nearest
-  const renderList = [...points3D].sort((a, b) => b.depth - a.depth);
-  const hasSearch = !!state.searchTerm;
-
-  renderList.forEach((p) => {
-    const isHovered = hoveredPt && p.fund.scheme_code === hoveredPt.fund.scheme_code;
-
-    let isMatch = true;
-    if (hasSearch) {
-      const name = (p.fund.scheme_name || "").toLowerCase();
-      const amc = (p.fund.amc || "").toLowerCase();
-      isMatch = name.includes(state.searchTerm) || amc.includes(state.searchTerm);
-    }
-
-    // Drop line to floor
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(p.screenX, p.screenY);
-    ctx.lineTo(p.floorX, p.floorY);
-    ctx.strokeStyle = isHovered ? p.color : (isLight ? "rgba(15, 23, 42, 0.15)" : "rgba(255, 255, 255, 0.15)");
-    ctx.setLineDash(isHovered ? [2, 2] : [1, 3]);
-    ctx.lineWidth = isHovered ? 1.5 : 1;
-    ctx.stroke();
-
-    // Floor shadow disc
-    ctx.beginPath();
-    ctx.ellipse(p.floorX, p.floorY, p.projectedR * 0.7, p.projectedR * 0.35, 0, 0, Math.PI * 2);
-    ctx.fillStyle = isLight ? "rgba(0, 0, 0, 0.08)" : "rgba(0, 0, 0, 0.35)";
+    ctx.roundRect(hoveredPt.x - xBadgeW / 2, height - padding.bottom + 4, xBadgeW, 18, 4);
     ctx.fill();
-    ctx.restore();
-
-    // 3D Sphere / Orb with radial specular highlight
-    ctx.save();
-    ctx.beginPath();
-    const drawR = isHovered ? p.projectedR + 3 : p.projectedR;
-    ctx.arc(p.screenX, p.screenY, drawR, 0, Math.PI * 2);
-
-    const grad = ctx.createRadialGradient(
-      p.screenX - drawR * 0.35,
-      p.screenY - drawR * 0.35,
-      drawR * 0.1,
-      p.screenX,
-      p.screenY,
-      drawR
-    );
-    grad.addColorStop(0, "#ffffff");
-    grad.addColorStop(0.3, p.color);
-    grad.addColorStop(1, isLight ? "#0f172a" : "#020617");
-
-    let alpha = 0.85;
-    if (hoveredPt && !isHovered) alpha = 0.22;
-    else if (hasSearch && !isMatch) alpha = 0.12;
-
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = grad;
-    ctx.fill();
-
-    ctx.lineWidth = isHovered ? 2.5 : 1.2;
-    ctx.strokeStyle = isHovered ? "#ffffff" : (isMatch && hasSearch ? "#38bdf8" : "rgba(255, 255, 255, 0.7)");
+    ctx.strokeStyle = hoveredPt.color;
+    ctx.lineWidth = 1;
     ctx.stroke();
-    ctx.restore();
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.fillText(xBadgeText, hoveredPt.x, height - padding.bottom + 17);
 
-    if ((!hoveredPt || isHovered || isMatch) && p.rank && p.rank <= 3 && p.projectedR >= 8) {
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 10px 'Plus Jakarta Sans', sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(`#${p.rank}`, p.screenX, p.screenY + 3.5);
-    }
-  });
-
-  // 3D Hover highlight
-  if (hoveredPt) {
-    ctx.save();
+    const yBadgeText = `${hoveredPt.ret > 0 ? "+" : ""}${hoveredPt.ret.toFixed(2)}%`;
+    const yBadgeW = ctx.measureText(yBadgeText).width + 12;
+    ctx.fillStyle = isLight ? "#0f172a" : "#1e293b";
     ctx.beginPath();
-    ctx.arc(hoveredPt.screenX, hoveredPt.screenY, hoveredPt.projectedR + 8, 0, Math.PI * 2);
-    ctx.fillStyle = hoveredPt.color;
-    ctx.globalAlpha = 0.3;
+    ctx.roundRect(padding.left - yBadgeW - 6, hoveredPt.y - 9, yBadgeW, 18, 4);
     ctx.fill();
-
-    ctx.beginPath();
-    ctx.arc(hoveredPt.screenX, hoveredPt.screenY, hoveredPt.projectedR + 4, 0, Math.PI * 2);
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = hoveredPt.color;
+    ctx.lineWidth = 1;
     ctx.stroke();
-    ctx.restore();
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.fillText(yBadgeText, padding.left - yBadgeW / 2 - 6, hoveredPt.y + 4);
   }
 }
 

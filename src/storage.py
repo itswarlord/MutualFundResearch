@@ -356,7 +356,14 @@ def generate_fund_summary_lines(f: Dict[str, Any]) -> List[str]:
         "ELSS": "combining long-term equity wealth generation with tax savings under Section 80C through a 3-year statutory lock-in",
         "Focused Fund": "concentrating high-conviction capital into a curated portfolio of up to 30 carefully chosen stocks",
         "Value & Contra": "pursuing deep-value and contrarian opportunities trading at attractive valuations relative to intrinsic potential",
-        "Dividend Yield": "anchoring capital in cash-generative businesses offering robust dividend yields and defensive capital preservation"
+        "Dividend Yield": "anchoring capital in cash-generative businesses offering robust dividend yields and defensive capital preservation",
+        "Aggressive Hybrid": "maintaining 65%-80% in growth equities alongside 20%-35% in debt instruments for balanced capital appreciation and stability",
+        "Dynamic Asset Allocation": "dynamically shifting allocations between equity and debt models based on market valuations and volatility cycles",
+        "Multi Asset Allocation": "diversifying across at least three distinct asset classes (equity, debt, and gold/commodities) with minimum 10% allocation each",
+        "Equity Savings": "combining hedged equity arbitrage, unhedged directional equity, and fixed-income debt for tax-efficient moderate growth",
+        "Arbitrage": "capturing risk-free price differentials between cash equities and derivatives markets with ultra-low volatility and equity taxation",
+        "Conservative Hybrid": "allocating 75%-90% to fixed-income debt instruments complemented by 10%-25% equity exposure for steady income",
+        "Balanced Hybrid": "maintaining a steady 40%-60% structural balance between equities and debt securities without arbitrage exposure"
     }
     stance = cat_stances.get(cat, "providing focused exposure to diversified Indian equities")
 
@@ -520,6 +527,15 @@ def export_all_equity_data(db_path: str = DB_PATH):
             cat = row.get("category") or "Other"
             cat_map.setdefault(cat, []).append(row)
 
+        HYBRID_CATS = {
+            "Aggressive Hybrid",
+            "Dynamic Asset Allocation",
+            "Multi Asset Allocation",
+            "Equity Savings",
+            "Arbitrage",
+            "Conservative Hybrid",
+            "Balanced Hybrid",
+        }
         PREFERRED_CAT_ORDER = [
             "Large Cap",
             "Mid Cap",
@@ -531,6 +547,13 @@ def export_all_equity_data(db_path: str = DB_PATH):
             "Focused Fund",
             "Value & Contra",
             "Dividend Yield",
+            "Aggressive Hybrid",
+            "Dynamic Asset Allocation",
+            "Multi Asset Allocation",
+            "Equity Savings",
+            "Arbitrage",
+            "Conservative Hybrid",
+            "Balanced Hybrid",
         ]
         sorted_cats = [c for c in PREFERRED_CAT_ORDER if c in cat_map] + [c for c in cat_map if c not in PREFERRED_CAT_ORDER]
 
@@ -573,6 +596,7 @@ def export_all_equity_data(db_path: str = DB_PATH):
             b_info = CATEGORY_BENCHMARKS.get(c, DEFAULT_BENCHMARK)
             cat_metadata.append({
                 "name": c,
+                "group": "Hybrid" if c in HYBRID_CATS else "Equity",
                 "count": len(c_funds),
                 "aum_cr": round(c_aum, 1),
                 "benchmark": b_info["description"],

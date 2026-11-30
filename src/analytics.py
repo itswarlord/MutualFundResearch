@@ -91,6 +91,48 @@ CATEGORY_BENCHMARKS = {
         "scheme_code": 147625,
         "fallback_code": 147625,
     },
+    "Aggressive Hybrid": {
+        "name": "CRISIL Hybrid 35+65 Aggressive",
+        "description": "CRISIL Hybrid 35+65 - Aggressive Index",
+        "scheme_code": 119063,
+        "fallback_code": 147625,
+    },
+    "Balanced Hybrid": {
+        "name": "NIFTY 50 Hybrid Composite Debt 50:50",
+        "description": "NIFTY 50 Hybrid Composite Debt 50:50 Index",
+        "scheme_code": 119063,
+        "fallback_code": 147625,
+    },
+    "Conservative Hybrid": {
+        "name": "CRISIL Hybrid 85+15 Conservative",
+        "description": "CRISIL Hybrid 85+15 - Conservative Index",
+        "scheme_code": 119091,
+        "fallback_code": 119063,
+    },
+    "Dynamic Asset Allocation": {
+        "name": "NIFTY 50 Hybrid Composite Debt 50:50",
+        "description": "NIFTY 50 Hybrid Composite Debt 50:50 Index",
+        "scheme_code": 119063,
+        "fallback_code": 147625,
+    },
+    "Multi Asset Allocation": {
+        "name": "NIFTY 500 + Multi-Asset Composite",
+        "description": "NIFTY 500 + Debt + Gold Composite Index",
+        "scheme_code": 119063,
+        "fallback_code": 147625,
+    },
+    "Equity Savings": {
+        "name": "NIFTY Equity Savings",
+        "description": "NIFTY Equity Savings Index",
+        "scheme_code": 119063,
+        "fallback_code": 119091,
+    },
+    "Arbitrage": {
+        "name": "NIFTY 50 Arbitrage",
+        "description": "NIFTY 50 Arbitrage Index",
+        "scheme_code": 119091,
+        "fallback_code": 119063,
+    },
 }
 
 DEFAULT_BENCHMARK = {

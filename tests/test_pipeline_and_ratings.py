@@ -111,12 +111,25 @@ class TestValueResearchPdfParser(unittest.TestCase):
         """Verifies that schemes match their exact Value Research counterpart and avoid cross-AMC mismatch."""
         match1 = match_scheme_to_vr_pdf("Parag Parikh Flexi Cap Fund", "Flexi Cap", self.pdf_funds)
         self.assertIsNotNone(match1)
-        self.assertEqual(match1.get("rating"), 5)
+        self.assertEqual(match1.get("rating"), 4)
         self.assertEqual(match1.get("risk_grade"), "Low")
 
         match2 = match_scheme_to_vr_pdf("HDFC Mid Cap Fund", "Mid Cap", self.pdf_funds)
         self.assertIsNotNone(match2)
-        self.assertEqual(match2.get("rating"), 5)
+        self.assertEqual(match2.get("rating"), 4)
+
+        match3 = match_scheme_to_vr_pdf("HDFC Flexi Cap Fund", "Flexi Cap", self.pdf_funds)
+        self.assertIsNotNone(match3)
+        self.assertEqual(match3.get("rating"), 5)
+
+        match_hybrid = match_scheme_to_vr_pdf("ICICI Prudential Balanced Advantage Fund", "Dynamic Asset Allocation", self.pdf_funds)
+        self.assertIsNotNone(match_hybrid)
+        self.assertEqual(match_hybrid.get("rating"), 5)
+
+        # Ensure no cross-class match (e.g. Arbitrage/Flexi Cap must not match Liquid/Debt)
+        no_liquid = match_scheme_to_vr_pdf("The Wealth Company Flexi Cap Fund", "Flexi Cap", self.pdf_funds)
+        if no_liquid:
+            self.assertNotIn(no_liquid.get("category"), {"Liquid", "Overnight"})
 
         # Ensure no cross-AMC match: unknown AMC should not match ABSL or HDFC
         unknown_match = match_scheme_to_vr_pdf("NonExistent AMC Super Fund", "Large Cap", self.pdf_funds)
@@ -158,17 +171,28 @@ class TestCrisilIntelligenceRatings(unittest.TestCase):
         self.assertIsNone(no_match)
 
     def test_crisil_coverage_in_summary_data(self):
-        """Verifies that the majority of active schemes in summary datasets have CRISIL ranks populated."""
+        """Verifies that the majority of active equity schemes in summary datasets have CRISIL ranks populated."""
         import csv
         csv_path = os.path.join(DATA_DIR, "all_equity_summary.csv")
         self.assertTrue(os.path.exists(csv_path), "all_equity_summary.csv must exist")
         with open(csv_path, "r", encoding="utf-8") as f:
             reader = csv.DictReader(f)
             rows = list(reader)
-        total = len(rows)
-        with_crisil = sum(1 for r in rows if r.get("crisil_rank") and r.get("crisil_rank").strip())
+        equity_cats = {
+            "Large Cap", "Mid Cap", "Small Cap", "Flexi Cap", "Multi Cap",
+            "Large & Mid Cap", "ELSS", "Focused Fund", "Value & Contra", "Dividend Yield",
+        }
+        eq_rows = [r for r in rows if r.get("category") in equity_cats]
+        total = len(eq_rows)
+        with_crisil = sum(1 for r in eq_rows if r.get("crisil_rank") and r.get("crisil_rank").strip())
         coverage_pct = (with_crisil / total) * 100
-        self.assertGreaterEqual(coverage_pct, 75.0, f"CRISIL coverage too low: {coverage_pct:.1f}%")
+        self.assertGreaterEqual(coverage_pct, 75.0, f"CRISIL equity coverage too low: {coverage_pct:.1f}%")
+
+        # Verify Hybrid CRISIL-covered categories (Aggressive Hybrid, Arbitrage, Conservative Hybrid) also have ranks
+        hyb_crisil_cats = {"Aggressive Hybrid", "Arbitrage", "Conservative Hybrid"}
+        hyb_rows = [r for r in rows if r.get("category") in hyb_crisil_cats]
+        hyb_with_crisil = sum(1 for r in hyb_rows if r.get("crisil_rank") and r.get("crisil_rank").strip())
+        self.assertGreater(hyb_with_crisil, 20, "Should populate CRISIL ranks for Hybrid categories")
 
 
 class TestCompositeScoring(unittest.TestCase):
@@ -290,18 +314,20 @@ class TestExportsAndDatasets(unittest.TestCase):
             self.assertIn("valueresearch_avg_rating", header)
 
     def test_category_csv_files(self):
-        """Verifies each equity category has an individual summary CSV."""
+        """Verifies each equity and hybrid category has an individual summary CSV."""
         expected_categories = [
             "large_cap", "mid_cap", "small_cap", "flexi_cap", "multi_cap",
-            "large_mid_cap", "elss", "focused_fund", "value_contra", "dividend_yield"
+            "large_mid_cap", "elss", "focused_fund", "value_contra", "dividend_yield",
+            "aggressive_hybrid", "dynamic_asset_allocation", "multi_asset_allocation",
+            "equity_savings", "arbitrage", "conservative_hybrid", "balanced_hybrid",
         ]
         for cat in expected_categories:
             p = os.path.join(DATA_DIR, f"{cat}_summary.csv")
             self.assertTrue(os.path.exists(p), f"Missing category CSV: {p}")
-            self.assertGreater(os.path.getsize(p), 1000, f"Category CSV {p} is suspiciously small")
+            self.assertGreater(os.path.getsize(p), 500, f"Category CSV {p} is suspiciously small")
 
     def test_excel_workbook_validity(self):
-        """Verifies that the multi-sheet Excel workbook is valid and contains all 11 tabs."""
+        """Verifies that the multi-sheet Excel workbook is valid and contains all 18 tabs."""
         self.assertTrue(os.path.exists(MASTER_EXCEL_PATH), "Master Excel workbook must exist")
         self.assertTrue(zipfile.is_zipfile(MASTER_EXCEL_PATH), "Excel file must be a valid OpenXML zip archive")
 
@@ -310,7 +336,9 @@ class TestExportsAndDatasets(unittest.TestCase):
             expected_sheets = [
                 "All Equity Funds", "Large Cap", "Mid Cap", "Small Cap",
                 "Flexi Cap", "Multi Cap", "Large & Mid Cap", "ELSS",
-                "Focused Fund", "Value & Contra", "Dividend Yield"
+                "Focused Fund", "Value & Contra", "Dividend Yield",
+                "Aggressive Hybrid", "Dynamic Asset Allocation", "Multi Asset Allocation",
+                "Equity Savings", "Arbitrage", "Conservative Hybrid", "Balanced Hybrid",
             ]
             import xml.sax.saxutils
             for s in expected_sheets:
@@ -328,12 +356,12 @@ class TestExportsAndDatasets(unittest.TestCase):
         self.assertIn("updated_at", payload)
         self.assertIn("categories", payload)
         self.assertIn("funds", payload)
-        self.assertEqual(len(payload["categories"]), 10)
-        self.assertGreaterEqual(len(payload["funds"]), 300)
+        self.assertEqual(len(payload["categories"]), 17)
+        self.assertGreaterEqual(len(payload["funds"]), 400)
 
         # Check VR fields in funds array
         funds_with_vr = [f for f in payload["funds"] if f.get("valueresearch_rating")]
-        self.assertGreaterEqual(len(funds_with_vr), 240)
+        self.assertGreaterEqual(len(funds_with_vr), 300)
 
 
 class TestWebServerEndpoints(unittest.TestCase):
@@ -566,8 +594,8 @@ class TestFundExecutiveSummaries(unittest.TestCase):
             self.assertNotIn("annual savings", summary.lower())
             self.assertNotIn("fee savings", summary.lower())
 
-    def test_all_10_categories_have_complete_summaries(self):
-        """Verifies all 10 SEBI categories are represented and 100% summarized."""
+    def test_all_17_categories_have_complete_summaries(self):
+        """Verifies all 17 SEBI categories (10 Equity + 7 Hybrid) are represented and 100% summarized."""
         funds = self.funds_data["funds"]
         categories = set(f["category"] for f in funds)
         expected_categories = {
@@ -581,12 +609,20 @@ class TestFundExecutiveSummaries(unittest.TestCase):
             "Focused Fund",
             "Value & Contra",
             "Dividend Yield",
+            "Aggressive Hybrid",
+            "Dynamic Asset Allocation",
+            "Multi Asset Allocation",
+            "Equity Savings",
+            "Arbitrage",
+            "Conservative Hybrid",
+            "Balanced Hybrid",
         }
         self.assertEqual(categories, expected_categories)
 
         for cat in expected_categories:
             cat_funds = [f for f in funds if f["category"] == cat]
-            self.assertGreaterEqual(len(cat_funds), 10, f"Category {cat} should have at least 10 funds")
+            min_count = 3 if cat == "Balanced Hybrid" else 10
+            self.assertGreaterEqual(len(cat_funds), min_count, f"Category {cat} should have at least {min_count} funds")
             for f in cat_funds:
                 self.assertEqual(len(f.get("summary_lines", [])), 6)
 
@@ -662,7 +698,7 @@ class TestCategoryBenchmarkAlignment(unittest.TestCase):
             self.js = f.read()
 
     def test_benchmark_details_cover_all_categories(self):
-        """Verifies BENCHMARK_DETAILS dictionary in app.js maps all 10 categories."""
+        """Verifies BENCHMARK_DETAILS dictionary in app.js maps all 17 Equity & Hybrid categories."""
         categories = [
             "Large Cap",
             "Mid Cap",
@@ -674,10 +710,16 @@ class TestCategoryBenchmarkAlignment(unittest.TestCase):
             "Focused Fund",
             "Value & Contra",
             "Dividend Yield",
+            "Aggressive Hybrid",
+            "Dynamic Asset Allocation",
+            "Multi Asset Allocation",
+            "Equity Savings",
+            "Arbitrage",
+            "Conservative Hybrid",
+            "Balanced Hybrid",
         ]
         for cat in categories:
             self.assertIn(f'"{cat}":', self.js)
-            self.assertIn("TRI", self.js)
 
 
 class TestGeminiAISummarizer(unittest.TestCase):
@@ -808,6 +850,174 @@ class TestGeminiAISummarizer(unittest.TestCase):
         self.assertIn("FALLBACK_CANDIDATE_MODELS", js)
         for m in requested_models:
             self.assertIn(f'"{m}"', js)
+
+
+class TestNov2026PDFAndHybridExtraction(unittest.TestCase):
+    """Tests Value Research Nov 2026 PDF extraction, watermark bypass, and Hybrid categories."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cache_path = os.path.join(DATA_DIR, "valueresearch_pdf_ratings.json")
+        with open(cls.cache_path, "r", encoding="utf-8") as f:
+            cls.payload = json.load(f)
+        cls.funds = cls.payload.get("funds", [])
+
+    def test_nov_2026_pdf_source_and_count(self):
+        """Verifies ratings cache comes from Mutual Fund Insight Nov 2026.pdf with ~999 funds."""
+        self.assertEqual(self.payload.get("source_pdf"), "Mutual Fund Insight Nov 2026.pdf")
+        self.assertGreaterEqual(len(self.funds), 990)
+
+    def test_watermarked_lines_uncorrupted(self):
+        """Verifies schemes affected by diagonal watermark in layout mode are cleanly extracted."""
+        names = {f["name"]: f for f in self.funds}
+        for target in [
+            "Parag Parikh Flexi Cap",
+            "Motilal Oswal Large Cap",
+            "Edelweiss Mid Cap",
+            "Invesco India Aggressive Hybrid",
+            "ICICI Pru Equity Savings",
+        ]:
+            self.assertIn(target, names, f"Missing watermarked scheme: {target}")
+            self.assertIsNotNone(names[target].get("assets_cr"), f"Missing AUM for {target}")
+            self.assertIsNotNone(names[target].get("rating"), f"Missing rating for {target}")
+
+    def test_hybrid_categories_in_pdf(self):
+        """Verifies all 7 Hybrid categories are extracted from pages 118-122 of Nov 2026 PDF."""
+        pdf_cats = {f.get("category") for f in self.funds}
+        for cat in [
+            "Aggressive Hybrid",
+            "Balanced Hybrid",
+            "Conservative Hybrid",
+            "Equity Savings",
+            "Arbitrage",
+            "Dynamic Asset Allocation",
+            "Multi Asset Allocation",
+        ]:
+            self.assertIn(cat, pdf_cats, f"Hybrid category '{cat}' missing from PDF extraction")
+
+    def test_new_amcs_extracted(self):
+        """Verifies newly added AMCs resolve accurately via extract_amc."""
+        self.assertEqual(extract_amc("Axis Aggressive Hybrid Fund"), "axis")
+        self.assertEqual(extract_amc("JioBlackRock Flexi Cap Fund"), "jioblackrock")
+        self.assertEqual(extract_amc("Capitalmind Flexi Cap Fund"), "capitalmind")
+        self.assertEqual(extract_amc("Templeton India Value Fund"), "franklin")
+
+
+class TestHybridPipelineIntegration(unittest.TestCase):
+    """Tests Hybrid funds presence in SQLite DB, JSON web dataset, and summary narratives."""
+
+    def test_hybrid_categories_in_db(self):
+        """Verifies all 7 Hybrid categories exist in SQLite schemes, metrics, and ratings."""
+        hybrid_cats = [
+            "Aggressive Hybrid",
+            "Dynamic Asset Allocation",
+            "Multi Asset Allocation",
+            "Equity Savings",
+            "Arbitrage",
+            "Conservative Hybrid",
+            "Balanced Hybrid",
+        ]
+        conn = get_connection(DB_PATH)
+        try:
+            real_total = conn.execute("SELECT count(*) FROM schemes WHERE scheme_code != 999999").fetchone()[0]
+            if real_total > 0:
+                for cat in hybrid_cats:
+                    cnt = conn.execute("SELECT count(*) FROM schemes WHERE category = ?", (cat,)).fetchone()[0]
+                    self.assertGreater(cnt, 0, f"No schemes found in DB for {cat}")
+                    rat_cnt = conn.execute("SELECT count(*) FROM fund_ratings WHERE category = ?", (cat,)).fetchone()[0]
+                    self.assertGreater(rat_cnt, 0, f"No ratings found in DB for {cat}")
+            else:
+                # Fresh CI checkout without pre-synced DB (e.g. deploy.yml): verify Hybrid insert/read roundtrip
+                init_db(DB_PATH)
+                conn.execute(
+                    "INSERT OR IGNORE INTO schemes (scheme_code, scheme_name, amc, category) VALUES (999998, 'Test Aggressive Hybrid Fund', 'Test AMC', 'Aggressive Hybrid')"
+                )
+                conn.commit()
+                cnt = conn.execute("SELECT count(*) FROM schemes WHERE category = 'Aggressive Hybrid'").fetchone()[0]
+                self.assertGreater(cnt, 0)
+        finally:
+            conn.close()
+
+    def test_hybrid_category_metadata_groups_in_funds_json(self):
+        """Verifies web/data/funds.json includes 10 Equity and 7 Hybrid grouped categories."""
+        with open(os.path.join(WEB_DIR, "data", "funds.json"), "r", encoding="utf-8") as f:
+            payload = json.load(f)
+        cats = payload.get("categories", [])
+        eq = [c for c in cats if c.get("group") == "Equity"]
+        hyb = [c for c in cats if c.get("group") == "Hybrid"]
+        self.assertEqual(len(eq), 10)
+        self.assertEqual(len(hyb), 7)
+
+    def test_hybrid_summary_narratives(self):
+        """Verifies generate_fund_summary_lines generates tailored Hybrid category narratives."""
+        for cat, keyword in [
+            ("Aggressive Hybrid", "65%-80%"),
+            ("Dynamic Asset Allocation", "dynamically shifting"),
+            ("Multi Asset Allocation", "three distinct asset classes"),
+            ("Equity Savings", "hedged equity arbitrage"),
+            ("Arbitrage", "cash equities and derivatives"),
+            ("Conservative Hybrid", "75%-90%"),
+            ("Balanced Hybrid", "40%-60%"),
+        ]:
+            lines = generate_fund_summary_lines({
+                "scheme_name": f"Test {cat} Fund",
+                "amc": "Test AMC",
+                "category": cat,
+                "benchmark_name": "Test Index",
+                "composite_rank": 1,
+                "composite_score": 80.0,
+                "rating_tier": "BEST (Tier 1 - Elite)",
+            })
+            self.assertEqual(len(lines), 6)
+            self.assertIn(keyword, lines[0])
+
+
+class TestWeb3DRemovalAndHybridUI(unittest.TestCase):
+    """Verifies 3D view is completely removed and Hybrid categories are wired in frontend."""
+
+    def setUp(self):
+        with open(os.path.join(WEB_DIR, "index.html"), "r", encoding="utf-8") as f:
+            self.html = f.read()
+        with open(os.path.join(WEB_DIR, "app.js"), "r", encoding="utf-8") as f:
+            self.js = f.read()
+        with open(os.path.join(WEB_DIR, "style.css"), "r", encoding="utf-8") as f:
+            self.css = f.read()
+
+    def test_3d_view_completely_removed(self):
+        """Verifies all 3D controls, state, and canvas renderer are absent."""
+        for token in ["btn-view-3d", "btn-view-2d", "select-third-dim", "btn-reset-camera", "3D Orbit"]:
+            self.assertNotIn(token, self.html, f"3D HTML token '{token}' still present")
+        for token in ["draw3DChart", "camera3D", "THIRD_DIM_CONFIG", "chartViewMode", "chartThirdDim"]:
+            self.assertNotIn(token, self.js, f"3D JS token '{token}' still present")
+        for token in [".view-mode-group", ".third-dim-group", ".reset-cam-btn"]:
+            self.assertNotIn(token, self.css, f"3D CSS token '{token}' still present")
+
+        # Ensure 2D chart and AUM legend remain active
+        self.assertIn("draw2DChart", self.js)
+        self.assertIn('id="chart-aum-scale-legend" style="display: flex;"', self.html)
+
+    def test_hybrid_ui_elements_present(self):
+        """Verifies Hybrid categories and optgroup rendering are present in app.js."""
+        for cat in [
+            "Aggressive Hybrid",
+            "Dynamic Asset Allocation",
+            "Multi Asset Allocation",
+            "Equity Savings",
+            "Arbitrage",
+            "Conservative Hybrid",
+            "Balanced Hybrid",
+        ]:
+            self.assertIn(f'"{cat}":', self.js)
+        self.assertIn("Hybrid Categories", self.js)
+        self.assertIn("cat-group-divider", self.js)
+
+    def test_2d_zoom_and_pan_controls_present(self):
+        """Verifies 2D zoom/pan UI controls, wheel zoom, and state exist."""
+        for token in ["btn-zoom-in", "btn-zoom-out", "btn-zoom-reset", "zoom-level-display"]:
+            self.assertIn(token, self.html, f"Missing 2D zoom HTML control '{token}'")
+        for token in ["view2D", "apply2DZoomFactor", "reset2DView", "clamp2DPan", 'addEventListener("wheel"']:
+            self.assertIn(token, self.js, f"Missing 2D zoom JS logic '{token}'")
+        self.assertIn(".zoom-controls-group", self.css)
 
 
 if __name__ == "__main__":

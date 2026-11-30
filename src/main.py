@@ -70,10 +70,22 @@ DIVERSIFIED_EQUITY_CATEGORIES = [
     "Dividend Yield",
 ]
 
+HYBRID_CATEGORIES = [
+    "Aggressive Hybrid",
+    "Dynamic Asset Allocation",
+    "Multi Asset Allocation",
+    "Equity Savings",
+    "Arbitrage",
+    "Conservative Hybrid",
+    "Balanced Hybrid",
+]
+
+ALL_CATEGORIES = DIVERSIFIED_EQUITY_CATEGORIES + HYBRID_CATEGORIES
+
 
 def run_full_equity_pipeline(categories=None, limit_per_cat=0, plan_filter="Direct"):
     if categories is None:
-        categories = DIVERSIFIED_EQUITY_CATEGORIES
+        categories = ALL_CATEGORIES
 
     print("=" * 80)
     print(" ALL EQUITY MUTUAL FUNDS RESEARCH PIPELINE (INDIA) 🇮🇳")
@@ -215,6 +227,8 @@ def run_full_equity_pipeline(categories=None, limit_per_cat=0, plan_filter="Dire
                 vr_rating = raw_r if (raw_r and raw_r > 0) else None
                 vr_risk_grade = vr_match.get("risk_grade")
                 vr_avg_rating = vr_match.get("avg_rating")
+                if live_aum is None and vr_match.get("assets_cr"):
+                    live_aum = vr_match.get("assets_cr")
 
             # Match with CRISIL official rankings
             crisil_match = match_scheme_to_crisil(name, cat, crisil_ratings)
@@ -274,7 +288,7 @@ def update_ratings_from_pdf(categories=None):
     Runs in seconds with zero network calls.
     """
     if categories is None:
-        categories = DIVERSIFIED_EQUITY_CATEGORIES
+        categories = ALL_CATEGORIES
 
     init_db()
     pdf_ratings = get_or_load_vr_pdf_ratings()
@@ -332,6 +346,7 @@ def update_ratings_from_pdf(categories=None):
             vr_rating = None
             vr_risk_grade = None
             vr_avg_rating = None
+            resolved_aum = s["aum_cr"]
             if vr_match:
                 matched_count += 1
                 raw_r = vr_match.get("rating")
@@ -340,6 +355,8 @@ def update_ratings_from_pdf(categories=None):
                     rated_count += 1
                 vr_risk_grade = vr_match.get("risk_grade")
                 vr_avg_rating = vr_match.get("avg_rating")
+                if resolved_aum is None and vr_match.get("assets_cr"):
+                    resolved_aum = vr_match.get("assets_cr")
 
             # Match with CRISIL official rankings
             crisil_match = match_scheme_to_crisil(name, cat, crisil_ratings)
@@ -377,7 +394,7 @@ def update_ratings_from_pdf(categories=None):
                 "one_finance_rank": s["one_finance_rank"],
                 "advisorkhoj_volatility_rank": adv_rank,
                 "advisorkhoj_quartile": adv_q,
-                "aum_cr": s["aum_cr"],
+                "aum_cr": resolved_aum,
             }
 
             score, tier = compute_composite_rating(payload)
@@ -472,7 +489,7 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    target_cats = [args.category] if args.category else DIVERSIFIED_EQUITY_CATEGORIES
+    target_cats = [args.category] if args.category else ALL_CATEGORIES
 
     if args.sync:
         run_full_equity_pipeline(categories=target_cats, limit_per_cat=args.limit_per_cat)

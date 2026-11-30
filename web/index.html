@@ -56,10 +56,10 @@
         <span class="folio-tag">VOL. IV ── SEBI TIER 1 BENCHMARK INTELLIGENCE</span>
         <span class="folio-status"><span class="pulse-dot"></span> DAILY NAV INGESTION ACTIVE</span>
       </div>
-      <h1 class="masthead-title">EQUITY LEDGER <em>//</em> INDIA</h1>
+      <h1 class="masthead-title">MUTUAL FUND LEDGER <em>//</em> INDIA</h1>
       <p class="masthead-desc">
-        Exhaustive multi-agency repository tracking <strong>320+ direct equity mutual fund schemes</strong> across all 10 SEBI categories.
-        Every portfolio is mapped strictly to its designated Tier 1 Total Return Index (TRI), synthesizing <strong>Jensen's Alpha, Beta (&beta;), Sharpe, Sortino &amp; Capture Ratios</strong> across 5 independent rating institutions.
+        Exhaustive multi-agency repository tracking <strong>500+ direct Equity &amp; Hybrid mutual fund schemes</strong> across all 17 SEBI categories.
+        Every portfolio is mapped strictly to its designated Tier 1 benchmark, synthesizing <strong>Jensen's Alpha, Beta (&beta;), Sharpe, Sortino &amp; Capture Ratios</strong> across 5 independent rating institutions.
       </p>
 
       <!-- Running Live Benchmark Ticker Ribbon -->
@@ -73,6 +73,8 @@
           <div class="ticker-item"><span class="ticker-code">NIFTY MIDCAP 150 TRI</span><span class="ticker-meta">Mid Cap Mandate</span></div>
           <div class="ticker-divider">/</div>
           <div class="ticker-item"><span class="ticker-code">NIFTY SMALLCAP 250 TRI</span><span class="ticker-meta">Small Cap Mandate</span></div>
+          <div class="ticker-divider">/</div>
+          <div class="ticker-item"><span class="ticker-code">HYBRID &amp; ARBITRAGE</span><span class="ticker-meta">65:35 • 50:50 • 15:85 • Arbitrage</span></div>
           <div class="ticker-divider">/</div>
           <div class="ticker-item"><span class="ticker-code">10Y G-SEC YIELD</span><span class="ticker-meta">7.00% Risk-Free Baseline</span></div>
         </div>
@@ -94,12 +96,12 @@
         <div class="factsheet-cell" id="kpi-total-aum">
           <span class="cell-label">TRACKED INDUSTRY AUM</span>
           <span class="cell-value" id="stat-total-aum">₹31.3 Lakh Cr</span>
-          <span class="cell-sub">Active Equity Capital</span>
+          <span class="cell-sub">Equity &amp; Hybrid Capital</span>
         </div>
         <div class="factsheet-cell" id="kpi-categories">
           <span class="cell-label">SEBI MANDATED CLASSES</span>
-          <span class="cell-value" id="stat-categories-count">10</span>
-          <span class="cell-sub">Tier 1 Defined Universes</span>
+          <span class="cell-value" id="stat-categories-count">17</span>
+          <span class="cell-sub">10 Equity + 7 Hybrid</span>
         </div>
         <div class="factsheet-cell" id="kpi-ratings">
           <span class="cell-label">RATING FRAMEWORKS</span>
@@ -121,7 +123,7 @@
           <!-- Alternate Category Selection Dropdown -->
           <div class="category-select-wrapper" title="Alternate quick category switcher">
             <span class="category-select-icon" aria-hidden="true">🏷️</span>
-            <select id="category-dropdown-select" class="category-dropdown-select" aria-label="Select Equity Category">
+            <select id="category-dropdown-select" class="category-dropdown-select" aria-label="Select Fund Category">
             </select>
           </div>
         </div>
@@ -161,7 +163,7 @@
     <div class="chart-container-card" id="chart-section">
       <div class="workbench-layout">
         
-        <!-- Left: 3D/2D Scatter Analytical Stage -->
+        <!-- Left: 2D Scatter Analytical Stage -->
         <div class="workbench-stage">
           <div class="chart-header">
             <div class="chart-title-area">
@@ -171,33 +173,11 @@
                 <span class="chart-badge" id="chart-plotted-count">Calculating schemes...</span>
               </div>
               <p class="chart-sub" id="chart-subtitle">
-                X: Annualized Volatility (&sigma;) | Y: <span id="chart-y-axis-label">3Y CAGR (%)</span> | <span id="chart-z-axis-sub">Z: Sharpe Ratio | Size: AUM</span> | Drag to rotate 3D &bull; Hover for diagnostics
+                X: Annualized Volatility (&sigma;) | Y: <span id="chart-y-axis-label">3Y CAGR (%)</span> | Bubble Size: Live AUM &bull; Hover bubble for diagnostics &bull; Click to inspect
               </p>
             </div>
 
             <div class="chart-header-controls">
-              <!-- View Mode: 2D vs 3D -->
-              <div class="view-mode-group">
-                <span class="control-label">View:</span>
-                <div class="view-pill-toggle">
-                  <button type="button" class="view-tab-btn" id="btn-view-2d" data-view="2d" title="Standard 2D Risk-Return Bubble Scatter Plot">2D Bubble</button>
-                  <button type="button" class="view-tab-btn active" id="btn-view-3d" data-view="3d" title="Interactive 3D Perspective Orbit Plot">🧊 3D Orbit</button>
-                </div>
-              </div>
-
-              <!-- Third Dimension (Z-Axis / Metric) Selector -->
-              <div class="third-dim-group" id="third-dim-wrapper">
-                <label for="select-third-dim" class="control-label">Z-Axis:</label>
-                <select id="select-third-dim" class="control-select" title="Choose the metric represented on the 3rd dimension / Z-axis">
-                  <option value="sharpe_ratio" selected>Sharpe Ratio (Risk-Adjusted)</option>
-                  <option value="alpha">Jensen's Alpha (%)</option>
-                  <option value="beta">Beta (&beta; - Sensitivity)</option>
-                  <option value="aum_cr">Live AUM (₹ Cr)</option>
-                  <option value="sortino_ratio">Sortino Ratio</option>
-                  <option value="capture_ratio">Capture Ratio</option>
-                </select>
-              </div>
-
               <!-- Horizon Switcher -->
               <div class="horizon-switch-group">
                 <span class="control-label">Horizon:</span>
@@ -207,10 +187,16 @@
                 </div>
               </div>
 
-              <!-- Reset Camera (Visible in 3D Mode) -->
-              <button type="button" class="reset-cam-btn" id="btn-reset-camera" style="display: inline-flex;" title="Reset 3D camera rotation angle and zoom">
-                ↺ Reset View
-              </button>
+              <!-- 2D Zoom & Pan Controls -->
+              <div class="zoom-controls-group">
+                <span class="control-label">Zoom:</span>
+                <div class="zoom-pill-group">
+                  <button type="button" class="zoom-ctrl-btn" id="btn-zoom-out" title="Zoom Out">&minus;</button>
+                  <span class="zoom-level-badge" id="zoom-level-display">100%</span>
+                  <button type="button" class="zoom-ctrl-btn" id="btn-zoom-in" title="Zoom In">+</button>
+                </div>
+                <button type="button" class="zoom-ctrl-btn zoom-reset-btn" id="btn-zoom-reset" title="Reset Zoom &amp; Pan">↺ Reset</button>
+              </div>
             </div>
           </div>
 
@@ -223,7 +209,7 @@
               <span class="legend-item"><span class="dot average"></span> Tier 3</span>
               <span class="legend-item"><span class="dot below"></span> Tier 4 / Lagging</span>
             </div>
-            <div class="chart-aum-scale-legend" id="chart-aum-scale-legend" style="display: none;">
+            <div class="chart-aum-scale-legend" id="chart-aum-scale-legend" style="display: flex;">
               <span class="legend-title">AUM Size Scale:</span>
               <span class="aum-scale-item"><span class="aum-bubble-sample aum-sm"></span> &lt;₹1k Cr</span>
               <span class="aum-scale-item"><span class="aum-bubble-sample aum-md"></span> ~₹15k Cr</span>
@@ -237,7 +223,7 @@
             <!-- Floating Interactive Tooltip -->
             <div id="chart-tooltip" class="chart-tooltip" style="display: none;" role="tooltip"></div>
             <div class="chart-hint-overlay" id="chart-hint-overlay">
-              <span>🖱️ Drag to orbit 3D &bull; Scroll to zoom &bull; Hover bubble for instant inspection &bull; Click to open</span>
+              <span>🖱️ Scroll to zoom &bull; Drag to pan when zoomed &bull; Hover bubble for Rank &amp; CAPM diagnostics &bull; Click bubble to inspect</span>
             </div>
           </div>
         </div>
@@ -450,6 +436,11 @@
             <tr><td><strong>Multi Cap</strong></td><td>NIFTY 500 Multicap 50:25:25 TRI</td><td>Navi Nifty 500 Multicap Index Fund (152751)</td></tr>
             <tr><td><strong>Large &amp; Mid Cap</strong></td><td>NIFTY LargeMidcap 250 TRI</td><td>Edelweiss NIFTY LargeMidcap 250 Index Fund (149343)</td></tr>
             <tr><td><strong>ELSS / Focused / Value / Dividend</strong></td><td>NIFTY 500 TRI</td><td>Motilal Oswal Nifty 500 Index Fund (147625)</td></tr>
+            <tr><td><strong>Aggressive Hybrid</strong></td><td>CRISIL Hybrid 35+65 - Aggressive Index</td><td>HDFC Nifty 50 Index Fund (119063)</td></tr>
+            <tr><td><strong>Dynamic Asset Allocation / Balanced Hybrid</strong></td><td>NIFTY 50 Hybrid Composite Debt 50:50 Index</td><td>HDFC Nifty 50 Index Fund (119063)</td></tr>
+            <tr><td><strong>Multi Asset Allocation</strong></td><td>NIFTY 500 + Debt + Gold Composite Index</td><td>HDFC Nifty 50 Index Fund (119063)</td></tr>
+            <tr><td><strong>Equity Savings</strong></td><td>NIFTY Equity Savings Index</td><td>HDFC Nifty 50 Index Fund (119063)</td></tr>
+            <tr><td><strong>Conservative Hybrid / Arbitrage</strong></td><td>CRISIL Hybrid 85+15 / NIFTY 50 Arbitrage Index</td><td>HDFC Liquid Fund (119091)</td></tr>
           </tbody>
         </table>
 

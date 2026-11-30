@@ -53,6 +53,20 @@ def normalize_category_name(cat_str: str) -> Optional[str]:
         return "Dividend Yield"
     if "sectoral" in c or "thematic" in c:
         return "Sectoral & Thematic"
+    if "aggressive hybrid" in c:
+        return "Aggressive Hybrid"
+    if "balanced hybrid" in c:
+        return "Balanced Hybrid"
+    if "conservative hybrid" in c:
+        return "Conservative Hybrid"
+    if "dynamic asset allocation" in c or "balanced advantage" in c:
+        return "Dynamic Asset Allocation"
+    if "multi asset allocation" in c:
+        return "Multi Asset Allocation"
+    if "equity savings" in c:
+        return "Equity Savings"
+    if "arbitrage" in c:
+        return "Arbitrage"
     return None
 
 
@@ -73,7 +87,7 @@ def fetch_all_amfi_equity_schemes(plan_filter: str = "Direct", target_categories
             continue
 
         if line.startswith("Open Ended Schemes("):
-            m = re.search(r"Open Ended Schemes\((Equity Scheme[^\)]*)\)", line)
+            m = re.search(r"Open Ended Schemes\(((?:Equity|Hybrid) Scheme[^\)]*)\)", line)
             if m:
                 norm = normalize_category_name(m.group(1))
                 if target_categories is None or (norm in target_categories):
@@ -200,20 +214,29 @@ def fetch_nav_history(scheme_code: int, max_retries: int = 3) -> Tuple[Optional[
     return None, []
 
 
-def fetch_nav_history_batch(scheme_codes: List[int], max_workers: int = 8) -> Dict[int, List[Dict]]:
+def fetch_nav_history_batch(scheme_codes: List[int], max_workers: int = 5) -> Dict[int, List[Dict]]:
     """
     Fetches full historical NAV series concurrently across multiple scheme codes.
+    Performs a low-concurrency second pass retry for any schemes that timed out or rate-limited.
     Returns mapping: {scheme_code: nav_records_list}.
     """
     results: Dict[int, List[Dict]] = {}
-    with ThreadPoolExecutor(max_workers=max_workers) as executor:
-        future_to_code = {executor.submit(fetch_nav_history, code): code for code in scheme_codes}
-        for future in as_completed(future_to_code):
-            code = future_to_code[future]
-            try:
-                meta, navs = future.result()
-                if navs:
-                    results[code] = navs
-            except Exception as e:
-                print(f"[Error] Batch fetch failed for code {code}: {e}")
+
+    def _run_pass(codes: List[int], workers: int):
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            future_to_code = {executor.submit(fetch_nav_history, code): code for code in codes}
+            for future in as_completed(future_to_code):
+                code = future_to_code[future]
+                try:
+                    meta, navs = future.result()
+                    if navs:
+                        results[code] = navs
+                except Exception as e:
+                    print(f"[Error] Batch fetch failed for code {code}: {e}")
+
+    _run_pass(scheme_codes, min(max_workers, 5))
+    missing = [c for c in scheme_codes if c not in results]
+    if missing:
+        time.sleep(1.5)
+        _run_pass(missing, 2)
     return results

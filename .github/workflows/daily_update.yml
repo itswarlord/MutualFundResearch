@@ -1,9 +1,9 @@
-name: Daily Indian Equity Mutual Fund Sync
+name: Daily Indian Equity & Hybrid Mutual Fund Sync
 
 on:
   schedule:
-    # Run weekdays at 18:00 UTC (23:30 IST, after AMFI publishes daily closing NAVs)
-    - cron: '0 18 * * 1-5'
+    # Run every day at 18:00 UTC (23:30 IST, after AMFI publishes daily closing NAVs)
+    - cron: '0 18 * * *'
   workflow_dispatch: # Allows on-demand manual trigger from GitHub UI
 
 permissions:
@@ -31,20 +31,20 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y poppler-utils
 
+      - name: Run Full Equity & Hybrid Pipeline
+        run: |
+          python3 src/main.py --sync
+
       - name: Run Test Suite
         run: |
           python3 -m unittest discover tests -v
-
-      - name: Run Full Equity Pipeline
-        run: |
-          python3 src/main.py --sync
 
       - name: Commit and Push Updated Datasets & Web JSON
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add data/ web/data/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update: Daily Equity NAVs, Benchmarks & Ratings [$(date -u +'%Y-%m-%d')] [skip ci]" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update: Daily Equity & Hybrid NAVs, Benchmarks & Ratings [$(date -u +'%Y-%m-%d')] [skip ci]" && git push)
 
   deploy-pages:
     needs: sync-data

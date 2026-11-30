@@ -709,6 +709,20 @@ body {
   font-weight: 700;
 }
 
+.cat-group-divider {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  margin: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-brass);
+  border-left: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
 /* Active Category Banner */
 .active-category-banner {
   background: var(--bg-surface);
@@ -888,15 +902,12 @@ body {
   text-transform: uppercase;
 }
 
-.view-mode-group,
-.third-dim-group,
 .horizon-switch-group {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.view-pill-toggle,
 .horizon-pill-toggle {
   background: var(--bg-input);
   border: 1px solid var(--border-hairline);
@@ -906,7 +917,6 @@ body {
   gap: 2px;
 }
 
-.view-tab-btn,
 .horizon-tab-btn {
   background: transparent;
   border: none;
@@ -920,49 +930,70 @@ body {
   transition: var(--transition);
 }
 
-.view-tab-btn:hover:not(.active),
 .horizon-tab-btn:hover:not(.active) {
   color: var(--text-main);
 }
 
-.view-tab-btn.active,
 .horizon-tab-btn.active {
   background: var(--accent-brass);
   color: #0e1411;
   font-weight: 700;
 }
 
-.control-select {
-  background: var(--bg-input);
-  border: 1px solid var(--border-hairline);
-  color: var(--text-main);
-  font-family: var(--font-sans);
-  font-size: 11.5px;
-  border-radius: var(--radius-xs);
-  padding: 4px 8px;
-  cursor: pointer;
-  outline: none;
+.zoom-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.control-select:focus {
-  border-color: var(--accent-brass);
-}
-
-.reset-cam-btn {
-  padding: 4px 10px;
+.zoom-pill-group {
   background: var(--bg-input);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-xs);
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.zoom-ctrl-btn {
+  background: transparent;
+  border: none;
   color: var(--text-muted);
+  padding: 3px 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-xs);
   cursor: pointer;
   transition: var(--transition);
 }
 
-.reset-cam-btn:hover {
-  border-color: var(--accent-brass);
+.zoom-ctrl-btn:hover {
+  background: var(--accent-brass-dim);
   color: var(--accent-brass);
+}
+
+.zoom-level-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  padding: 0 6px;
+  min-width: 42px;
+  text-align: center;
+}
+
+.zoom-reset-btn {
+  background: var(--bg-input);
+  border: 1px solid var(--border-hairline);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+}
+
+.zoom-reset-btn:hover {
+  border-color: var(--accent-brass);
 }
 
 /* Legends Row */
