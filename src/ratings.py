@@ -367,7 +367,7 @@ def compute_composite_rating(ratings_dict: Dict) -> Tuple[float, str]:
 
 # ==============================================================================
 # Value Research Mutual Fund Insight PDF Extraction & Matching Engine
-# Parses official Scoreboard from Page 85 onwards (Pages 87-111)
+# Parses official Scoreboard (Pages 71-95 in Jan 2027 edition)
 # ==============================================================================
 
 AMC_PATTERNS = [
@@ -445,6 +445,7 @@ AMC_PATTERNS = [
     ("carnelian", "carnelian"),
     ("choice", "choice"),
     ("angel one", "angel one"),
+    ("ask", "ask"),
 ]
 
 
@@ -483,27 +484,78 @@ def clean_fund_tokens(name: str) -> str:
     return s
 
 
+def _resolve_default_vr_pdf_path(repo_root: str) -> Optional[str]:
+    """Resolves the most recent Value Research Mutual Fund Insight PDF in reference/."""
+    preferred = [
+        os.path.join(repo_root, "reference", "mutual-fund-insight - Jan 2027.pdf"),
+        os.path.join(repo_root, "reference", "Mutual Fund Insight Nov 2026.pdf"),
+        os.path.join(repo_root, "reference", "mutual-fund-insight - May 2026.pdf"),
+    ]
+    for path in preferred:
+        if os.path.exists(path):
+            return path
+
+    mfi_candidates = sorted(
+        [
+            p for p in glob.glob(os.path.join(repo_root, "reference", "*.pdf"))
+            if "insight" in os.path.basename(p).lower()
+        ],
+        key=os.path.getmtime,
+        reverse=True,
+    )
+    if mfi_candidates:
+        return mfi_candidates[0]
+
+    candidates = sorted(
+        glob.glob(os.path.join(repo_root, "reference", "*.pdf")),
+        key=os.path.getmtime,
+        reverse=True,
+    )
+    return candidates[0] if candidates else None
+
+
+def _resolve_vr_scoreboard_range(pdf_path: str) -> Tuple[int, int, str]:
+    """Determines (start_page, end_page, pdftotext_mode) for a Value Research MFI PDF."""
+    base = os.path.basename(pdf_path).lower()
+    if "may 2026" in base:
+        return (87, 111, "-layout")
+    if "nov 2026" in base:
+        return (104, 128, "-raw")
+    if "jan 2027" in base:
+        return (71, 95, "-raw")
+
+    # Auto-detect scoreboard table pages for future issues
+    try:
+        info = subprocess.check_output(["pdfinfo", pdf_path]).decode("utf-8", errors="replace")
+        m_pages = re.search(r"Pages:\s+(\d+)", info)
+        total_pages = int(m_pages.group(1)) if m_pages else 140
+        cat_pages = []
+        for p in range(50, total_pages + 1):
+            out = subprocess.check_output(["pdftotext", "-raw", "-f", str(p), "-l", str(p), pdf_path, "-"]).decode("utf-8", errors="replace")
+            if "SCOREBOARD Index" in out:
+                break
+            if re.search(r"(?:Equity|Debt|Hybrid|Commodities):\s*[A-Za-z]", out):
+                cat_pages.append(p)
+        if cat_pages:
+            return (cat_pages[0], cat_pages[-1], "-raw")
+    except Exception:
+        pass
+
+    return (71, 95, "-raw")
+
+
 def parse_value_research_pdf_scoreboard(
     pdf_path: Optional[str] = None,
     cache_path: Optional[str] = None
 ) -> List[Dict[str, Any]]:
     """
     Parses official Value Research Fund Ratings & Metrics from the reference PDF.
-    Uses Mutual Fund Insight Nov 2026.pdf (pages 104-128) with pdftotext -raw
-    so diagonal watermarks never split fund rows. Falls back to May 2026 PDF if absent.
+    Uses mutual-fund-insight - Jan 2027.pdf (pages 71-95) with pdftotext -raw
+    so diagonal watermarks never split fund rows. Falls back to Nov/May 2026 PDFs if absent.
     """
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if pdf_path is None:
-        nov_pdf = os.path.join(repo_root, "reference", "Mutual Fund Insight Nov 2026.pdf")
-        may_pdf = os.path.join(repo_root, "reference", "mutual-fund-insight - May 2026.pdf")
-        if os.path.exists(nov_pdf):
-            pdf_path = nov_pdf
-        elif os.path.exists(may_pdf):
-            pdf_path = may_pdf
-        else:
-            candidates = glob.glob(os.path.join(repo_root, "reference", "*.pdf"))
-            if candidates:
-                pdf_path = candidates[0]
+        pdf_path = _resolve_default_vr_pdf_path(repo_root)
 
     if not pdf_path or not os.path.exists(pdf_path):
         print(f"[Warning] Value Research reference PDF not found at {pdf_path}")
@@ -512,9 +564,7 @@ def parse_value_research_pdf_scoreboard(
     if cache_path is None:
         cache_path = os.path.join(repo_root, "data", "valueresearch_pdf_ratings.json")
 
-    is_may_2026 = "may 2026" in os.path.basename(pdf_path).lower()
-    start_page, end_page = (87, 111) if is_may_2026 else (104, 128)
-    pdftotext_mode = "-layout" if is_may_2026 else "-raw"
+    start_page, end_page, pdftotext_mode = _resolve_vr_scoreboard_range(pdf_path)
 
     print(f"[Value Research PDF] Extracting Scoreboard ratings from: {os.path.basename(pdf_path)} (Pages {start_page}-{end_page})...")
     parsed_funds: List[Dict[str, Any]] = []
@@ -633,12 +683,10 @@ def get_or_load_vr_pdf_ratings(
         cache_path = os.path.join(repo_root, "data", "valueresearch_pdf_ratings.json")
 
     if pdf_path is None:
-        nov_pdf = os.path.join(repo_root, "reference", "Mutual Fund Insight Nov 2026.pdf")
-        may_pdf = os.path.join(repo_root, "reference", "mutual-fund-insight - May 2026.pdf")
-        pdf_path = nov_pdf if os.path.exists(nov_pdf) else may_pdf
+        pdf_path = _resolve_default_vr_pdf_path(repo_root)
 
     # If cache exists, is newer than PDF, and matches the target PDF filename, load from cache
-    if os.path.exists(cache_path) and os.path.exists(pdf_path):
+    if pdf_path and os.path.exists(cache_path) and os.path.exists(pdf_path):
         if os.path.getmtime(cache_path) >= os.path.getmtime(pdf_path):
             try:
                 with open(cache_path, "r", encoding="utf-8") as f:

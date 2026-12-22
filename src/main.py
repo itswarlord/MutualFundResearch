@@ -192,7 +192,7 @@ def run_full_equity_pipeline(categories=None, limit_per_cat=0, plan_filter="Dire
     print("\n[6/6] Ingesting multi-agency ratings, computing composite scores, and ranking BEST to WORST...")
     adv_cat_rankings = compute_advisorkhoj_category_volatility_rankings(cat_vol_tuples)
 
-    # Ingest Value Research official Scoreboard ratings from reference PDF (Page 85 onwards)
+    # Ingest Value Research official Scoreboard ratings from reference PDF (Pages 71-95 in Jan 2027 edition)
     pdf_ratings = get_or_load_vr_pdf_ratings()
     print(f"Loaded Value Research Scoreboard records ({len(pdf_ratings)} funds from reference PDF).")
 

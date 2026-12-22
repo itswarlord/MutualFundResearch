@@ -44,43 +44,43 @@ Each category is also exported as an individual, clean CSV file, sorted with **"
 ---
 
 ## 🏆 Category Leaderboard Snapshots (BEST to WORST)
-*Synthesized using multi-agency ratings including official **Value Research Scoreboard (Pages 85–111 in reference PDF)**, **CRISIL Mutual Fund Rankings (CMFR)** live from CRISIL Research Intelligence (`intelligence.crisil.com`), Morningstar, 1 Finance, and Advisorkhoj.*
+*Synthesized using multi-agency ratings including official **Value Research Scoreboard (Pages 71–95 in Jan 2027 reference PDF)**, **CRISIL Mutual Fund Rankings (CMFR)** live from CRISIL Research Intelligence (`intelligence.crisil.com`), Morningstar, 1 Finance, and Advisorkhoj.*
 
 ### 1. Flexi Cap Funds (Top 5)
 | Rank | Scheme Name | Tier & Score | 3Y CAGR | Std Dev | Sharpe | Beta | Alpha | Capture Ratio | VR Rating | Live AUM (₹ Cr) |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **01** | **Parag Parikh Flexi Cap Fund** | **BEST (97.5/100)** | 12.29% | **9.90%** | 0.53 | **0.61** | **+4.26%** | **1.44** | **5★ (Low Risk)** | **₹145,070 Cr** |
-| **02** | **HDFC Flexi Cap Fund** | **BEST (96.0/100)** | 14.39% | 12.12% | **0.61** | 0.80 | **+5.96%** | **1.32** | **5★ (Low Risk)** | **₹108,547 Cr** |
-| **03** | **WhiteOak Capital Flexi Cap Fund** | **BEST (75.7/100)** | 13.14% | 13.83% | 0.44 | 0.94 | **+4.26%** | **1.18** | **4★ (-Avg Risk)** | ₹9,325 Cr |
-| **04** | **Mahindra Manulife Flexi Cap Fund**| **BEST (75.1/100)** | 8.43% | 13.69% | 0.10 | 0.93 | -0.45% | 0.97 | **4★ (-Avg Risk)** | ₹1,510 Cr |
-| **05** | **Invesco India Flexi Cap Fund** | **Tier 2 (74.9/100)** | **15.41%** | 15.69% | 0.54 | 1.03 | **+6.39%** | **1.27** | **5★ (Avg Risk)** | ₹5,437 Cr |
+| **01** | **HDFC Flexi Cap Fund** | **BEST (88.0/100)** | 15.23% | 12.26% | **0.67** | 0.81 | **+6.91%** | **1.43** | **5★ (Low Risk)** | **₹124,983 Cr** |
+| **02** | **Bank of India Flexi Cap Fund** | **BEST (82.0/100)** | 14.50% | 17.64% | 0.43 | 1.12 | **+5.67%** | **1.29** | **5★ (+Avg Risk)** | ₹3,598 Cr |
+| **03** | **Parag Parikh Flexi Cap Fund** | **BEST (81.6/100)** | 11.40% | **10.03%** | 0.44 | **0.61** | **+3.35%** | **1.39** | **4★ (Low Risk)** | **₹161,562 Cr** |
+| **04** | **Aditya Birla Sun Life Flexi Cap Fund**| **BEST (81.0/100)** | 13.71% | 13.46% | 0.50 | 0.91 | **+5.22%** | **1.27** | **4★ (-Avg Risk)** | **₹27,982 Cr** |
+| **05** | **ITI Flexi Cap Fund** | **BEST (78.2/100)** | **17.03%** | 16.48% | 0.61 | 1.08 | **+8.27%** | **1.43** | **5★ (Avg Risk)** | ₹1,884 Cr |
 
 ### 2. Large Cap Funds (Top 5)
 | Rank | Scheme Name | Tier & Score | 3Y CAGR | Std Dev | Sharpe | Beta | Alpha | Capture Ratio | VR Rating | Live AUM (₹ Cr) |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **01** | **ICICI Prudential Large Cap (Bluechip)** | **BEST (94.2/100)** | 9.57% | 12.73% | 0.20 | 0.91 | **+1.86%** | **1.03** | **5★ (Low Risk)** | **₹76,352 Cr** |
-| **02** | **DSP Large Cap Fund** | **BEST (92.9/100)** | 10.04% | 12.36% | 0.25 | 0.86 | **+2.34%** | **1.08** | **5★ (Low Risk)** | ₹6,642 Cr |
-| **03** | **Nippon India Large Cap Fund** | **BEST (83.9/100)** | 10.08% | 13.29% | 0.23 | 0.97 | **+2.28%** | **1.07** | **5★ (Low Risk)** | **₹51,296 Cr** |
-| **04** | **SBI Large Cap Fund** | **BEST (82.8/100)** | 8.02% | 12.63% | 0.08 | 0.90 | +0.31% | 0.97 | **4★ (-Avg Risk)** | **₹52,373 Cr** |
-| **05** | **HDFC Large Cap Fund** | **BEST (82.2/100)** | 7.54% | 12.44% | 0.04 | 0.97 | -0.21% | 0.96 | **5★ (Low Risk)** | **₹37,294 Cr** |
+| **01** | **Bajaj Finserv Large Cap Fund** | **BEST (84.7/100)** | N/A | 12.97% | N/A | 0.93 | **+1.56%** | **1.12** | NR | ₹1,762 Cr |
+| **02** | **Invesco India Large Cap Fund** | **BEST (82.2/100)** | **13.51%** | 14.65% | **0.44** | 1.01 | **+5.55%** | **1.28** | **5★ (+Avg Risk)** | ₹2,355 Cr |
+| **03** | **Nippon India Large Cap Fund** | **BEST (78.8/100)** | 10.85% | 13.84% | 0.28 | 0.97 | **+2.92%** | **1.15** | **5★ (Low Risk)** | **₹52,109 Cr** |
+| **04** | **Baroda BNP Paribas Large Cap Fund** | **BEST (77.8/100)** | 11.06% | 13.40% | 0.30 | 0.94 | **+3.17%** | **1.15** | **4★ (-Avg Risk)** | ₹2,487 Cr |
+| **05** | **ICICI Prudential Large Cap (Bluechip)** | **BEST (77.7/100)** | 9.78% | **12.94%** | 0.21 | **0.91** | **+1.91%** | **1.09** | **4★ (Low Risk)** | **₹76,895 Cr** |
 
 ### 3. Mid Cap Funds (Top 5)
 | Rank | Scheme Name | Tier & Score | 3Y CAGR | Std Dev | Sharpe | Beta | Alpha | Capture Ratio | VR Rating | Live AUM (₹ Cr) |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **01** | **HDFC Mid Cap Fund** | **BEST (93.1/100)** | 15.27% | 13.56% | 0.61 | 0.84 | **+3.50%** | **1.11** | **5★ (Low Risk)** | **₹101,856 Cr** |
-| **02** | **WhiteOak Capital Mid Cap Fund** | **BEST (85.6/100)** | **19.17%** | 14.54% | 0.84 | 0.90 | **+7.13%** | **1.24** | **5★ (Low Risk)** | ₹7,540 Cr |
-| **03** | **Nippon India Growth Mid Cap Fund**| **BEST (82.0/100)** | 15.64% | 14.63% | 0.59 | 0.95 | **+3.17%** | **1.10** | **5★ (-Avg Risk)** | **₹50,176 Cr** |
-| **04** | **Edelweiss Mid Cap Fund** | **BEST (82.0/100)** | 18.18% | 14.77% | 0.76 | 0.95 | **+5.82%** | **1.21** | **5★ (-Avg Risk)** | ₹19,230 Cr |
-| **05** | **Baroda BNP Paribas Mid Cap Fund** | **BEST (80.6/100)** | 14.22% | 13.92% | 0.52 | 0.86 | **+2.25%** | **1.05** | **4★ (Low Risk)** | ₹2,503 Cr |
+| **01** | **WhiteOak Capital Mid Cap Fund** | **BEST (88.5/100)** | 18.15% | 15.97% | 0.70 | 0.90 | **+7.54%** | **1.32** | **5★ (Low Risk)** | ₹8,760 Cr |
+| **02** | **Invesco India Mid Cap Fund** | **BEST (82.0/100)** | **23.06%** | 17.44% | **0.92** | 0.95 | **+12.23%** | **1.50** | **5★ (Avg Risk)** | ₹15,831 Cr |
+| **03** | **Edelweiss Mid Cap Fund** | **BEST (81.6/100)** | 16.08% | 16.69% | 0.54 | 0.95 | **+5.28%** | **1.22** | **5★ (-Avg Risk)** | **₹18,725 Cr** |
+| **04** | **Bank of India Mid Cap Fund** | **BEST (80.8/100)** | N/A | **14.63%** | N/A | **0.88** | +0.42% | 0.93 | NR | ₹781 Cr |
+| **05** | **HSBC Midcap Fund** | **BEST (80.7/100)** | 20.11% | 19.02% | 0.69 | 1.04 | **+8.92%** | **1.38** | **5★ (Avg Risk)** | **₹16,772 Cr** |
 
 ### 4. Small Cap Funds (Top 5)
 | Rank | Scheme Name | Tier & Score | 3Y CAGR | Std Dev | Sharpe | Beta | Alpha | Capture Ratio | VR Rating | Live AUM (₹ Cr) |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **01** | **BANDHAN Small Cap Fund** | **BEST (83.9/100)** | **22.10%** | 17.43% | 0.87 | 0.89 | **+11.41%**| **1.39** | **5★ (Avg Risk)** | **₹35,856 Cr** |
-| **02** | **Invesco India Small Cap Fund** | **BEST (82.4/100)** | 19.45% | 17.99% | 0.69 | 0.90 | **+8.72%** | **1.27** | **5★ (-Avg Risk)** | ₹16,131 Cr |
-| **03** | **Axis Small Cap Fund** | **BEST (82.1/100)** | 12.90% | 15.05% | 0.39 | 0.76 | **+2.72%** | **1.03** | **4★ (Low Risk)** | **₹30,678 Cr** |
-| **04** | **Nippon India Small Cap Fund** | **BEST (77.2/100)** | 12.62% | 16.60% | 0.34 | 0.85 | **+2.06%** | **1.02** | **4★ (-Avg Risk)** | **₹80,906 Cr** |
-| **05** | **Edelweiss Small Cap Fund** | **BEST (76.8/100)** | 12.77% | 16.38% | 0.35 | 0.82 | **+2.27%** | **1.03** | **4★ (Low Risk)** | ₹7,000 Cr |
+| **01** | **BANDHAN Small Cap Fund** | **BEST (83.2/100)** | 17.81% | 17.37% | 0.62 | **0.89** | **+8.58%** | **1.32** | **5★ (Avg Risk)** | **₹38,708 Cr** |
+| **02** | **Bajaj Finserv Small Cap Fund** | **BEST (82.9/100)** | N/A | **15.75%** | N/A | 0.90 | **+8.23%** | **1.33** | NR | ₹2,966 Cr |
+| **03** | **ITI Small Cap Fund** | **BEST (80.3/100)** | 19.15% | 19.39% | 0.63 | 0.98 | **+9.69%** | **1.41** | **5★ (Low Risk)** | ₹3,936 Cr |
+| **04** | **Invesco India Small Cap Fund** | **BEST (77.9/100)** | **20.90%** | 18.04% | **0.77** | 0.90 | **+11.65%** | **1.47** | **5★ (-Avg Risk)** | **₹19,298 Cr** |
+| **05** | **Bank of India Small Cap Fund** | **Tier 2 (73.6/100)** | 16.44% | 19.08% | 0.49 | 0.95 | **+7.05%** | **1.27** | **4★ (Avg Risk)** | ₹4,062 Cr |
 
 ---
 
@@ -135,7 +135,7 @@ This command concurrently ingests all 320+ schemes, computes rolling returns and
 ```bash
 python3 src/main.py --update-ratings
 ```
-Parses the official Value Research *Mutual Fund Insight* Scoreboard from `reference/` (Page 85 onwards), matches funds to the database with AMC-strict verification, re-computes composite scores, and regenerates all CSV, Excel, and Web files.
+Parses the official Value Research *Mutual Fund Insight* Scoreboard from `reference/` (Pages 71–95 in the Jan 2027 edition), matches funds to the database with AMC-strict verification, re-computes composite scores, and regenerates all CSV, Excel, and Web files.
 
 ### 3. Run for a Specific Category
 ```bash

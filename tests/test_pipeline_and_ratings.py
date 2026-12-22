@@ -58,7 +58,7 @@ class TestValueResearchPdfParser(unittest.TestCase):
         cls.pdf_funds = get_or_load_vr_pdf_ratings()
 
     def test_pdf_extraction_count(self):
-        """Verifies that the parser extracted all funds from pages 87-111."""
+        """Verifies that the parser extracted all funds from Scoreboard pages (71-95 in Jan 2027 PDF)."""
         self.assertGreaterEqual(len(self.pdf_funds), 900, "Should extract at least 900 funds from Scoreboard")
         self.assertIn("name", self.pdf_funds[0])
         self.assertIn("category", self.pdf_funds[0])
@@ -852,8 +852,8 @@ class TestGeminiAISummarizer(unittest.TestCase):
             self.assertIn(f'"{m}"', js)
 
 
-class TestNov2026PDFAndHybridExtraction(unittest.TestCase):
-    """Tests Value Research Nov 2026 PDF extraction, watermark bypass, and Hybrid categories."""
+class TestJan2027PDFAndHybridExtraction(unittest.TestCase):
+    """Tests Value Research Jan 2027 PDF extraction, watermark bypass, and Hybrid categories."""
 
     @classmethod
     def setUpClass(cls):
@@ -862,9 +862,9 @@ class TestNov2026PDFAndHybridExtraction(unittest.TestCase):
             cls.payload = json.load(f)
         cls.funds = cls.payload.get("funds", [])
 
-    def test_nov_2026_pdf_source_and_count(self):
-        """Verifies ratings cache comes from Mutual Fund Insight Nov 2026.pdf with ~999 funds."""
-        self.assertEqual(self.payload.get("source_pdf"), "Mutual Fund Insight Nov 2026.pdf")
+    def test_jan_2027_pdf_source_and_count(self):
+        """Verifies ratings cache comes from mutual-fund-insight - Jan 2027.pdf with ~999 funds."""
+        self.assertEqual(self.payload.get("source_pdf"), "mutual-fund-insight - Jan 2027.pdf")
         self.assertGreaterEqual(len(self.funds), 990)
 
     def test_watermarked_lines_uncorrupted(self):
@@ -882,7 +882,7 @@ class TestNov2026PDFAndHybridExtraction(unittest.TestCase):
             self.assertIsNotNone(names[target].get("rating"), f"Missing rating for {target}")
 
     def test_hybrid_categories_in_pdf(self):
-        """Verifies all 7 Hybrid categories are extracted from pages 118-122 of Nov 2026 PDF."""
+        """Verifies all 7 Hybrid categories are extracted from pages 85-89 of Jan 2027 PDF."""
         pdf_cats = {f.get("category") for f in self.funds}
         for cat in [
             "Aggressive Hybrid",
@@ -901,6 +901,7 @@ class TestNov2026PDFAndHybridExtraction(unittest.TestCase):
         self.assertEqual(extract_amc("JioBlackRock Flexi Cap Fund"), "jioblackrock")
         self.assertEqual(extract_amc("Capitalmind Flexi Cap Fund"), "capitalmind")
         self.assertEqual(extract_amc("Templeton India Value Fund"), "franklin")
+        self.assertEqual(extract_amc("ASK Liquid Fund"), "ask")
 
 
 class TestHybridPipelineIntegration(unittest.TestCase):
