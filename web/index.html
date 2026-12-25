@@ -54,7 +54,7 @@
     <div class="masthead-main">
       <div class="masthead-meta-row">
         <span class="folio-tag">VOL. IV ── SEBI TIER 1 BENCHMARK INTELLIGENCE</span>
-        <span class="folio-status"><span class="pulse-dot"></span> DAILY NAV INGESTION ACTIVE</span>
+        <span class="folio-status"><span class="pulse-dot"></span> <span id="folio-updated-date">DAILY NAV INGESTION ACTIVE</span></span>
       </div>
       <h1 class="masthead-title">MUTUAL FUND LEDGER <em>//</em> INDIA</h1>
       <p class="masthead-desc">
@@ -90,12 +90,12 @@
       <div class="factsheet-rows">
         <div class="factsheet-cell" id="kpi-total-funds">
           <span class="cell-label">TOTAL DIRECT SCHEMES</span>
-          <span class="cell-value" id="stat-funds-count">323</span>
+          <span class="cell-value" id="stat-funds-count">—</span>
           <span class="cell-sub">Growth Option Ledgers</span>
         </div>
         <div class="factsheet-cell" id="kpi-total-aum">
           <span class="cell-label">TRACKED INDUSTRY AUM</span>
-          <span class="cell-value" id="stat-total-aum">₹31.3 Lakh Cr</span>
+          <span class="cell-value" id="stat-total-aum">—</span>
           <span class="cell-sub">Equity &amp; Hybrid Capital</span>
         </div>
         <div class="factsheet-cell" id="kpi-categories">
@@ -233,59 +233,59 @@
           <div class="inspector-header">
             <div class="inspector-badge-row">
               <span class="inspector-status-badge"><span class="pulse-dot"></span> LIVE FOCUS</span>
-              <span class="inspector-rank-pill" id="inspector-rank-badge">#1 IN CATEGORY</span>
+              <span class="inspector-rank-pill" id="inspector-rank-badge">#— IN CATEGORY</span>
             </div>
-            <h4 class="inspector-scheme-title" id="inspector-scheme-name">Parag Parikh Flexi Cap Fund</h4>
-            <div class="inspector-meta" id="inspector-meta">PPFAS Mutual Fund • Direct Growth</div>
+            <h4 class="inspector-scheme-title" id="inspector-scheme-name">Loading scheme...</h4>
+            <div class="inspector-meta" id="inspector-meta">Direct Plan • Growth</div>
           </div>
 
           <div class="inspector-metrics-grid">
             <div class="inspector-metric-card">
               <span class="im-label">Jensen's Alpha (&alpha;)</span>
-              <span class="im-val val-pos" id="inspector-alpha">+4.28%</span>
+              <span class="im-val" id="inspector-alpha">—</span>
             </div>
             <div class="inspector-metric-card">
               <span class="im-label">Beta (&beta; Sensitivity)</span>
-              <span class="im-val" id="inspector-beta">0.76</span>
+              <span class="im-val" id="inspector-beta">—</span>
             </div>
             <div class="inspector-metric-card">
               <span class="im-label">Sharpe Ratio</span>
-              <span class="im-val" id="inspector-sharpe">1.14</span>
+              <span class="im-val" id="inspector-sharpe">—</span>
             </div>
             <div class="inspector-metric-card">
               <span class="im-label">Sortino Ratio</span>
-              <span class="im-val" id="inspector-sortino">1.82</span>
+              <span class="im-val" id="inspector-sortino">—</span>
             </div>
             <div class="inspector-metric-card">
               <span class="im-label">Annual Volatility (&sigma;)</span>
-              <span class="im-val" id="inspector-volatility">11.20%</span>
+              <span class="im-val" id="inspector-volatility">—</span>
             </div>
             <div class="inspector-metric-card">
               <span class="im-label">Capture Ratio</span>
-              <span class="im-val" id="inspector-capture">1.38</span>
+              <span class="im-val" id="inspector-capture">—</span>
             </div>
             <div class="inspector-metric-card">
               <span class="im-label">Live AUM</span>
-              <span class="im-val" id="inspector-aum">₹82,410 Cr</span>
+              <span class="im-val" id="inspector-aum">—</span>
             </div>
             <div class="inspector-metric-card">
               <span class="im-label">Direct TER</span>
-              <span class="im-val" id="inspector-ter">0.62%</span>
+              <span class="im-val" id="inspector-ter">—</span>
             </div>
           </div>
 
           <div class="inspector-ratings-row" id="inspector-ratings-row">
             <div class="inspector-rating-item">
               <span class="ir-agency">Morningstar</span>
-              <span class="ir-val" id="inspector-ms">★★★★★</span>
+              <span class="ir-val" id="inspector-ms">—</span>
             </div>
             <div class="inspector-rating-item">
               <span class="ir-agency">Value Research</span>
-              <span class="ir-val" id="inspector-vr">5 Stars</span>
+              <span class="ir-val" id="inspector-vr">—</span>
             </div>
             <div class="inspector-rating-item">
               <span class="ir-agency">CRISIL Rank</span>
-              <span class="ir-val" id="inspector-crisil">Rank 1</span>
+              <span class="ir-val" id="inspector-crisil">—</span>
             </div>
           </div>
 
@@ -377,9 +377,9 @@
   <aside class="fund-drawer" id="fund-drawer">
     <div class="drawer-header">
       <div>
-        <span class="drawer-category-badge" id="drawer-category">Flexi Cap Fund</span>
-        <h3 class="drawer-scheme-name" id="drawer-scheme-name">Parag Parikh Flexi Cap Fund</h3>
-        <div class="drawer-meta-line" id="drawer-meta-line">PPFAS Mutual Fund • Direct Growth</div>
+        <span class="drawer-category-badge" id="drawer-category">—</span>
+        <h3 class="drawer-scheme-name" id="drawer-scheme-name">Scheme Details</h3>
+        <div class="drawer-meta-line" id="drawer-meta-line">Direct Plan • Growth</div>
       </div>
       <button class="drawer-close-btn" id="drawer-close-btn">&times;</button>
     </div>
@@ -405,9 +405,8 @@
           Rather than relying on a single rating agency, funds are scored using a weighted synthesis across 5 major analytical frameworks:
         </p>
         <div class="methodology-weights">
-          <div class="weight-item"><strong>Morningstar Stars:</strong> 20%</div>
-          <div class="weight-item"><strong>Morningstar Medalist:</strong> 10%</div>
-          <div class="weight-item"><strong>Value Research Stars:</strong> 20%</div>
+          <div class="weight-item"><strong>Morningstar Stars:</strong> 25%</div>
+          <div class="weight-item"><strong>Value Research Stars:</strong> 25%</div>
           <div class="weight-item"><strong>CRISIL CMFR Rank:</strong> 20%</div>
           <div class="weight-item"><strong>1 Finance Score:</strong> 15%</div>
           <div class="weight-item"><strong>Advisorkhoj Volatility:</strong> 15%</div>

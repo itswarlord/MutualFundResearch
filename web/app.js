@@ -131,11 +131,11 @@ function setupEventListeners() {
     const toggleBtn = document.getElementById("btn-toggle-scatter");
     if (state.showChart) {
       chartSection.style.display = "block";
-      toggleBtn.textContent = "✕ Hide Risk-Return Chart";
+      toggleBtn.textContent = "✕ Hide Frontier Chart";
       drawRiskReturnChart();
     } else {
       chartSection.style.display = "none";
-      toggleBtn.textContent = "📈 Toggle Risk-Return Chart";
+      toggleBtn.textContent = "📈 Show Frontier Chart";
       const tooltip = document.getElementById("chart-tooltip");
       if (tooltip) tooltip.style.display = "none";
     }
@@ -382,12 +382,20 @@ async function loadFundsData() {
     state.rawFunds = data.funds || [];
     state.categories = data.categories || [];
 
-    // Update KPI Header stats
+    // Update KPI Header stats & live sync timestamp
     document.getElementById("stat-funds-count").textContent = data.total_funds || state.rawFunds.length;
     document.getElementById("stat-categories-count").textContent = state.categories.length;
     if (data.total_aum_cr) {
       const lakhCr = (data.total_aum_cr / 100000).toFixed(1);
       document.getElementById("stat-total-aum").textContent = `₹${lakhCr} Lakh Cr`;
+    }
+    const updatedEl = document.getElementById("folio-updated-date");
+    if (updatedEl && data.updated_at) {
+      const parsedDt = new Date(`${data.updated_at}T00:00:00`);
+      const formattedDt = isNaN(parsedDt.getTime())
+        ? data.updated_at
+        : parsedDt.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
+      updatedEl.textContent = `UPDATED ${formattedDt} • DAILY NAV SYNC`;
     }
 
     renderCategoryTabs();
@@ -403,7 +411,7 @@ async function loadFundsData() {
   } catch (err) {
     console.error("Failed to load funds.json:", err);
     document.getElementById("table-body").innerHTML = `
-      <tr><td colspan="9" style="text-align:center; padding: 40px; color: #f87171;">
+      <tr><td colspan="9" style="text-align:center; padding: 40px; color: var(--accent-crimson);">
         Failed to load fund datasets. Ensure the local server is running on port 8000.
       </td></tr>`;
   }
@@ -755,7 +763,7 @@ function openFundDrawer(schemeCode) {
 
   // Multi-Agency Breakdown Card
   const msStar = fund.morningstar_rating ? `${fund.morningstar_rating}★` : "Unrated";
-  const msMed = fund.morningstar_medalist || "None";
+  const msLabel = fund.morningstar_medalist ? `${msStar} (${fund.morningstar_medalist})` : msStar;
   const vrStar = fund.valueresearch_rating ? `${fund.valueresearch_rating}★` : "Unrated";
   const crRank = fund.crisil_rank || "Unranked";
   const ofScore = fund.one_finance_score ? `${fund.one_finance_score}/100` : "N/A";
@@ -847,15 +855,15 @@ function openFundDrawer(schemeCode) {
         </div>
         <div class="d-stat-box">
           <div class="d-stat-label">Composite Rank</div>
-          <div class="d-stat-val" style="color: #38bdf8;">#${fund.composite_rank || "-"}</div>
+          <div class="d-stat-val" style="color: var(--accent-sky);">#${fund.composite_rank || "-"}</div>
         </div>
       </div>
     </div>
 
     <!-- SEBI Category Benchmark Evaluation -->
-    <div class="drawer-card" style="border-left: 3px solid #38bdf8;">
+    <div class="drawer-card" style="border-left: 3px solid var(--accent-sky);">
       <div class="drawer-card-title">SEBI Designated Benchmark</div>
-      <p style="font-size: 13px; color: #e2e8f0; margin-bottom: 6px;">
+      <p style="font-size: 13px; color: var(--text-main); margin-bottom: 6px;">
         Evaluated against <strong>${escapeHtml(fund.benchmark_name || "NIFTY 500 TRI")}</strong>
       </p>
       <p style="font-size: 11px; color: var(--text-dim); line-height: 1.4;">
@@ -909,15 +917,15 @@ function openFundDrawer(schemeCode) {
       <div class="drawer-stats-row">
         <div class="d-stat-box">
           <div class="d-stat-label">Upside Capture</div>
-          <div class="d-stat-val val-positive">${fund.upside_capture ? fund.upside_capture.toFixed(1) + "%" : "N/A"}</div>
+          <div class="d-stat-val val-positive">${fund.upside_capture !== null && fund.upside_capture !== undefined ? fund.upside_capture.toFixed(1) + "%" : "N/A"}</div>
         </div>
         <div class="d-stat-box">
           <div class="d-stat-label">Downside Capture</div>
-          <div class="d-stat-val val-negative">${fund.downside_capture ? fund.downside_capture.toFixed(1) + "%" : "N/A"}</div>
+          <div class="d-stat-val val-negative">${fund.downside_capture !== null && fund.downside_capture !== undefined ? fund.downside_capture.toFixed(1) + "%" : "N/A"}</div>
         </div>
         <div class="d-stat-box">
           <div class="d-stat-label">Overall Ratio</div>
-          <div class="d-stat-val">${fund.capture_ratio ? fund.capture_ratio.toFixed(2) : "N/A"}</div>
+          <div class="d-stat-val">${fund.capture_ratio !== null && fund.capture_ratio !== undefined ? fund.capture_ratio.toFixed(2) : "N/A"}</div>
         </div>
       </div>
     </div>
@@ -933,22 +941,22 @@ function openFundDrawer(schemeCode) {
       <div class="drawer-card-title">Multi-Agency Ratings Matrix</div>
       <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
         <div class="d-stat-box" style="text-align: left;">
-          <div class="d-stat-label">Morningstar Star & Medal</div>
-          <div class="d-stat-val" style="color: #f59e0b;">${msStar} (${msMed})</div>
+          <div class="d-stat-label">Morningstar Star Rating</div>
+          <div class="d-stat-val" style="color: var(--accent-amber);">${msLabel}</div>
         </div>
         <div class="d-stat-box" style="text-align: left;">
           <div class="d-stat-label">Value Research Rating</div>
-          <div class="d-stat-val" style="color: #38bdf8;">${vrStar}</div>
-          ${fund.valueresearch_risk_grade ? `<div style="font-size: 11px; color: #94a3b8; margin-top: 3px;">Risk: <strong style="color: #e2e8f0;">${fund.valueresearch_risk_grade}</strong></div>` : ""}
-          ${fund.valueresearch_avg_rating ? `<div style="font-size: 11px; color: #94a3b8;">3Y Avg: <strong style="color: #f59e0b;">${fund.valueresearch_avg_rating}★</strong></div>` : ""}
+          <div class="d-stat-val" style="color: var(--accent-sky);">${vrStar}</div>
+          ${fund.valueresearch_risk_grade ? `<div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;">Risk: <strong style="color: var(--text-main);">${escapeHtml(fund.valueresearch_risk_grade)}</strong></div>` : ""}
+          ${fund.valueresearch_avg_rating ? `<div style="font-size: 11px; color: var(--text-muted);">3Y Avg: <strong style="color: var(--accent-amber);">${fund.valueresearch_avg_rating}★</strong></div>` : ""}
         </div>
         <div class="d-stat-box" style="text-align: left;">
           <div class="d-stat-label">CRISIL CMFR Rank</div>
-          <div class="d-stat-val" style="color: #a78bfa;">${crRank}</div>
+          <div class="d-stat-val" style="color: var(--accent-violet);">${crRank}</div>
         </div>
         <div class="d-stat-box" style="text-align: left;">
           <div class="d-stat-label">1 Finance Score</div>
-          <div class="d-stat-val" style="color: #34d399;">${ofScore}</div>
+          <div class="d-stat-val" style="color: var(--accent-emerald);">${ofScore}</div>
         </div>
       </div>
     </div>
@@ -967,7 +975,7 @@ function openFundDrawer(schemeCode) {
         </div>
         <div class="d-stat-box">
           <div class="d-stat-label">Plan Option</div>
-          <div class="d-stat-val" style="color: #38bdf8; font-size: 13px; font-weight: 600;">Direct - Growth</div>
+          <div class="d-stat-val" style="color: var(--accent-sky); font-size: 13px; font-weight: 600;">Direct - Growth</div>
         </div>
       </div>
     </div>
@@ -1331,9 +1339,13 @@ function drawRiskReturnChart() {
 
   const horizon = state.chartHorizon || "3y";
 
-  // Filter category funds with valid metrics
+  // Filter category funds with valid metrics (and respect active Rating Tier filter)
   const categoryFunds = state.rawFunds.filter((f) => {
     if (f.category !== state.activeCategory) return false;
+    if (state.selectedTier !== "ALL") {
+      const tier = f.rating_tier || "";
+      if (!tier.includes(state.selectedTier)) return false;
+    }
     if (f.standard_deviation === null || f.standard_deviation === undefined) return false;
     const ret = horizon === "1y" ? f.return_1y : f.return_3y_cagr;
     return ret !== null && ret !== undefined;
@@ -1341,15 +1353,17 @@ function drawRiskReturnChart() {
 
   const countBadge = document.getElementById("chart-plotted-count");
   if (countBadge) {
-    countBadge.textContent = `${categoryFunds.length} schemes plotted`;
+    const tierSuffix = state.selectedTier !== "ALL" ? ` (${state.selectedTier})` : "";
+    countBadge.textContent = `${categoryFunds.length} schemes plotted${tierSuffix}`;
   }
 
   if (categoryFunds.length === 0) {
     state.chartPoints = [];
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "14px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = "#64748b";
+    ctx.font = "14px 'Work Sans', sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(`No ${horizon.toUpperCase()} performance data available for this category`, width / 2, height / 2);
+    const tierNote = state.selectedTier !== "ALL" ? ` in tier "${state.selectedTier}"` : "";
+    ctx.fillText(`No ${horizon.toUpperCase()} performance data available${tierNote} for this category`, width / 2, height / 2);
     return;
   }
 
@@ -1467,7 +1481,7 @@ function draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight
 
   // Axis Labels
   ctx.fillStyle = isLight ? "#1e293b" : "#94a3b8";
-  ctx.font = "600 12px 'Plus Jakarta Sans', sans-serif";
+  ctx.font = "600 12px 'Work Sans', sans-serif";
   ctx.textAlign = "center";
   ctx.fillText("Annualized Volatility / Standard Deviation (σ) → Higher Risk", padding.left + plotW / 2, height - 12);
 
@@ -1554,8 +1568,8 @@ function draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight
   ctx.restore();
 
   // Quadrant Annotation
-  ctx.fillStyle = isLight ? "rgba(16, 185, 129, 0.55)" : "rgba(52, 211, 153, 0.4)";
-  ctx.font = "600 11px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillStyle = isLight ? "rgba(21, 128, 61, 0.75)" : "rgba(52, 211, 153, 0.45)";
+  ctx.font = "600 11px 'Work Sans', sans-serif";
   ctx.textAlign = "left";
   ctx.fillText("✨ Optimal Zone (High Return, Lower Volatility)", padding.left + 12, padding.top + 18);
 
@@ -1593,7 +1607,7 @@ function draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight
     // Rank label in bubble if bubble is large enough (>= 9px)
     if ((!hoveredPt || isMatch) && p.rank && p.rank <= 3 && p.r >= 9) {
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 10px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = "bold 10px 'Work Sans', sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(`#${p.rank}`, p.x, p.y + 3.5);
     }
@@ -1642,7 +1656,7 @@ function draw2DChart(canvas, ctx, categoryFunds, horizon, width, height, isLight
 
     if (hoveredPt.r >= 8) {
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 11px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = "bold 11px 'Work Sans', sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(`#${hoveredPt.rank || ""}`, hoveredPt.x, hoveredPt.y + 4);
     }
@@ -1876,7 +1890,7 @@ async function generateLiveGeminiSummary(schemeCode) {
   }
   if (bodyEl) {
     bodyEl.innerHTML = `
-      <div style="padding: 20px; text-align: center; color: #38bdf8; font-size: 13px;">
+      <div style="padding: 20px; text-align: center; color: var(--accent-sky); font-size: 13px;">
         <span style="display:inline-block; animation: pulse 1s infinite;">✨</span> Calling Google Gemini (${escapeHtml(activeModel)}) for live quantitative insights...
       </div>
     `;

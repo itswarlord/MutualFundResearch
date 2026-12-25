@@ -256,19 +256,46 @@ class TestCompositeScoring(unittest.TestCase):
     """Tests for multi-agency composite scoring and tier calculations."""
 
     def test_composite_score_calculation(self):
-        """Verifies weighted composite score formula."""
-        # Fund with 5-star MS, 5-star VR, Rank 1 CRISIL, 80 1F, Q1 Volatility
+        """Verifies 5-agency weighted composite score formula (25/25/20/15/15, no Medalist weight)."""
+        # Fund with 5-star MS (25%), 5-star VR (25%), Rank 1 CRISIL (20%), 80 1F (15%), Q1 Volatility (15%)
+        # Expected: 25 + 25 + 20 + 12 + 15 = 97.0
         payload = {
             "morningstar_rating": 5,
-            "morningstar_medalist": "Gold",
             "valueresearch_rating": 5,
             "crisil_rank": "Rank 1",
             "one_finance_score": 80,
             "advisorkhoj_quartile": "Q1 (Lowest Volatility)",
         }
         score, tier = compute_composite_rating(payload)
-        self.assertGreaterEqual(score, 90.0)
+        self.assertAlmostEqual(score, 97.0, places=1)
         self.assertEqual(tier, "BEST (Tier 1 - Elite)")
+
+    def test_morningstar_medalist_has_zero_weight(self):
+        """Verifies morningstar_medalist is excluded from composite scoring and UI methodology weights."""
+        base = {
+            "morningstar_rating": 4,
+            "valueresearch_rating": 4,
+            "crisil_rank": "Rank 2",
+            "one_finance_score": 70,
+            "advisorkhoj_quartile": "Q2 (Moderate-Low)",
+        }
+        score_none, tier_none = compute_composite_rating(base)
+        score_gold, tier_gold = compute_composite_rating({**base, "morningstar_medalist": "Gold"})
+        score_neg, tier_neg = compute_composite_rating({**base, "morningstar_medalist": "Negative"})
+        self.assertEqual(score_none, score_gold)
+        self.assertEqual(score_none, score_neg)
+        self.assertEqual(tier_none, tier_gold)
+        self.assertEqual(tier_none, tier_neg)
+
+        # Medalist alone should produce 0.0 score
+        self.assertEqual(compute_composite_rating({"morningstar_medalist": "Gold"})[0], 0.0)
+
+        # Methodology modal reflects 25/25/20/15/15 without Medalist weight
+        with open(os.path.join(WEB_DIR, "index.html"), "r", encoding="utf-8") as f:
+            html = f.read()
+        self.assertNotIn("Morningstar Medalist:", html)
+        self.assertIn("<strong>Morningstar Stars:</strong> 25%", html)
+        self.assertIn("<strong>Value Research Stars:</strong> 25%", html)
 
     def test_composite_score_tier_thresholds(self):
         """Verifies correct tier classification."""
@@ -1407,6 +1434,59 @@ class TestP0DataIntegrityAndUIBadges(unittest.TestCase):
             ".score-tier-tag.tier-worst",
         ]:
             self.assertIn(sel, css)
+
+    def test_drawer_css_light_mode_canvas_font_and_tier_chart_filter(self):
+        """Verifies all drawer/table CSS classes exist, Light Mode has no dark-only hex leaks, Canvas uses Work Sans, and chart respects Tier filter."""
+        with open(os.path.join(WEB_DIR, "index.html"), "r", encoding="utf-8") as f:
+            html = f.read()
+        with open(os.path.join(WEB_DIR, "app.js"), "r", encoding="utf-8") as f:
+            js = f.read()
+        with open(os.path.join(WEB_DIR, "style.css"), "r", encoding="utf-8") as f:
+            css = f.read()
+
+        # 1. All previously missing drawer, progress-bar, AI button, and TER CSS classes are defined
+        for sel in [
+            ".drawer-card",
+            ".drawer-card-title",
+            ".d-stat-box",
+            ".d-stat-label",
+            ".d-stat-val",
+            ".progress-list",
+            ".progress-item",
+            ".progress-period",
+            ".progress-track",
+            ".progress-bar-fill",
+            ".progress-val",
+            ".val-positive",
+            ".val-negative",
+            ".btn-generate-ai",
+            ".btn-key-settings",
+            ".ter-direct",
+            ".inspector-rank-pill.superior",
+            ".chart-tooltip-rank-badge.tier-sup",
+        ]:
+            self.assertIn(sel, css, f"Missing CSS class rule: {sel}")
+        self.assertIn("grid-template-columns: repeat(3, 1fr);", css)
+
+        # 2. Light Mode contrast: no dark-only #e2e8f0 or hardcoded dark inline hex colors in app.js / agency-chip
+        self.assertNotIn("#e2e8f0", css)
+        self.assertNotIn("#e2e8f0", js)
+        self.assertIn("--accent-sky:", css)
+        self.assertIn("--accent-violet:", css)
+        self.assertIn("--accent-amber:", css)
+
+        # 3. Canvas uses loaded 'Work Sans' font (never unloaded 'Plus Jakarta Sans') and respects state.selectedTier
+        self.assertNotIn("Plus Jakarta Sans", js)
+        self.assertIn("'Work Sans'", js)
+        chart_fn_start = js.index("function drawRiskReturnChart()")
+        chart_fn_end = js.index("function draw2DChart(")
+        chart_fn = js[chart_fn_start:chart_fn_end]
+        self.assertIn("state.selectedTier", chart_fn)
+
+        # 4. Live updated_at date element exists in HTML and is wired in JS; stale '323' placeholder removed
+        self.assertIn('id="folio-updated-date"', html)
+        self.assertIn("folio-updated-date", js)
+        self.assertNotIn('id="stat-funds-count">323<', html)
 
 
 if __name__ == "__main__":

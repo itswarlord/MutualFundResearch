@@ -1,7 +1,7 @@
 """
 ratings.py - Multi-agency mutual fund ratings ingestion and composite ranking for all equity categories.
 Supports:
-1. Morningstar India Ratings (1-to-5 Star quantitative rating & Medalist qualitative rating)
+1. Morningstar India Ratings (1-to-5 Star quantitative rating via Moneycontrol JSON API)
 2. Value Research Ratings (1-to-5 Star risk-adjusted peer category rating)
 3. CRISIL Mutual Fund Rankings (CMFR Rank 1 to Rank 5)
 4. 1 Finance Scores & Ranks (Score out of 100 & Category Rank across 560+ Equity funds)
@@ -477,18 +477,18 @@ def compute_advisorkhoj_category_volatility_rankings(
 
 def compute_composite_rating(ratings_dict: Dict) -> Tuple[float, str]:
     """
-    Computes a synthesized 0-100 Composite Score based on all rating agencies:
-    - Morningstar Stars: 20%
-    - Morningstar Medalist: 10%
-    - Value Research Stars: 20%
-    - CRISIL CMFR: 20%
+    Computes a synthesized 0-100 Composite Score across 5 live independent rating engines:
+    - Morningstar Stars: 25%
+    - Value Research Stars: 25%
+    - CRISIL CMFR Rank: 20%
     - 1 Finance Score: 15%
     - Advisorkhoj Volatility: 15%
+
+    (Morningstar Medalist is excluded from scoring because no free public feed exists.)
 
     Returns (composite_score, rating_tier)
     """
     ms_star = ratings_dict.get("morningstar_rating")
-    ms_med = ratings_dict.get("morningstar_medalist")
     vr = ratings_dict.get("valueresearch_rating")
     cr = ratings_dict.get("crisil_rank")
     of_score = ratings_dict.get("one_finance_score")
@@ -498,17 +498,12 @@ def compute_composite_rating(ratings_dict: Dict) -> Tuple[float, str]:
     total_weight = 0.0
 
     if ms_star:
-        weighted_sum += (ms_star * 20.0) * 0.20
-        total_weight += 0.20
-
-    med_map = {"Gold": 100.0, "Silver": 85.0, "Bronze": 70.0, "Neutral": 50.0, "Negative": 25.0}
-    if ms_med and ms_med in med_map:
-        weighted_sum += med_map[ms_med] * 0.10
-        total_weight += 0.10
+        weighted_sum += (ms_star * 20.0) * 0.25
+        total_weight += 0.25
 
     if vr:
-        weighted_sum += (vr * 20.0) * 0.20
-        total_weight += 0.20
+        weighted_sum += (vr * 20.0) * 0.25
+        total_weight += 0.25
 
     cr_map = {"Rank 1": 100.0, "Rank 2": 80.0, "Rank 3": 60.0, "Rank 4": 40.0, "Rank 5": 20.0}
     if cr and cr in cr_map:

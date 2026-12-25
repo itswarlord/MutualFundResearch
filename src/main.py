@@ -51,7 +51,6 @@ from ratings import (
     get_or_load_morningstar_ratings,
     compute_advisorkhoj_category_volatility_rankings,
     compute_composite_rating,
-    VR_CRISIL_MEDALIST_MAP,
     get_or_load_vr_pdf_ratings,
     match_scheme_to_vr_pdf,
     get_or_load_crisil_rankings,
@@ -253,17 +252,8 @@ def run_full_equity_pipeline(categories=None, limit_per_cat=0, plan_filter="Dire
             crisil_match = match_scheme_to_crisil(name, cat, crisil_ratings)
             crisil_rank = crisil_match.get("crisil_rank") if crisil_match else None
 
-            # Fallback to curated map if not matched
+            # Independent Morningstar Star Rating from Moneycontrol JSON API (no VR backfill; Medalist retired)
             ms_medalist = None
-            if isin in VR_CRISIL_MEDALIST_MAP:
-                map_vr, map_cr, map_med = VR_CRISIL_MEDALIST_MAP[isin]
-                if vr_rating is None:
-                    vr_rating = map_vr
-                if crisil_rank is None:
-                    crisil_rank = map_cr
-                ms_medalist = map_med
-
-            # Independent Morningstar Star Rating from Moneycontrol JSON API (no VR backfill)
             ms_entry = ms_ratings.get(isin, {}) if isin else {}
             ms_star = ms_entry.get("morningstar_rating")
             if live_aum is None and ms_entry.get("is_active") == "Y" and ms_entry.get("aum_cr"):
@@ -404,18 +394,8 @@ def update_ratings_from_pdf(categories=None, refresh_morningstar=False):
             else:
                 crisil_rank = None
 
-            # Fallback to curated map
-            ms_medalist = s["morningstar_medalist"]
-            if isin in VR_CRISIL_MEDALIST_MAP:
-                map_vr, map_cr, map_med = VR_CRISIL_MEDALIST_MAP[isin]
-                if vr_rating is None:
-                    vr_rating = map_vr
-                if not crisil_rank:
-                    crisil_rank = map_cr
-                if not ms_medalist:
-                    ms_medalist = map_med
-
-            # Independent Morningstar Star Rating from Moneycontrol JSON API (no VR backfill)
+            # Independent Morningstar Star Rating from Moneycontrol JSON API (no VR backfill; Medalist retired)
+            ms_medalist = None
             ms_entry = ms_ratings.get(isin, {}) if isin else {}
             ms_star = ms_entry.get("morningstar_rating")
             if ms_star:
