@@ -23,14 +23,12 @@ REPO_ROOT = os.path.dirname(CURRENT_DIR)
 DATA_DIR = os.path.join(REPO_ROOT, "data")
 CACHE_FILE = os.path.join(DATA_DIR, "ai_summaries_cache.json")
 
-# Default Gemini models in priority order with robust fallbacks
+# Default Gemini text-generation models in priority order with robust fallbacks
+# (excludes non-text TTS / image-generation models)
 CANDIDATE_MODELS = [
     "gemini-3.1-pro",
     "gemini-3.1-flash-lite",
     "gemini-3.5-flash-lite",
-    "gemini-3.8-flash-lite-tts",
-    "nano-banana-2-lite",
-    "gemini-3.1-flash-lite-image",
     "gemini-3.5-flash",
     "gemini-3.6-flash",
     "gemini-3.7-flash",
@@ -170,7 +168,7 @@ def build_prompt_payload(fund: Dict[str, Any]) -> Dict[str, Any]:
         "5. Alpha & Capture Asymmetry: Jensen's Alpha active selection prowess and dual-market capture ratio dynamics (upside participation vs downside defense).\n"
         "6. Consensus & Scale: Ratings matrix (Morningstar, Value Research, CRISIL, 1 Finance), Live AUM scale, and Direct Plan TER efficiency.\n\n"
         "CRITICAL RULES:\n"
-        "- Output strictly in JSON with format: {\"summary_lines\": [\"line 1...\", \"line 2...\", \"line 3...\", \"line 4...\", \"line 5...\", \"line 6...\"], \"ai_badge\": \"Gemini 2.0 Flash\"}\n"
+        "- Output strictly in JSON with format: {\"summary_lines\": [\"line 1...\", \"line 2...\", \"line 3...\", \"line 4...\", \"line 5...\", \"line 6...\"]}\n"
         "- Exactly 5 or 6 lines in the list. Each line must be a complete, well-crafted sentence.\n"
         "- Do NOT mention regular plan expense ratios, distributor commissions, or savings. Only mention Direct TER.\n"
         "- Avoid generic boilerplate. Synthesize the fund's specific metrics into actionable financial insights."
@@ -196,6 +194,77 @@ def build_prompt_payload(fund: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def _call_gemini_api_with_model(
+    payload: Dict[str, Any],
+    api_key: str,
+    model: str = DEFAULT_MODEL,
+    max_retries: int = 3
+):
+    """
+    Calls Google Gemini REST API iteratively across the requested model and fallback
+    text models (no recursion on HTTP 404). Handles HTTP 429/503 with exponential backoff
+    and fails fast on authentication/permission errors (HTTP 400/401/403).
+
+    Returns:
+        (lines, used_model) or (None, None)
+    """
+    json_data = json.dumps(payload).encode("utf-8")
+    headers = {
+        "Content-Type": "application/json",
+        "User-Agent": "MutualFundResearch-AI-Summarizer/1.0",
+    }
+
+    # Build deduplicated ordered list of models to try once each
+    models_to_try: List[str] = []
+    for cand in [model] + list(CANDIDATE_MODELS):
+        if cand and cand not in models_to_try:
+            models_to_try.append(cand)
+
+    for idx, current_model in enumerate(models_to_try):
+        url = GEMINI_API_URL_TEMPLATE.format(model=current_model, api_key=api_key)
+        attempts_for_model = max_retries if idx == 0 else 1
+
+        for attempt in range(attempts_for_model):
+            try:
+                req = urllib.request.Request(url, data=json_data, headers=headers, method="POST")
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    if resp.status == 200:
+                        body = json.loads(resp.read().decode("utf-8"))
+                        candidates = body.get("candidates", [])
+                        if candidates:
+                            text_part = candidates[0].get("content", {}).get("parts", [{}])[0].get("text", "")
+                            parsed = json.loads(text_part)
+                            lines = parsed.get("summary_lines", [])
+                            if isinstance(lines, list):
+                                cleaned = [l.strip() for l in lines if isinstance(l, str) and l.strip()]
+                                if 5 <= len(cleaned) <= 6:
+                                    return cleaned, current_model
+                        break
+            except urllib.error.HTTPError as e:
+                if e.code in (429, 503):
+                    if attempt < attempts_for_model - 1:
+                        wait_time = (2 ** attempt) * 2
+                        time.sleep(wait_time)
+                    else:
+                        # Try next fallback model if rate-limited on this model
+                        break
+                elif e.code == 404:
+                    # Model unavailable; move cleanly to next candidate without recursion
+                    break
+                elif e.code in (400, 401, 403):
+                    # Auth/bad-request errors will fail across all models; abort immediately
+                    return None, None
+                else:
+                    return None, None
+            except Exception:
+                if attempt < attempts_for_model - 1:
+                    time.sleep(1)
+                else:
+                    return None, None
+
+    return None, None
+
+
 def call_gemini_api(
     payload: Dict[str, Any],
     api_key: str,
@@ -203,52 +272,11 @@ def call_gemini_api(
     max_retries: int = 3
 ) -> Optional[List[str]]:
     """
-    Calls Google Gemini REST API using standard urllib.
+    Calls Google Gemini REST API using standard urllib with iterative fallback on HTTP 404.
     Handles rate limits (HTTP 429) with exponential backoff.
     """
-    url = GEMINI_API_URL_TEMPLATE.format(model=model, api_key=api_key)
-    json_data = json.dumps(payload).encode("utf-8")
-
-    headers = {
-        "Content-Type": "application/json",
-        "User-Agent": "MutualFundResearch-AI-Summarizer/1.0",
-    }
-
-    for attempt in range(max_retries):
-        try:
-            req = urllib.request.Request(url, data=json_data, headers=headers, method="POST")
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                if resp.status == 200:
-                    body = json.loads(resp.read().decode("utf-8"))
-                    candidates = body.get("candidates", [])
-                    if candidates:
-                        text_part = candidates[0].get("content", {}).get("parts", [{}])[0].get("text", "")
-                        parsed = json.loads(text_part)
-                        lines = parsed.get("summary_lines", [])
-                        if isinstance(lines, list) and 5 <= len(lines) <= 6:
-                            return [l.strip() for l in lines if isinstance(l, str) and l.strip()]
-        except urllib.error.HTTPError as e:
-            # Check for Rate Limit (HTTP 429) or Service Unavailable (503)
-            if e.code in (429, 503):
-                wait_time = (2 ** attempt) * 2
-                time.sleep(wait_time)
-            elif e.code == 404:
-                # If model not available, try other candidate models in priority order
-                for alt_model in CANDIDATE_MODELS:
-                    if alt_model != model:
-                        alt_res = call_gemini_api(payload, api_key, model=alt_model, max_retries=1)
-                        if alt_res:
-                            return alt_res
-                return None
-            else:
-                return None
-        except Exception:
-            if attempt < max_retries - 1:
-                time.sleep(1)
-            else:
-                return None
-
-    return None
+    lines, _ = _call_gemini_api_with_model(payload, api_key, model=model, max_retries=max_retries)
+    return lines
 
 
 def generate_fund_summary_lines_fallback(fund: Dict[str, Any]) -> List[str]:
@@ -292,12 +320,12 @@ def get_fund_summary(
     resolved_key = api_key or get_api_key()
     if resolved_key:
         payload = build_prompt_payload(fund)
-        ai_lines = call_gemini_api(payload, resolved_key, model=model)
+        ai_lines, used_model = _call_gemini_api_with_model(payload, resolved_key, model=model)
         if ai_lines and 5 <= len(ai_lines) <= 6:
             result = {
                 "summary_lines": ai_lines,
                 "summary": "\n".join(ai_lines),
-                "source": model,
+                "source": used_model or model,
             }
             if cache is not None:
                 cache[cache_key] = result
@@ -371,7 +399,7 @@ def main():
     import argparse
     parser = argparse.ArgumentParser(description="Generate AI Mutual Fund Summaries using Google Gemini API")
     parser.add_argument("--api-key", help="Google Gemini API key (or set GEMINI_API_KEY env var)")
-    parser.add_argument("--model", default=DEFAULT_MODEL, help="Gemini model (default: gemini-2.0-flash)")
+    parser.add_argument("--model", default=DEFAULT_MODEL, help=f"Gemini model (default: {DEFAULT_MODEL})")
     parser.add_argument("--limit", type=int, help="Limit number of funds to process")
     parser.add_argument("--force", action="store_true", help="Force refresh bypassing cache")
     parser.add_argument("--check-key", action="store_true", help="Test API key connectivity and exit")

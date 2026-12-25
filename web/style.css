@@ -1576,9 +1576,41 @@ body {
   font-family: var(--font-mono);
   font-size: 9.5px;
   font-weight: 700;
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: var(--radius-xs);
+  border: 1px solid transparent;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.score-tier-tag.tier-best {
+  background: var(--tier-best-bg);
+  border-color: var(--tier-best-border);
+  color: var(--tier-best-text);
+}
+
+.score-tier-tag.tier-superior {
+  background: var(--tier-sup-bg);
+  border-color: var(--tier-sup-border);
+  color: var(--tier-sup-text);
+}
+
+.score-tier-tag.tier-average {
+  background: var(--tier-avg-bg);
+  border-color: var(--tier-avg-border);
+  color: var(--tier-avg-text);
+}
+
+.score-tier-tag.tier-below {
+  background: var(--tier-bel-bg);
+  border-color: var(--tier-bel-border);
+  color: var(--tier-bel-text);
+}
+
+.score-tier-tag.tier-worst {
+  background: var(--tier-worst-bg);
+  border-color: var(--tier-worst-border);
+  color: var(--tier-worst-text);
 }
 
 .score-bar-bg {

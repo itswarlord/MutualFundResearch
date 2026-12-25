@@ -1,0 +1,4751 @@
+{
+  "source": "api.moneycontrol.com/swiftapi/v1/mutualfunds/overview (Morningstar Rating)",
+  "total_isins": 527,
+  "rated_count": 352,
+  "fetched_at": "2026-12-25T11:23:00Z",
+  "ratings": {
+    "INF00XX01747": {
+      "isin": "INF00XX01747",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 3936.31,
+      "scheme_name": "ITI Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF00XX01168": {
+      "isin": "INF00XX01168",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 1658.09,
+      "scheme_name": "ITI Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF00XX01689": {
+      "isin": "INF00XX01689",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 321.1,
+      "scheme_name": "ITI Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF00XX01390": {
+      "isin": "INF00XX01390",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 452.71,
+      "scheme_name": "ITI ELSS Tax Saver Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF00XX01440": {
+      "isin": "INF00XX01440",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 64.29,
+      "scheme_name": "ITI Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF00XX01804": {
+      "isin": "INF00XX01804",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 387.87,
+      "scheme_name": "ITI Large Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF00XX01AQ6": {
+      "isin": "INF00XX01AQ6",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 357.01,
+      "scheme_name": "ITI Value Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF00XX01929": {
+      "isin": "INF00XX01929",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 1509.39,
+      "scheme_name": "ITI Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF00XX01CS8": {
+      "isin": "INF00XX01CS8",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 651.95,
+      "scheme_name": "ITI Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF00XX01DS6": {
+      "isin": "INF00XX01DS6",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 157.73,
+      "scheme_name": "ITI Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF00XX01CO7": {
+      "isin": "INF00XX01CO7",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 1884.09,
+      "scheme_name": "ITI Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF03VN01530": {
+      "isin": "INF03VN01530",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 10762.46,
+      "scheme_name": "WhiteOak Capital Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF00XX01DA4": {
+      "isin": "INF00XX01DA4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 717.42,
+      "scheme_name": "ITI Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF03VN01597": {
+      "isin": "INF03VN01597",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 8759.6,
+      "scheme_name": "WhiteOak Capital Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF03VN01803": {
+      "isin": "INF03VN01803",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 4930.88,
+      "scheme_name": "WhiteOak Capital Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF03VN01738": {
+      "isin": "INF03VN01738",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 2430.06,
+      "scheme_name": "WhiteOak Capital Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF03VN01621": {
+      "isin": "INF03VN01621",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 532.88,
+      "scheme_name": "WhiteOak Capital ELSS Tax Saver Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF03VN01761": {
+      "isin": "INF03VN01761",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 9797.37,
+      "scheme_name": "WhiteOak Capital Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF03VN01829": {
+      "isin": "INF03VN01829",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 312.76,
+      "scheme_name": "WhiteOak Capital Balanced Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Balanced Allocation"
+    },
+    "INF03VN01696": {
+      "isin": "INF03VN01696",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 1439.0,
+      "scheme_name": "WhiteOak Capital Large Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF03VN01910": {
+      "isin": "INF03VN01910",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 3365.55,
+      "scheme_name": "WhiteOak Capital Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF03VN01845": {
+      "isin": "INF03VN01845",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2707.97,
+      "scheme_name": "Whiteoak Capital Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF044D01BX3": {
+      "isin": "INF044D01BX3",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 77.43,
+      "scheme_name": "Taurus Largecap Equity Fund - Direct Plan-Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF03VN01AB7": {
+      "isin": "INF03VN01AB7",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 282.95,
+      "scheme_name": "WhiteOak Capital Equity Savings Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF03VN01AH4": {
+      "isin": "INF03VN01AH4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 563.76,
+      "scheme_name": "WhiteOak Capital Dividend Yield Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dividend Yield"
+    },
+    "INF044D01BU9": {
+      "isin": "INF044D01BU9",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 418.51,
+      "scheme_name": "Taurus Flexi Cap Fund - Direct Plan-Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF03VN01AF8": {
+      "isin": "INF03VN01AF8",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 752.08,
+      "scheme_name": "WhiteOak Capital Aggressive Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF044D01CA9": {
+      "isin": "INF044D01CA9",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 146.46,
+      "scheme_name": "Taurus Discovery (Midcap) Fund - Direct Plan-Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF044D01CG6": {
+      "isin": "INF044D01CG6",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 77.53,
+      "scheme_name": "Taurus ELSS Tax Saver Fund-Direct Plan-Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF082J01036": {
+      "isin": "INF082J01036",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 1166.16,
+      "scheme_name": "Quantum Value Fund Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF082J01432": {
+      "isin": "INF082J01432",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 265.53,
+      "scheme_name": "Quantum Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF082J01507": {
+      "isin": "INF082J01507",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 75.48,
+      "scheme_name": "Quantum Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF082J01069": {
+      "isin": "INF082J01069",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 219.68,
+      "scheme_name": "Quantum ELSS Tax Saver Fund - Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF082J01457": {
+      "isin": "INF082J01457",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 57.33,
+      "scheme_name": "Quantum Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF090I01FN7": {
+      "isin": "INF090I01FN7",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 7963.67,
+      "scheme_name": "Franklin India Large Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF090I01FK3": {
+      "isin": "INF090I01FK3",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 20326.17,
+      "scheme_name": "Franklin India Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF090I01FH9": {
+      "isin": "INF090I01FH9",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 12731.59,
+      "scheme_name": "Franklin India Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF084M01DJ5": {
+      "isin": "INF084M01DJ5",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 10635.04,
+      "scheme_name": "Aditya Birla Sun Life Balanced Advantage Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF090I01FZ1": {
+      "isin": "INF090I01FZ1",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 2386.77,
+      "scheme_name": "Franklin India Aggressive Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF090I01IQ4": {
+      "isin": "INF090I01IQ4",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 14279.25,
+      "scheme_name": "Franklin India Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF090I01GY2": {
+      "isin": "INF090I01GY2",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1956.15,
+      "scheme_name": "Templeton India Value Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF090I01IT8": {
+      "isin": "INF090I01IT8",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2266.43,
+      "scheme_name": "Templeton India Dividend Yield Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dividend Yield"
+    },
+    "INF090I01GF1": {
+      "isin": "INF090I01GF1",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 191.91,
+      "scheme_name": "Franklin India Conservative Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF090I01IN1": {
+      "isin": "INF090I01IN1",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 3648.93,
+      "scheme_name": "Franklin India Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF090I01WQ5": {
+      "isin": "INF090I01WQ5",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 2783.83,
+      "scheme_name": "Franklin India Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF090I01JS8": {
+      "isin": "INF090I01JS8",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 6501.37,
+      "scheme_name": "Franklin India ELSS Tax Saver Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF090I01IW2": {
+      "isin": "INF090I01IW2",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 11474.4,
+      "scheme_name": "Franklin India Focused Equity Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF090I01XA7": {
+      "isin": "INF090I01XA7",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 5208.33,
+      "scheme_name": "Franklin India Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF090I01PD7": {
+      "isin": "INF090I01PD7",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 553.67,
+      "scheme_name": "Franklin India Equity Savings Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF090I01YH0": {
+      "isin": "INF090I01YH0",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2790.35,
+      "scheme_name": "Franklin India Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF0GCD01743": {
+      "isin": "INF0GCD01743",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1149.13,
+      "scheme_name": "TrustMF Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF0GCD01800": {
+      "isin": "INF0GCD01800",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 4416.84,
+      "scheme_name": "TrustMF Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF090I01XS9": {
+      "isin": "INF090I01XS9",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2503.12,
+      "scheme_name": "Franklin India Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF0GCD01859": {
+      "isin": "INF0GCD01859",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 119.6,
+      "scheme_name": "TRUSTMF Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF0GCD01834": {
+      "isin": "INF0GCD01834",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1108.81,
+      "scheme_name": "TRUSTMF Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF0GCD01875": {
+      "isin": "INF0GCD01875",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 862.28,
+      "scheme_name": "TRUSTMF Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF0GCD01891": {
+      "isin": "INF0GCD01891",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 524.05,
+      "scheme_name": "TRUSTMF Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF0J8L01214": {
+      "isin": "INF0J8L01214",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 237.13,
+      "scheme_name": "NJ Value Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF0J8L01115": {
+      "isin": "INF0J8L01115",
+      "morningstar_rating": 1,
+      "is_active": "Y",
+      "aum_cr": 340.43,
+      "scheme_name": "NJ ELSS Tax Saver Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF0J8L01156": {
+      "isin": "INF0J8L01156",
+      "morningstar_rating": 1,
+      "is_active": "Y",
+      "aum_cr": 2783.49,
+      "scheme_name": "NJ Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF0K1H01198": {
+      "isin": "INF0K1H01198",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 218.43,
+      "scheme_name": "Samco Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF0K1H01065": {
+      "isin": "INF0K1H01065",
+      "morningstar_rating": 1,
+      "is_active": "Y",
+      "aum_cr": 102.49,
+      "scheme_name": "Samco ELSS Tax Saver Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF0K1H01255": {
+      "isin": "INF0K1H01255",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 90.18,
+      "scheme_name": "Samco Large Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF0K1H01214": {
+      "isin": "INF0K1H01214",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 21.23,
+      "scheme_name": "Samco Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF0K1H01131": {
+      "isin": "INF0K1H01131",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 153.91,
+      "scheme_name": "Samco Dynamic Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF0K1H01271": {
+      "isin": "INF0K1H01271",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 94.63,
+      "scheme_name": "Samco Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF0K1H01297": {
+      "isin": "INF0K1H01297",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 305.68,
+      "scheme_name": "Samco Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF0K1H01313": {
+      "isin": "INF0K1H01313",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 78.9,
+      "scheme_name": "Samco Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF0K1H01230": {
+      "isin": "INF0K1H01230",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 376.55,
+      "scheme_name": "Samco Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF0QA701342": {
+      "isin": "INF0QA701342",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 10101.46,
+      "scheme_name": "Bajaj Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF0QA701524": {
+      "isin": "INF0QA701524",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1454.23,
+      "scheme_name": "Bajaj Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF0K1H01339": {
+      "isin": "INF0K1H01339",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 62.52,
+      "scheme_name": "Samco Equity Savings Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF0QA701896": {
+      "isin": "INF0QA701896",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1762.36,
+      "scheme_name": "Bajaj Large Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF0QA701656": {
+      "isin": "INF0QA701656",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1241.52,
+      "scheme_name": "Bajaj Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF0QA701763": {
+      "isin": "INF0QA701763",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2562.7,
+      "scheme_name": "Bajaj Finserv Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF0QA701AV7": {
+      "isin": "INF0QA701AV7",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1853.53,
+      "scheme_name": "Bajaj Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF0QA701AK0": {
+      "isin": "INF0QA701AK0",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 99.41,
+      "scheme_name": "Bajaj Finserv ELSS - Tax Saver Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF0J8L01040": {
+      "isin": "INF0J8L01040",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 3345.19,
+      "scheme_name": "NJ Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF0R8701046": {
+      "isin": "INF0R8701046",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 10488.23,
+      "scheme_name": "Helios Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF0QA701821": {
+      "isin": "INF0QA701821",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1991.38,
+      "scheme_name": "Bajaj Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF0QA701BN2": {
+      "isin": "INF0QA701BN2",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2965.99,
+      "scheme_name": "Bajaj Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF0J8L01065": {
+      "isin": "INF0J8L01065",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 221.07,
+      "scheme_name": "NJ Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF0QA701BT9": {
+      "isin": "INF0QA701BT9",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 39.0,
+      "scheme_name": "Bajaj Equity Savings Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF0R8701384": {
+      "isin": "INF0R8701384",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2150.41,
+      "scheme_name": "Helios Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF0R8701327": {
+      "isin": "INF0R8701327",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2767.54,
+      "scheme_name": "Helios Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF0R8701145": {
+      "isin": "INF0R8701145",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 287.09,
+      "scheme_name": "Helios Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF0R8701269": {
+      "isin": "INF0R8701269",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1703.65,
+      "scheme_name": "Helios Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF0R8701442": {
+      "isin": "INF0R8701442",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 142.47,
+      "scheme_name": "Helios Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF0S5R01042": {
+      "isin": "INF0S5R01042",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 5013.06,
+      "scheme_name": "Old Bridge Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF0S5R01133": {
+      "isin": "INF0S5R01133",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 565.69,
+      "scheme_name": "Old Bridge Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF0S5R01125": {
+      "isin": "INF0S5R01125",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 321.68,
+      "scheme_name": "Old Bridge Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF109K011O5": {
+      "isin": "INF109K011O5",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 33114.17,
+      "scheme_name": "ICICI Prudential Large & Mid Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF109K011N7": {
+      "isin": "INF109K011N7",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 8453.3,
+      "scheme_name": "ICICI Prudential Mid Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF109K012K1": {
+      "isin": "INF109K012K1",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 64212.28,
+      "scheme_name": "ICICI Prudential Value Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF109K012B0": {
+      "isin": "INF109K012B0",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 77495.02,
+      "scheme_name": "ICICI Prudential Balanced Advantage Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF109K014O9": {
+      "isin": "INF109K014O9",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 19469.49,
+      "scheme_name": "ICICI Prudential Multi Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF109K015K4": {
+      "isin": "INF109K015K4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 87207.66,
+      "scheme_name": "ICICI Prudential Multi Asset Allocation Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF109K015M0": {
+      "isin": "INF109K015M0",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 9740.99,
+      "scheme_name": "ICICI Prudential Small Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF109K016L0": {
+      "isin": "INF109K016L0",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 83737.79,
+      "scheme_name": "ICICI Prudential Large Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF109K01Y07": {
+      "isin": "INF109K01Y07",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 54556.74,
+      "scheme_name": "ICICI Prudential Aggressive Hybrid Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF109K016O4": {
+      "isin": "INF109K016O4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 36220.42,
+      "scheme_name": "ICICI Prudential Arbitrage Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF109K018N2": {
+      "isin": "INF109K018N2",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 19425.62,
+      "scheme_name": "ICICI Prudential Focused Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF109K01Y31": {
+      "isin": "INF109K01Y31",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 14853.41,
+      "scheme_name": "ICICI Prudential ELSS - Tax Saver Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF109KC1R14": {
+      "isin": "INF109KC1R14",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 28614.1,
+      "scheme_name": "ICICI Prudential Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF109K1A682": {
+      "isin": "INF109K1A682",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1955.51,
+      "scheme_name": "ICICI Prudential Contra Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Contra"
+    },
+    "INF109KA1UA0": {
+      "isin": "INF109KA1UA0",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 6997.95,
+      "scheme_name": "ICICI Prudential Dividend Yield Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dividend Yield"
+    },
+    "INF109K01S39": {
+      "isin": "INF109K01S39",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 3310.02,
+      "scheme_name": "ICICI Prudential Conservative Hybrid Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF109K1A518": {
+      "isin": "INF109K1A518",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 233.66,
+      "scheme_name": "ICICI Prudential Balanced Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Balanced Allocation"
+    },
+    "INF0R8F01232": {
+      "isin": "INF0R8F01232",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 59.38,
+      "scheme_name": "Zerodha CASE Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF173K01FE6": {
+      "isin": "INF173K01FE6",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 9363.61,
+      "scheme_name": "Sundaram Aggressive Hybrid Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF173K01EV3": {
+      "isin": "INF173K01EV3",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 813.06,
+      "scheme_name": "Sundaram Dividend Yield Fund - Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dividend Yield"
+    },
+    "INF173K01EK6": {
+      "isin": "INF173K01EK6",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 1104.02,
+      "scheme_name": "Sundaram Focused Fund- Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF173K01GZ9": {
+      "isin": "INF173K01GZ9",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 909.15,
+      "scheme_name": "Sundaram Equity Savings - Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF173K01HZ7": {
+      "isin": "INF173K01HZ7",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1323.63,
+      "scheme_name": "Sundaram ELSS Tax Saver Fund Direct Plan - Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF173K01FQ0": {
+      "isin": "INF173K01FQ0",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 3045.6,
+      "scheme_name": "Sundaram Multi Cap Fund-Direct Plan - Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF174K01D28": {
+      "isin": "INF174K01D28",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 10526.2,
+      "scheme_name": "Kotak Equity Savings Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF174K01F00": {
+      "isin": "INF174K01F00",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 9684.49,
+      "scheme_name": "Kotak Aggressive Hybrid Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF174K01KT2": {
+      "isin": "INF174K01KT2",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 19296.02,
+      "scheme_name": "Kotak Small Cap Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF174K01JZ1": {
+      "isin": "INF174K01JZ1",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 2655.48,
+      "scheme_name": "Kotak Conservative Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF174K01LC6": {
+      "isin": "INF174K01LC6",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 77743.62,
+      "scheme_name": "Kotak Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF174K01KZ9": {
+      "isin": "INF174K01KZ9",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 5657.33,
+      "scheme_name": "Kotak Contra Fund - Growth - Direct",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Contra"
+    },
+    "INF174K01KW6": {
+      "isin": "INF174K01KW6",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 11758.22,
+      "scheme_name": "Kotak Large Cap Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF174K01LF9": {
+      "isin": "INF174K01LF9",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 34336.79,
+      "scheme_name": "Kotak Large & Mid Cap Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF173K01FI7": {
+      "isin": "INF173K01FI7",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1680.08,
+      "scheme_name": "Sundaram Dynamic Asset Allocation Fund - Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF174K01LI3": {
+      "isin": "INF174K01LI3",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 6643.55,
+      "scheme_name": "Kotak ELSS Tax Saver-Scheme-Growth - Direct",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF173K01NF7": {
+      "isin": "INF173K01NF7",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 555.39,
+      "scheme_name": "Sundaram Arbitrage Fund - Direct Plan - Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF174K01LT0": {
+      "isin": "INF174K01LT0",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 70763.1,
+      "scheme_name": "Kotak Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF174K01LL7": {
+      "isin": "INF174K01LL7",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 9684.49,
+      "scheme_name": "Kotak Aggressive Hybrid Direct Payout of Income Distribution cum Cap Wdrl",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF174K01LS2": {
+      "isin": "INF174K01LS2",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 58871.69,
+      "scheme_name": "Kotak Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF174KA1EN7": {
+      "isin": "INF174KA1EN7",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 4849.15,
+      "scheme_name": "Kotak Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF174KA1HV3": {
+      "isin": "INF174KA1HV3",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 33544.12,
+      "scheme_name": "Kotak Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF174V01093": {
+      "isin": "INF174V01093",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 913.18,
+      "scheme_name": "Mahindra Manulife ELSS Tax Saver Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF174KA1YI5": {
+      "isin": "INF174KA1YI5",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 306.61,
+      "scheme_name": "Kotak Dividend Yield Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dividend Yield"
+    },
+    "INF174V01341": {
+      "isin": "INF174V01341",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 8161.57,
+      "scheme_name": "Mahindra Manulife Multi Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF174V01721": {
+      "isin": "INF174V01721",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 743.99,
+      "scheme_name": "Mahindra Manulife Large Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF174V01507": {
+      "isin": "INF174V01507",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 5370.1,
+      "scheme_name": "Mahindra Manulife Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF174V01945": {
+      "isin": "INF174V01945",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 3040.09,
+      "scheme_name": "Mahindra Manulife Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF174KA1PD4": {
+      "isin": "INF174KA1PD4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 15691.22,
+      "scheme_name": "Kotak Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF174V01AA0": {
+      "isin": "INF174V01AA0",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 145.84,
+      "scheme_name": "Mahindra Manulife Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF174KA1210": {
+      "isin": "INF174KA1210",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 17649.42,
+      "scheme_name": "Kotak Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF174V01AS2": {
+      "isin": "INF174V01AS2",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1601.18,
+      "scheme_name": "Mahindra Manulife Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF174V01BK7": {
+      "isin": "INF174V01BK7",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 5620.45,
+      "scheme_name": "Mahindra Manulife Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF174V01184": {
+      "isin": "INF174V01184",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 533.7,
+      "scheme_name": "Mahindra Manulife Equity Savings Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF174V01BE0": {
+      "isin": "INF174V01BE0",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 938.48,
+      "scheme_name": "Mahindra Manulife Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF174V01AG7": {
+      "isin": "INF174V01AG7",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 2081.17,
+      "scheme_name": "Mahindra Manulife Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF174V01788": {
+      "isin": "INF174V01788",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 3166.74,
+      "scheme_name": "Mahindra Manulife Aggressive Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF174V01BW2": {
+      "isin": "INF174V01BW2",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1272.4,
+      "scheme_name": "Mahindra Manulife Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF179K01VK7": {
+      "isin": "INF179K01VK7",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 30230.02,
+      "scheme_name": "HDFC Focused Fund -Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF179K01UT0": {
+      "isin": "INF179K01UT0",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 124983.04,
+      "scheme_name": "HDFC Flexi Cap Fund -Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF179K01VC4": {
+      "isin": "INF179K01VC4",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 9031.2,
+      "scheme_name": "HDFC Value Fund -Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF174V01CI9": {
+      "isin": "INF174V01CI9",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1086.55,
+      "scheme_name": "Mahindra Manulife Value Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF179K01WA6": {
+      "isin": "INF179K01WA6",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 110118.08,
+      "scheme_name": "HDFC Balanced Advantage Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF179K01XT4": {
+      "isin": "INF179K01XT4",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 5686.43,
+      "scheme_name": "HDFC Equity Savings Fund -Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF179K01XZ1": {
+      "isin": "INF179K01XZ1",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 22864.72,
+      "scheme_name": "HDFC Aggressive Hybrid Fund Direct Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF179K01YS4": {
+      "isin": "INF179K01YS4",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 16845.53,
+      "scheme_name": "HDFC ELSS - Tax Saver Fund -Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF179K01XW8": {
+      "isin": "INF179K01XW8",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 6052.1,
+      "scheme_name": "HDFC Multi - Asset Allocation-Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF179K01XE6": {
+      "isin": "INF179K01XE6",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 3125.68,
+      "scheme_name": "HDFC Conservative Hybrid Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF179K01XQ0": {
+      "isin": "INF179K01XQ0",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 109847.79,
+      "scheme_name": "HDFC Mid Cap Fund -Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF179KA1KT6": {
+      "isin": "INF179KA1KT6",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 26351.32,
+      "scheme_name": "HDFC Arbitrage Fund - Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF179K01YV8": {
+      "isin": "INF179K01YV8",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 41863.23,
+      "scheme_name": "HDFC Large Cap Fund -Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF179KA1RW5": {
+      "isin": "INF179KA1RW5",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 40825.89,
+      "scheme_name": "HDFC Small Cap Fund-Direct Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF179KA1RQ7": {
+      "isin": "INF179KA1RQ7",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 31005.54,
+      "scheme_name": "HDFC Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF179KC1AO6": {
+      "isin": "INF179KC1AO6",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 5670.16,
+      "scheme_name": "HDFC Dividend Yield Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dividend Yield"
+    },
+    "INF179KC1BS5": {
+      "isin": "INF179KC1BS5",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 21151.56,
+      "scheme_name": "HDFC Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF192K01BW7": {
+      "isin": "INF192K01BW7",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 287.31,
+      "scheme_name": "JM Focused Fund (Direct) - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF192K01BT3": {
+      "isin": "INF192K01BT3",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 773.83,
+      "scheme_name": "JM Value Fund (Direct) - Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF192K01BZ0": {
+      "isin": "INF192K01BZ0",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 389.05,
+      "scheme_name": "JM Large Cap Fund (Direct) - Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF192K01BN6": {
+      "isin": "INF192K01BN6",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 444.87,
+      "scheme_name": "JM Arbitrage Fund (Direct) - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF192K01MV6": {
+      "isin": "INF192K01MV6",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 1371.63,
+      "scheme_name": "JM Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF192K01BQ9": {
+      "isin": "INF192K01BQ9",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 685.31,
+      "scheme_name": "JM Aggressive Hybrid Fund (Direct) - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF192K01CC7": {
+      "isin": "INF192K01CC7",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 5359.34,
+      "scheme_name": "JM Flexi Cap Fund (Direct) Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF192K01CE3": {
+      "isin": "INF192K01CE3",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 251.76,
+      "scheme_name": "JM ELSS - Tax Saver Fund (Direct) - Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF192K01NH3": {
+      "isin": "INF192K01NH3",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 950.71,
+      "scheme_name": "JM Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF192K01NK7": {
+      "isin": "INF192K01NK7",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 501.64,
+      "scheme_name": "JM Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF194K01W21": {
+      "isin": "INF194K01W21",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 2225.59,
+      "scheme_name": "Bandhan Focused Fund - Direct Plan - Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF194K01V89": {
+      "isin": "INF194K01V89",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 23460.2,
+      "scheme_name": "Bandhan Large & Mid Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF194K01W62": {
+      "isin": "INF194K01W62",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 7985.19,
+      "scheme_name": "Bandhan Flexi Cap Fund-Direct Plan-Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF194K01Y29": {
+      "isin": "INF194K01Y29",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 7326.03,
+      "scheme_name": "Bandhan ELSS - Tax saver Fund - Direct Plan - Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF194K01Z44": {
+      "isin": "INF194K01Z44",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 2473.86,
+      "scheme_name": "Bandhan Large Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF194K01Z85": {
+      "isin": "INF194K01Z85",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 10533.01,
+      "scheme_name": "Bandhan Value Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF192K01NQ4": {
+      "isin": "INF192K01NQ4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 175.59,
+      "scheme_name": "JM Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF194KB1AL4": {
+      "isin": "INF194KB1AL4",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 38707.51,
+      "scheme_name": "Bandhan Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF194K015B9": {
+      "isin": "INF194K015B9",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 84.94,
+      "scheme_name": "Bandhan Conservative Hybrid Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF194KB1DJ2": {
+      "isin": "INF194KB1DJ2",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 2805.56,
+      "scheme_name": "Bandhan Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF194K01Z02": {
+      "isin": "INF194K01Z02",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 380.99,
+      "scheme_name": "Bandhan Equity Savings Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF194KB1CL0": {
+      "isin": "INF194KB1CL0",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 3184.44,
+      "scheme_name": "Bandhan Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF194K01Y60": {
+      "isin": "INF194K01Y60",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 7585.64,
+      "scheme_name": "Bandhan Arbitrage Fund - Direct Plan - Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF194KB1KX8": {
+      "isin": "INF194KB1KX8",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1921.9,
+      "scheme_name": "Bandhan Contra Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Contra"
+    },
+    "INF1MIY01031": {
+      "isin": "INF1MIY01031",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 276.25,
+      "scheme_name": "Unifi Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF194KA1U56": {
+      "isin": "INF194KA1U56",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 3153.36,
+      "scheme_name": "Bandhan Aggressive Hybrid Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF194KA1UH1": {
+      "isin": "INF194KA1UH1",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 2282.48,
+      "scheme_name": "Bandhan Balanced Advantage Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF200K01QX4": {
+      "isin": "INF200K01QX4",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 58228.2,
+      "scheme_name": "SBI Large Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF200K01RJ1": {
+      "isin": "INF200K01RJ1",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 55139.62,
+      "scheme_name": "SBI Focused Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF200K01RY0": {
+      "isin": "INF200K01RY0",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 92395.11,
+      "scheme_name": "SBI Aggressive Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF200K01RA0": {
+      "isin": "INF200K01RA0",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 48039.94,
+      "scheme_name": "SBI Contra Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Contra"
+    },
+    "INF200K01TP4": {
+      "isin": "INF200K01TP4",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 23982.33,
+      "scheme_name": "SBI Midcap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF200K01T51": {
+      "isin": "INF200K01T51",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 42243.71,
+      "scheme_name": "SBI Small Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF194KB1HM7": {
+      "isin": "INF194KB1HM7",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 3773.52,
+      "scheme_name": "Bandhan Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF200K01UG1": {
+      "isin": "INF200K01UG1",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 23384.38,
+      "scheme_name": "SBI Flexicap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF200K01TZ3": {
+      "isin": "INF200K01TZ3",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 21493.27,
+      "scheme_name": "SBI Multi Asset Allocation Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF1MIY01015": {
+      "isin": "INF1MIY01015",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1591.29,
+      "scheme_name": "Unifi Dynamic Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF200K01UJ5": {
+      "isin": "INF200K01UJ5",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 43050.93,
+      "scheme_name": "SBI Large & Midcap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF200K01UM9": {
+      "isin": "INF200K01UM9",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 32872.28,
+      "scheme_name": "SBI ELSS Tax Saver Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF200KA18E2": {
+      "isin": "INF200KA18E2",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 24950.24,
+      "scheme_name": "SBI Multicap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF200KA1Y73": {
+      "isin": "INF200KA1Y73",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 41901.21,
+      "scheme_name": "SBI Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF200K01QU0": {
+      "isin": "INF200K01QU0",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 47685.87,
+      "scheme_name": "SBI Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF200KA14W3": {
+      "isin": "INF200KA14W3",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 8334.38,
+      "scheme_name": "SBI Dividend Yield Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dividend Yield"
+    },
+    "INF204K01B08": {
+      "isin": "INF204K01B08",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 4112.36,
+      "scheme_name": "Nippon India Aggressive Hybrid Fund - Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF200K01TS8": {
+      "isin": "INF200K01TS8",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 10093.38,
+      "scheme_name": "SBI Conservative Hybrid Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF204K01E54": {
+      "isin": "INF204K01E54",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 53832.19,
+      "scheme_name": "Nippon India Growth Mid Cap Fund - Direct Plan - Growth Mid Cap",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF204K01F95": {
+      "isin": "INF204K01F95",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 8895.9,
+      "scheme_name": "Nippon India Focused Fund - Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF204K01G94": {
+      "isin": "INF204K01G94",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 10190.47,
+      "scheme_name": "Nippon India Balanced Advantage Fund Direct Growth Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF204K01K15": {
+      "isin": "INF204K01K15",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 82507.19,
+      "scheme_name": "Nippon India Small Cap Fund - Direct Plan - Growth Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF204K01K49": {
+      "isin": "INF204K01K49",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 9060.05,
+      "scheme_name": "Nippon India Value Fund - Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF204K01L55": {
+      "isin": "INF204K01L55",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 15555.22,
+      "scheme_name": "Nippon India ELSS Tax Saver Fund Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF204K01XF9": {
+      "isin": "INF204K01XF9",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 58200.05,
+      "scheme_name": "Nippon India Multi Cap Fund - Direct Plan - Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF204K01F20": {
+      "isin": "INF204K01F20",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 8080.56,
+      "scheme_name": "Nippon India Vision Large & Mid Cap Fund - Direct Plan - Growth Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF200KA1DF3": {
+      "isin": "INF200KA1DF3",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 5414.38,
+      "scheme_name": "SBI Equity Savings Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF200KB1CA5": {
+      "isin": "INF200KB1CA5",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2156.6,
+      "scheme_name": "SBI Balanced Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Balanced Allocation"
+    },
+    "INF204K01YV4": {
+      "isin": "INF204K01YV4",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 995.04,
+      "scheme_name": "Nippon India Conservative Hybrid Fund Direct Plan Growth Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF204KB12K2": {
+      "isin": "INF204KB12K2",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 928.74,
+      "scheme_name": "Nippon India Conservative Hybrid Fund Segregated Portfolio 1 Direct Growth",
+      "nav_date": "10 Jul, 2020",
+      "category_name": "Other Bond"
+    },
+    "INF204KB11E7": {
+      "isin": "INF204KB11E7",
+      "morningstar_rating": null,
+      "is_active": "N",
+      "aum_cr": null,
+      "scheme_name": "NI Equity Savings Fund-Segregated Portfolio 1-Direct Plan-Growth Plan(G)",
+      "nav_date": "21 Mar, 2025",
+      "category_name": "Equity Savings"
+    },
+    "INF204KB13T1": {
+      "isin": "INF204KB13T1",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": null,
+      "scheme_name": "Nippon India Aggressive Hybrid Fund Segregated Portfolio 2 Direct Growth",
+      "nav_date": "",
+      "category_name": "Other Bond"
+    },
+    "INF204K01XI3": {
+      "isin": "INF204K01XI3",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 59236.23,
+      "scheme_name": "Nippon India Large Cap Fund - Direct Plan - Growth Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF204KB14O0": {
+      "isin": "INF204KB14O0",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": null,
+      "scheme_name": "Nippon India Hybrid Bond Fund Segregated Portfolio 2 Direct Growth",
+      "nav_date": "",
+      "category_name": "Other Bond"
+    },
+    "INF204KB16F3": {
+      "isin": "INF204KB16F3",
+      "morningstar_rating": null,
+      "is_active": "N",
+      "aum_cr": null,
+      "scheme_name": "NI Equity Hybrid Fund-Segregated Portfolio 1-Direct Plan-(G)",
+      "nav_date": "21 Mar, 2025",
+      "category_name": "Aggressive Hybrid Fund"
+    },
+    "INF204KB19V4": {
+      "isin": "INF204KB19V4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 19157.36,
+      "scheme_name": "Nippon India Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF204K01XZ7": {
+      "isin": "INF204K01XZ7",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 18547.54,
+      "scheme_name": "Nippon India Arbitrage Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF205K013T3": {
+      "isin": "INF205K013T3",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 19297.84,
+      "scheme_name": "Invesco India Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF204KC1121": {
+      "isin": "INF204KC1121",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 10062.94,
+      "scheme_name": "Nippon India Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF204KB18R4": {
+      "isin": "INF204KB18R4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": null,
+      "scheme_name": "Nippon India Equity Savings Segregated Portfolio 2 Direct Plan Growth Plan Growth Option",
+      "nav_date": "",
+      "category_name": "Other Bond"
+    },
+    "INF205K01LB0": {
+      "isin": "INF205K01LB0",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 2355.46,
+      "scheme_name": "Invesco India Large Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF205K01KR8": {
+      "isin": "INF205K01KR8",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 34082.93,
+      "scheme_name": "Invesco India Arbitrage Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF205K01LN5": {
+      "isin": "INF205K01LN5",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 962.58,
+      "scheme_name": "Invesco India Balanced Advantage Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF205K014Q7": {
+      "isin": "INF205K014Q7",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 797.89,
+      "scheme_name": "Invesco India Aggressive Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF205K01LE4": {
+      "isin": "INF205K01LE4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 21591.25,
+      "scheme_name": "Invesco India Contra Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Contra"
+    },
+    "INF205K01MA0": {
+      "isin": "INF205K01MA0",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 14965.1,
+      "scheme_name": "Invesco India Large&MidCap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF205K01MV6": {
+      "isin": "INF205K01MV6",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 18790.41,
+      "scheme_name": "Invesco India Mid Cap Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF205K01NT8": {
+      "isin": "INF205K01NT8",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 2817.83,
+      "scheme_name": "Invesco India ELSS Tax Saver Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF205K01MS2": {
+      "isin": "INF205K01MS2",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 4825.25,
+      "scheme_name": "Invesco India Multi Cap Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF204KA1W77": {
+      "isin": "INF204KA1W77",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 745.98,
+      "scheme_name": "Nippon India Equity Savings Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF205KA1049": {
+      "isin": "INF205KA1049",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 253.74,
+      "scheme_name": "Invesco India Equity Savings Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF205KA1213": {
+      "isin": "INF205KA1213",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 7567.54,
+      "scheme_name": "Invesco India Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF209K01UN8": {
+      "isin": "INF209K01UN8",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 14935.3,
+      "scheme_name": "Aditya Birla Sun Life ELSS Tax Saver Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF209K01Q30": {
+      "isin": "INF209K01Q30",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 6887.79,
+      "scheme_name": "Aditya Birla Sun Life Mid Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF209K01VH8": {
+      "isin": "INF209K01VH8",
+      "morningstar_rating": 1,
+      "is_active": "Y",
+      "aum_cr": 5987.42,
+      "scheme_name": "Aditya Birla Sun Life Large & Mid Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF205KA1494": {
+      "isin": "INF205KA1494",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 6256.89,
+      "scheme_name": "Invesco India Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF209K01VP1": {
+      "isin": "INF209K01VP1",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 28580.48,
+      "scheme_name": "Aditya Birla Sun Life Arbitrage Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF209K01WA1": {
+      "isin": "INF209K01WA1",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1418.51,
+      "scheme_name": "Aditya Birla Sun Life Dividend Yield Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dividend Yield"
+    },
+    "INF209K01WN4": {
+      "isin": "INF209K01WN4",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 6379.43,
+      "scheme_name": "Aditya Birla Sun Life Small Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF209K01WE3": {
+      "isin": "INF209K01WE3",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 8440.05,
+      "scheme_name": "Aditya Birla Sun Life Focused Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF205KA1AC1": {
+      "isin": "INF205KA1AC1",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1255.78,
+      "scheme_name": "Invesco India Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF209K01XH4": {
+      "isin": "INF209K01XH4",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 1469.98,
+      "scheme_name": "Aditya Birla Sun Life Conservative Hybrid Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF209K01XX1": {
+      "isin": "INF209K01XX1",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 31467.73,
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF209KB15R9": {
+      "isin": "INF209KB15R9",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 7906.8,
+      "scheme_name": "Aditya Birla Sun Life Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF209K01YY7": {
+      "isin": "INF209K01YY7",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 31439.85,
+      "scheme_name": "Aditya Birla Sun Life Large Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF209KB1Y49": {
+      "isin": "INF209KB1Y49",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 7768.07,
+      "scheme_name": "Aditya Birla Sun Life Multi-Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF226401018": {
+      "isin": "INF226401018",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 507.08,
+      "scheme_name": "Capitalmind Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF22M001093": {
+      "isin": "INF22M001093",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 3404.46,
+      "scheme_name": "JioBlackRock Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF223J01QD0": {
+      "isin": "INF223J01QD0",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 62.33,
+      "scheme_name": "PGIM India Equity Savings Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF226401059": {
+      "isin": "INF226401059",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 39.35,
+      "scheme_name": "Capitalmind Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF22M001176": {
+      "isin": "INF22M001176",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 57.43,
+      "scheme_name": "JioBlackRock Large Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF22M001101": {
+      "isin": "INF22M001101",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 652.67,
+      "scheme_name": "JioBlackRock Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF209KA1TP9": {
+      "isin": "INF209KA1TP9",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1158.59,
+      "scheme_name": "Aditya Birla Sun Life Equity Savings Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF247L01502": {
+      "isin": "INF247L01502",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 14241.91,
+      "scheme_name": "Motilal Oswal Flexicap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF226401117": {
+      "isin": "INF226401117",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 23.44,
+      "scheme_name": "Capitalmind Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF247L01189": {
+      "isin": "INF247L01189",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 2031.13,
+      "scheme_name": "Motilal Oswal Focused Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF247L01569": {
+      "isin": "INF247L01569",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 4954.11,
+      "scheme_name": "Motilal Oswal ELSS Tax Saver Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF209K01ZC0": {
+      "isin": "INF209K01ZC0",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 7376.32,
+      "scheme_name": "Aditya Birla Sun Life Aggressive Hybrid Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF247L01BY3": {
+      "isin": "INF247L01BY3",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 8870.47,
+      "scheme_name": "Motilal Oswal Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF247L01999": {
+      "isin": "INF247L01999",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 21572.88,
+      "scheme_name": "Motilal Oswal Large and Midcap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF251K01HN7": {
+      "isin": "INF251K01HN7",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 2787.22,
+      "scheme_name": "Baroda BNP Paribas Large Cap Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF247L01ED1": {
+      "isin": "INF247L01ED1",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 3750.15,
+      "scheme_name": "Motilal Oswal Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF251K01HF3": {
+      "isin": "INF251K01HF3",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 933.19,
+      "scheme_name": "Baroda BNP Paribas ELSS Tax Saver Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF251K01HQ0": {
+      "isin": "INF251K01HQ0",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 2662.4,
+      "scheme_name": "Baroda BNP Paribas Mid Cap Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF247L01635": {
+      "isin": "INF247L01635",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 743.26,
+      "scheme_name": "Motilal Oswal Balance Advantage Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF251K01PN0": {
+      "isin": "INF251K01PN0",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 571.5,
+      "scheme_name": "Baroda BNP Paribas Focused Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF251K01QZ2": {
+      "isin": "INF251K01QZ2",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1278.97,
+      "scheme_name": "Baroda BNP Paribas Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF251K01SD5": {
+      "isin": "INF251K01SD5",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 972.3,
+      "scheme_name": "Baroda BNP Paribas Value Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF251K01HR8": {
+      "isin": "INF251K01HR8",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 957.03,
+      "scheme_name": "Baroda BNP Paribas Conservative Hybrid Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF251K01RF2": {
+      "isin": "INF251K01RF2",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1462.59,
+      "scheme_name": "Baroda BNP Paribas Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF251K01OT0": {
+      "isin": "INF251K01OT0",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1041.81,
+      "scheme_name": "Baroda BNP Paribas Arbitrage Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF251K01OZ7": {
+      "isin": "INF251K01OZ7",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 1292.14,
+      "scheme_name": "Baroda BNP Paribas Aggressive Equity Hybrid Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF277K013S8": {
+      "isin": "INF277K013S8",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 8187.18,
+      "scheme_name": "Tata Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF22M001366": {
+      "isin": "INF22M001366",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 37.04,
+      "scheme_name": "JioBlackRock Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF277K011O1": {
+      "isin": "INF277K011O1",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 12661.32,
+      "scheme_name": "Tata Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF251K01TV5": {
+      "isin": "INF251K01TV5",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 538.83,
+      "scheme_name": "Baroda BNP Paribas Dividend Yield Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dividend Yield"
+    },
+    "INF251K01WD7": {
+      "isin": "INF251K01WD7",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": null,
+      "scheme_name": "Baroda BNP Paribas Balanced Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Balanced Allocation"
+    },
+    "INF251K01SR5": {
+      "isin": "INF251K01SR5",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1295.78,
+      "scheme_name": "Baroda BNP Paribas Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF277K017Q3": {
+      "isin": "INF277K017Q3",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 25329.8,
+      "scheme_name": "Tata Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF277K015K0": {
+      "isin": "INF277K015K0",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 3753.39,
+      "scheme_name": "Tata Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF277K015Z8": {
+      "isin": "INF277K015Z8",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1191.7,
+      "scheme_name": "Tata Dividend Yield Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dividend Yield"
+    },
+    "INF277K017X9": {
+      "isin": "INF277K017X9",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1778.26,
+      "scheme_name": "Tata Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF277K01ND1": {
+      "isin": "INF277K01ND1",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 8916.52,
+      "scheme_name": "Tata Value Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF277K01I86": {
+      "isin": "INF277K01I86",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 4753.1,
+      "scheme_name": "Tata ELSS - Tax Saver Fund Growth Direct Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF277K01MK8": {
+      "isin": "INF277K01MK8",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 7607.85,
+      "scheme_name": "Tata Large & Mid Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF277K01PY2": {
+      "isin": "INF277K01PY2",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 6334.78,
+      "scheme_name": "Tata Mid Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF277K01QZ7": {
+      "isin": "INF277K01QZ7",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 2888.72,
+      "scheme_name": "Tata Large Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF277KA1679": {
+      "isin": "INF277KA1679",
+      "morningstar_rating": 1,
+      "is_active": "Y",
+      "aum_cr": 3661.11,
+      "scheme_name": "Tata Multicap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF2F0001347": {
+      "isin": "INF2F0001347",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 218.23,
+      "scheme_name": "The Wealth Company Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF2F0001040": {
+      "isin": "INF2F0001040",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 256.55,
+      "scheme_name": "The Wealth Company Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF277K019Y3": {
+      "isin": "INF277K019Y3",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 5143.1,
+      "scheme_name": "Tata Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF277K01MN2": {
+      "isin": "INF277K01MN2",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 4353.77,
+      "scheme_name": "Tata Aggressive Hybrid Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF2F0001594": {
+      "isin": "INF2F0001594",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 119.91,
+      "scheme_name": "The Wealth Company Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF2F0001651": {
+      "isin": "INF2F0001651",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 194.77,
+      "scheme_name": "The Wealth Company Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF2F0001537": {
+      "isin": "INF2F0001537",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 164.17,
+      "scheme_name": "The Wealth Company Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF2F0001271": {
+      "isin": "INF2F0001271",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 101.79,
+      "scheme_name": "The Wealth Company Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF2JJD01136": {
+      "isin": "INF2JJD01136",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 9558.69,
+      "scheme_name": "Abakkus Flexi Cap Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF2F0001719": {
+      "isin": "INF2F0001719",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 163.16,
+      "scheme_name": "The Wealth Company Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF2JJD01177": {
+      "isin": "INF2JJD01177",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 3803.36,
+      "scheme_name": "Abakkus Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF2JJD01193": {
+      "isin": "INF2JJD01193",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 621.99,
+      "scheme_name": "Abakkus Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF2KCX01103": {
+      "isin": "INF2KCX01103",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 30.31,
+      "scheme_name": "Choice Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF30CN01095": {
+      "isin": "INF30CN01095",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": null,
+      "scheme_name": "Carnelian Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF2VOA01079": {
+      "isin": "INF2VOA01079",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 127.39,
+      "scheme_name": "AlphaGrep Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF2F0001479": {
+      "isin": "INF2F0001479",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 42.41,
+      "scheme_name": "The Wealth Company Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF336L01CM7": {
+      "isin": "INF336L01CM7",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 1954.33,
+      "scheme_name": "HSBC Large Cap Fund - Growth Direct",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF336L01DH5": {
+      "isin": "INF336L01DH5",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 6166.09,
+      "scheme_name": "HSBC Flexi Cap Fund Growth Direct",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF336L01PB2": {
+      "isin": "INF336L01PB2",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 1876.65,
+      "scheme_name": "HSBC Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF336L01NV5": {
+      "isin": "INF336L01NV5",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 6571.44,
+      "scheme_name": "HSBC Large and Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF336L01QN5": {
+      "isin": "INF336L01QN5",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 7028.21,
+      "scheme_name": "HSBC Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF336L01RI3": {
+      "isin": "INF336L01RI3",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 3363.76,
+      "scheme_name": "HSBC Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF397L01JS1": {
+      "isin": "INF397L01JS1",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 887.28,
+      "scheme_name": "LIC MF Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF397L01JK8": {
+      "isin": "INF397L01JK8",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 394.98,
+      "scheme_name": "LIC MF Midcap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF397L01KU5": {
+      "isin": "INF397L01KU5",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 425.5,
+      "scheme_name": "LIC MF Value Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF336L01DW4": {
+      "isin": "INF336L01DW4",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 154.35,
+      "scheme_name": "HSBC Conservative Hybrid Fund Growth Direct Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF397L01KA7": {
+      "isin": "INF397L01KA7",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 176.77,
+      "scheme_name": "LIC MF Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF579M01902": {
+      "isin": "INF579M01902",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 6993.7,
+      "scheme_name": "360 ONE Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF397L01LC1": {
+      "isin": "INF397L01LC1",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 783.68,
+      "scheme_name": "LIC MF Dividend Yield Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dividend Yield"
+    },
+    "INF579M01AS1": {
+      "isin": "INF579M01AS1",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 2419.25,
+      "scheme_name": "360 ONE Flexicap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF579M01BM2": {
+      "isin": "INF579M01BM2",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 504.29,
+      "scheme_name": "360 ONE Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF397L01AZ5": {
+      "isin": "INF397L01AZ5",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 39.62,
+      "scheme_name": "LIC MF Equity Savings Growth Option Direct",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF579M01AY9": {
+      "isin": "INF579M01AY9",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 665.91,
+      "scheme_name": "360 ONE Balanced Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Balanced Allocation"
+    },
+    "INF582M01633": {
+      "isin": "INF582M01633",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 2575.95,
+      "scheme_name": "Union Flexi Cap Fund Direct Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF582M01765": {
+      "isin": "INF582M01765",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 877.72,
+      "scheme_name": "Union ELSS Tax Saver Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF2VOA01012": {
+      "isin": "INF2VOA01012",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 129.85,
+      "scheme_name": "AlphaGrep Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF582M01BU9": {
+      "isin": "INF582M01BU9",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 2896.72,
+      "scheme_name": "Union Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF582M01DE9": {
+      "isin": "INF582M01DE9",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1221.72,
+      "scheme_name": "Union Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF582M01CU7": {
+      "isin": "INF582M01CU7",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 489.68,
+      "scheme_name": "Union Largecap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF582M01EC1": {
+      "isin": "INF582M01EC1",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 117.38,
+      "scheme_name": "Union Equity Savings Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF582M01EK4": {
+      "isin": "INF582M01EK4",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 414.23,
+      "scheme_name": "Union Value Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF582M01FS4": {
+      "isin": "INF582M01FS4",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 483.74,
+      "scheme_name": "Union Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF582M01ES7": {
+      "isin": "INF582M01ES7",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 250.92,
+      "scheme_name": "Union Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF582M01GA0": {
+      "isin": "INF582M01GA0",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1066.84,
+      "scheme_name": "Union Large & Midcap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF582M01GI3": {
+      "isin": "INF582M01GI3",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 2036.7,
+      "scheme_name": "Union Midcap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF582M01GY0": {
+      "isin": "INF582M01GY0",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 778.49,
+      "scheme_name": "Union Aggressive Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF582M01IO7": {
+      "isin": "INF582M01IO7",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 1675.54,
+      "scheme_name": "Union Multicap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF582M01JY4": {
+      "isin": "INF582M01JY4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1018.69,
+      "scheme_name": "Union Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF663L010A3": {
+      "isin": "INF663L010A3",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 341.51,
+      "scheme_name": "PGIM India Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF663L01GR4": {
+      "isin": "INF663L01GR4",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 571.33,
+      "scheme_name": "PGIM India Large Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF663L01FN5": {
+      "isin": "INF663L01FN5",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 747.89,
+      "scheme_name": "PGIM India ELSS Tax Saver Fund Dir Gr",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF663L01V49": {
+      "isin": "INF663L01V49",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 725.83,
+      "scheme_name": "PGIM India Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF663L01FF1": {
+      "isin": "INF663L01FF1",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 6095.41,
+      "scheme_name": "PGIM India Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF663L01DV3": {
+      "isin": "INF663L01DV3",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 11198.68,
+      "scheme_name": "PGIM India Midcap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF663L01GX2": {
+      "isin": "INF663L01GX2",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 205.17,
+      "scheme_name": "PGIM India Aggressive Hybrid Equity Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF663L01W06": {
+      "isin": "INF663L01W06",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1821.26,
+      "scheme_name": "PGIM India Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF663L01Y12": {
+      "isin": "INF663L01Y12",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 857.6,
+      "scheme_name": "PGIM India Large and Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF666M01DK7": {
+      "isin": "INF666M01DK7",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 53.88,
+      "scheme_name": "Groww ELSS Tax Saver Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF663L01Z03": {
+      "isin": "INF663L01Z03",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 528.69,
+      "scheme_name": "PGIM India Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF666M01600": {
+      "isin": "INF666M01600",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 158.64,
+      "scheme_name": "Groww Large Cap Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF666M01BE4": {
+      "isin": "INF666M01BE4",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 89.92,
+      "scheme_name": "Groww Value Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF666M01JD9": {
+      "isin": "INF666M01JD9",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2153.37,
+      "scheme_name": "Groww Multicap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF666M01ON8": {
+      "isin": "INF666M01ON8",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 71.72,
+      "scheme_name": "Groww Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF666M01NJ8": {
+      "isin": "INF666M01NJ8",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1153.81,
+      "scheme_name": "Groww Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF666M01FA3": {
+      "isin": "INF666M01FA3",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 57.12,
+      "scheme_name": "Groww Aggressive Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF680P01109": {
+      "isin": "INF680P01109",
+      "morningstar_rating": 1,
+      "is_active": "Y",
+      "aum_cr": 133.03,
+      "scheme_name": "Shriram Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF680P01158": {
+      "isin": "INF680P01158",
+      "morningstar_rating": 1,
+      "is_active": "Y",
+      "aum_cr": 49.08,
+      "scheme_name": "Shriram ELSS Tax Saver Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF666M01MA9": {
+      "isin": "INF666M01MA9",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 388.82,
+      "scheme_name": "Groww Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF680P01042": {
+      "isin": "INF680P01042",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 54.14,
+      "scheme_name": "Shriram Aggressive Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF680P01208": {
+      "isin": "INF680P01208",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 44.36,
+      "scheme_name": "Shriram Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF680P01406": {
+      "isin": "INF680P01406",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 146.19,
+      "scheme_name": "Shriram Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF740K01OB0": {
+      "isin": "INF740K01OB0",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 2798.64,
+      "scheme_name": "DSP Focused Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF740K01NY4": {
+      "isin": "INF740K01NY4",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 12335.59,
+      "scheme_name": "DSP Aggressive Hybrid Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF740K01K81": {
+      "isin": "INF740K01K81",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 3970.11,
+      "scheme_name": "DSP Dynamic Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF740K01NO5": {
+      "isin": "INF740K01NO5",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 179.16,
+      "scheme_name": "DSP Conservative Hybrid Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF740K01OK1": {
+      "isin": "INF740K01OK1",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 17601.97,
+      "scheme_name": "DSP ELSS Tax Saver Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF740K01PX1": {
+      "isin": "INF740K01PX1",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 20389.67,
+      "scheme_name": "DSP Midcap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF740K01PL6": {
+      "isin": "INF740K01PL6",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 24436.37,
+      "scheme_name": "DSP Large & Mid Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF740K01QD1": {
+      "isin": "INF740K01QD1",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 21278.2,
+      "scheme_name": "DSP Small Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF740K01PI2": {
+      "isin": "INF740K01PI2",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 13060.14,
+      "scheme_name": "DSP Flexi Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF740K01PR3": {
+      "isin": "INF740K01PR3",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 7740.28,
+      "scheme_name": "DSP Large Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF740KA1TE9": {
+      "isin": "INF740KA1TE9",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 11537.94,
+      "scheme_name": "DSP Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF740KA1PP3": {
+      "isin": "INF740KA1PP3",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 2631.83,
+      "scheme_name": "DSP Value Fund Direct Plan Growth",
+      "nav_date": "23 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF740KA1UC1": {
+      "isin": "INF740KA1UC1",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 3053.36,
+      "scheme_name": "DSP Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF740KA1504": {
+      "isin": "INF740KA1504",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 3036.49,
+      "scheme_name": "DSP Equity Savings Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF740KA1DN4": {
+      "isin": "INF740KA1DN4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 6632.16,
+      "scheme_name": "DSP Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF754K01BW4": {
+      "isin": "INF754K01BW4",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 1561.2,
+      "scheme_name": "Edelweiss Large Cap Fund Direct Plan Growth option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF754K01CE0": {
+      "isin": "INF754K01CE0",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 4113.7,
+      "scheme_name": "Edelweiss Aggressive Hybrid Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF754K01CA8": {
+      "isin": "INF754K01CA8",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 472.38,
+      "scheme_name": "Edelweiss ELSS Tax saver Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF754K01BS2": {
+      "isin": "INF754K01BS2",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 13987.69,
+      "scheme_name": "Edelweiss Balanced Advantage Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF754K01JN6": {
+      "isin": "INF754K01JN6",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 7303.2,
+      "scheme_name": "Edelweiss Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF760K01EF0": {
+      "isin": "INF760K01EF0",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 14407.4,
+      "scheme_name": "Canara Robeco Flexi Cap Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF754K01EA4": {
+      "isin": "INF754K01EA4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 12024.62,
+      "scheme_name": "Edelweiss Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF754K01SD8": {
+      "isin": "INF754K01SD8",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 3663.9,
+      "scheme_name": "Edelweiss Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF754K01OP1": {
+      "isin": "INF754K01OP1",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 1050.57,
+      "scheme_name": "Edelweiss Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF760K01EL8": {
+      "isin": "INF760K01EL8",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 9104.27,
+      "scheme_name": "Canara Robeco ELSS - Tax Saver Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF760K01EI4": {
+      "isin": "INF760K01EI4",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 27348.55,
+      "scheme_name": "Canara Robeco Large and Mid Cap Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF754K01RS8": {
+      "isin": "INF754K01RS8",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2918.58,
+      "scheme_name": "Edelweiss Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF760K01FR2": {
+      "isin": "INF760K01FR2",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 18343.29,
+      "scheme_name": "Canara Robeco Large Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF760K01GB4": {
+      "isin": "INF760K01GB4",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 820.73,
+      "scheme_name": "Canara Robeco Conservative Hybrid Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF760K01JC6": {
+      "isin": "INF760K01JC6",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 14139.55,
+      "scheme_name": "Canara Robeco Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF760K01JW4": {
+      "isin": "INF760K01JW4",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 1322.81,
+      "scheme_name": "Canara Robeco Value Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF760K01JQ6": {
+      "isin": "INF760K01JQ6",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 3106.5,
+      "scheme_name": "Canara Robeco Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF760K01LH1": {
+      "isin": "INF760K01LH1",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1428.57,
+      "scheme_name": "Canara Robeco Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF760K01KO9": {
+      "isin": "INF760K01KO9",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 6220.52,
+      "scheme_name": "Canara Robeco Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF760K01EZ8": {
+      "isin": "INF760K01EZ8",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 11822.6,
+      "scheme_name": "Canara Robeco Aggressive Hybrid Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF760K01KI1": {
+      "isin": "INF760K01KI1",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 5390.63,
+      "scheme_name": "Canara Robeco Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF761K01884": {
+      "isin": "INF761K01884",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 1461.89,
+      "scheme_name": "Bank of India ELSS Tax Saver Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF760K01LT6": {
+      "isin": "INF760K01LT6",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": null,
+      "scheme_name": "Canara Robeco Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF761K01652": {
+      "isin": "INF761K01652",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 575.83,
+      "scheme_name": "Bank of India Large & Mid Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF760K01LD0": {
+      "isin": "INF760K01LD0",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1064.62,
+      "scheme_name": "Canara Robeco Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF761K01DM6": {
+      "isin": "INF761K01DM6",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 2482.35,
+      "scheme_name": "Bank of India Aggressive Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF761K01FF5": {
+      "isin": "INF761K01FF5",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 3597.87,
+      "scheme_name": "Bank of India Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF761K01EP7": {
+      "isin": "INF761K01EP7",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 4062.36,
+      "scheme_name": "Bank of India Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF761K01FL3": {
+      "isin": "INF761K01FL3",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 252.03,
+      "scheme_name": "Bank of India Large Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF761K01BO6": {
+      "isin": "INF761K01BO6",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 185.97,
+      "scheme_name": "Bank of India Balanced Advantage Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF761K01819": {
+      "isin": "INF761K01819",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 71.94,
+      "scheme_name": "Bank of India Conservative Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF761K01GY4": {
+      "isin": "INF761K01GY4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 781.19,
+      "scheme_name": "Bank of India Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF761K01FR0": {
+      "isin": "INF761K01FR0",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 1529.81,
+      "scheme_name": "Bank of India Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF761K01HK1": {
+      "isin": "INF761K01HK1",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 363.07,
+      "scheme_name": "Bank of India Value Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF767K01ED0": {
+      "isin": "INF767K01ED0",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 589.0,
+      "scheme_name": "LIC MF Aggressive Hybrid Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF767K01EG3": {
+      "isin": "INF767K01EG3",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1125.1,
+      "scheme_name": "LIC MF Flexi Cap Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF761K01ED3": {
+      "isin": "INF761K01ED3",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 133.69,
+      "scheme_name": "Bank of India Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF767K01EJ7": {
+      "isin": "INF767K01EJ7",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 1453.6,
+      "scheme_name": "LIC MF Large Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF767K01EM1": {
+      "isin": "INF767K01EM1",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1059.51,
+      "scheme_name": "LIC MF ELSS Tax Saver Fund - Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF767K01NE9": {
+      "isin": "INF767K01NE9",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 3155.4,
+      "scheme_name": "LIC MF Large & Mid Cap Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF761K01FZ3": {
+      "isin": "INF761K01FZ3",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 364.29,
+      "scheme_name": "Bank of India Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF767K01RK7": {
+      "isin": "INF767K01RK7",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 2420.06,
+      "scheme_name": "LIC MF Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF769K01AX2": {
+      "isin": "INF769K01AX2",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 40210.66,
+      "scheme_name": "Mirae Asset Large Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF769K01BI1": {
+      "isin": "INF769K01BI1",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 47410.99,
+      "scheme_name": "Mirae Asset Large & Midcap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF767K01EO7": {
+      "isin": "INF767K01EO7",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 46.05,
+      "scheme_name": "LIC MF Conservative Hybrid Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF767K01PP0": {
+      "isin": "INF767K01PP0",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 294.7,
+      "scheme_name": "LIC MF Arbitrage Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF769K01DM9": {
+      "isin": "INF769K01DM9",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 27139.86,
+      "scheme_name": "Mirae Asset ELSS Tax Saver Fund -Direct Plan-Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF769K01DH9": {
+      "isin": "INF769K01DH9",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 10075.87,
+      "scheme_name": "Mirae Asset Aggressive Hybrid Fund -Direct Plan-Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF767K01QY0": {
+      "isin": "INF767K01QY0",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 685.93,
+      "scheme_name": "LIC MF Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF767K01RZ5": {
+      "isin": "INF767K01RZ5",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 972.19,
+      "scheme_name": "LIC MF Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF769K01FA9": {
+      "isin": "INF769K01FA9",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 20692.08,
+      "scheme_name": "Mirae Asset Midcap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF769K01EU0": {
+      "isin": "INF769K01EU0",
+      "morningstar_rating": 1,
+      "is_active": "Y",
+      "aum_cr": 6961.15,
+      "scheme_name": "Mirae Asset Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF769K01JJ2": {
+      "isin": "INF769K01JJ2",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 4921.65,
+      "scheme_name": "Mirae Asset Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF769K01KK8": {
+      "isin": "INF769K01KK8",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 5794.64,
+      "scheme_name": "Mirae Asset Multicap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF769K01NJ4": {
+      "isin": "INF769K01NJ4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 6199.31,
+      "scheme_name": "Mirae Asset Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF769K01EK1": {
+      "isin": "INF769K01EK1",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 2066.12,
+      "scheme_name": "Mirae Asset Equity Savings Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF769K01SE4": {
+      "isin": "INF769K01SE4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": null,
+      "scheme_name": "Mirae Asset Contra Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Contra"
+    },
+    "INF789F01SK9": {
+      "isin": "INF789F01SK9",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 6871.72,
+      "scheme_name": "UTI Aggressive Hybrid Fund-Growth - Direct",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF789F01SW4": {
+      "isin": "INF789F01SW4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 3916.55,
+      "scheme_name": "UTI-Dividend Yield Fund -Growth-Direct",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dividend Yield"
+    },
+    "INF769K01IN6": {
+      "isin": "INF769K01IN6",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 2256.1,
+      "scheme_name": "Mirae Asset Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF769K01FS1": {
+      "isin": "INF769K01FS1",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 3819.76,
+      "scheme_name": "Mirae Asset Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF789F01TC4": {
+      "isin": "INF789F01TC4",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 24515.81,
+      "scheme_name": "UTI Flexi Cap Fund - Growth Option - Direct",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF789F01UA6": {
+      "isin": "INF789F01UA6",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 12515.06,
+      "scheme_name": "UTI Mid Cap Fund-Growth Option- Direct",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF789F01TF7": {
+      "isin": "INF789F01TF7",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 3564.99,
+      "scheme_name": "UTI ELSS Tax Saver Fund - Growth Option - Direct",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF789F01UJ7": {
+      "isin": "INF789F01UJ7",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 1611.72,
+      "scheme_name": "UTI Conservative Hybrid Fund-Growth-Direct",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF789F01UG3": {
+      "isin": "INF789F01UG3",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 6841.03,
+      "scheme_name": "UTI Large & Mid Cap Fund-Growth Option - Direct",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF789F01US8": {
+      "isin": "INF789F01US8",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 12891.62,
+      "scheme_name": "UTI Large cap Fund Growth Option - Direct",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF789F1A777": {
+      "isin": "INF789F1A777",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 822.64,
+      "scheme_name": "UTI Equity Savings Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF789F01VE6": {
+      "isin": "INF789F01VE6",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 6818.63,
+      "scheme_name": "UTI Multi Asset Allocation Fund Direct Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF789F01VB2": {
+      "isin": "INF789F01VB2",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 9958.75,
+      "scheme_name": "UTI Value fund Fund-Direct Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF789F1AB89": {
+      "isin": "INF789F1AB89",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2260.98,
+      "scheme_name": "UTI Multi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF789F1AYV3": {
+      "isin": "INF789F1AYV3",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 3046.54,
+      "scheme_name": "UTI Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF789F1AVA3": {
+      "isin": "INF789F1AVA3",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 2605.11,
+      "scheme_name": "UTI Focused Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF789F1AUQ1": {
+      "isin": "INF789F1AUQ1",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 5346.28,
+      "scheme_name": "UTI Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF843K01AO4": {
+      "isin": "INF843K01AO4",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 20769.07,
+      "scheme_name": "Edelweiss Mid Cap Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF843K01KK1": {
+      "isin": "INF843K01KK1",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 3936.57,
+      "scheme_name": "Edelweiss Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF843K01AL0": {
+      "isin": "INF843K01AL0",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 5084.69,
+      "scheme_name": "Edelweiss Large & Mid Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF846K010C0": {
+      "isin": "INF846K010C0",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 2129.84,
+      "scheme_name": "Axis Value Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF843K01KC8": {
+      "isin": "INF843K01KC8",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 1629.11,
+      "scheme_name": "Edelweiss Equity Savings Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF789FB1RG6": {
+      "isin": "INF789FB1RG6",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 11138.88,
+      "scheme_name": "UTI Arbitrage Fund Direct Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF846K013E0": {
+      "isin": "INF846K013E0",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 14021.18,
+      "scheme_name": "Axis Multicap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF846K01CQ8": {
+      "isin": "INF846K01CQ8",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 11567.0,
+      "scheme_name": "Axis Focused Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF846K01DP8": {
+      "isin": "INF846K01DP8",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 33371.92,
+      "scheme_name": "Axis Large Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF846K01B28": {
+      "isin": "INF846K01B28",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 14359.02,
+      "scheme_name": "Axis Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF846K01E25": {
+      "isin": "INF846K01E25",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 1511.34,
+      "scheme_name": "Axis Aggressive Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF846K01EH3": {
+      "isin": "INF846K01EH3",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 36266.16,
+      "scheme_name": "Axis Midcap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF846K01A29": {
+      "isin": "INF846K01A29",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 3925.86,
+      "scheme_name": "Axis Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF769K01KZ6": {
+      "isin": "INF769K01KZ6",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 3798.44,
+      "scheme_name": "Mirae Asset Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF846K01EW2": {
+      "isin": "INF846K01EW2",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 33848.55,
+      "scheme_name": "Axis ELSS - Tax Saver Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF846K01EA8": {
+      "isin": "INF846K01EA8",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 213.86,
+      "scheme_name": "Axis Conservative Hybrid Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF846K01K35": {
+      "isin": "INF846K01K35",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 31810.11,
+      "scheme_name": "Axis Small Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF846K01J46": {
+      "isin": "INF846K01J46",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 18035.67,
+      "scheme_name": "Axis Large & Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF846K01EV4": {
+      "isin": "INF846K01EV4",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2799.21,
+      "scheme_name": "Axis Multi Asset Allocation Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF879O01027": {
+      "isin": "INF879O01027",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 161562.09,
+      "scheme_name": "Parag Parikh Flexi Cap Direct Growth",
+      "nav_date": "23 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF879O01100": {
+      "isin": "INF879O01100",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 5959.58,
+      "scheme_name": "Parag Parikh ELSS Tax Saver Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF879O01175": {
+      "isin": "INF879O01175",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 3450.74,
+      "scheme_name": "Parag Parikh Conservative Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF879O01332": {
+      "isin": "INF879O01332",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1072.64,
+      "scheme_name": "Parag Parikh Large Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF879O01225": {
+      "isin": "INF879O01225",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2762.64,
+      "scheme_name": "Parag Parikh Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF879O01266": {
+      "isin": "INF879O01266",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 2436.95,
+      "scheme_name": "Parag Parikh Dynamic Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF846K01VJ3": {
+      "isin": "INF846K01VJ3",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 877.05,
+      "scheme_name": "Axis Equity Savings Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF903J01MJ3": {
+      "isin": "INF903J01MJ3",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 14675.74,
+      "scheme_name": "Sundaram Mid Cap - Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF846K01PZ1": {
+      "isin": "INF846K01PZ1",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 10346.63,
+      "scheme_name": "Axis Arbitrage Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF903J01NN3": {
+      "isin": "INF903J01NN3",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 1311.41,
+      "scheme_name": "Sundaram Value Fund - Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF903J01PR9": {
+      "isin": "INF903J01PR9",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 7422.41,
+      "scheme_name": "Sundaram large and Mid Cap - Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF903JA1JC0": {
+      "isin": "INF903JA1JC0",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 3199.78,
+      "scheme_name": "Sundaram Large Cap Fund Dir Gr",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF903J01NI3": {
+      "isin": "INF903J01NI3",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 4106.04,
+      "scheme_name": "Sundaram Small Cap Fund Direct Plan Payout of Income Distribution cum Capital Withdrawal",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF903J01NK9": {
+      "isin": "INF903J01NK9",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 4106.04,
+      "scheme_name": "Sundaram Small Cap Fund - Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF903J01OP6": {
+      "isin": "INF903J01OP6",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 19.91,
+      "scheme_name": "Sundaram Conservative Hybrid Fund - Direct Plan - Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Conservative Allocation"
+    },
+    "INF917K01GP0": {
+      "isin": "INF917K01GP0",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 4220.97,
+      "scheme_name": "HSBC ELSS Tax saver Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF903JA1LE2": {
+      "isin": "INF903JA1LE2",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 1968.92,
+      "scheme_name": "Sundaram Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF917K01HD4": {
+      "isin": "INF917K01HD4",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 16072.93,
+      "scheme_name": "HSBC Value Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF917K01FZ1": {
+      "isin": "INF917K01FZ1",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 18512.78,
+      "scheme_name": "HSBC Midcap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF955L01AG0": {
+      "isin": "INF955L01AG0",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 3596.49,
+      "scheme_name": "Baroda BNP Paribas Multi Cap Fund Direct Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF903JA1LK9": {
+      "isin": "INF903JA1LK9",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 3251.66,
+      "scheme_name": "Sundaram Multi Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF917K01GE4": {
+      "isin": "INF917K01GE4",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 1730.44,
+      "scheme_name": "HSBC Equity Savings Direct Plan Growth Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF955L01IL3": {
+      "isin": "INF955L01IL3",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 280.08,
+      "scheme_name": "Baroda BNP Paribas Equity Savings Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF955L01JU2": {
+      "isin": "INF955L01JU2",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1937.74,
+      "scheme_name": "Baroda BNP Paribas Large and Mid Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF959L01CH6": {
+      "isin": "INF959L01CH6",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 314.92,
+      "scheme_name": "Navi Large & Mid Cap Fund Direct Plan Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF917K01IN1": {
+      "isin": "INF917K01IN1",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 1524.69,
+      "scheme_name": "HSBC Balanced Advantage Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF917K01QR5": {
+      "isin": "INF917K01QR5",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 4005.93,
+      "scheme_name": "HSBC Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF959L01DT9": {
+      "isin": "INF959L01DT9",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 305.23,
+      "scheme_name": "Navi Flexi Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF959L01GR6": {
+      "isin": "INF959L01GR6",
+      "morningstar_rating": 2,
+      "is_active": "Y",
+      "aum_cr": 166.26,
+      "scheme_name": "Navi ELSS Tax Saver Nifty 50 Index Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF966L01556": {
+      "isin": "INF966L01556",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 2196.34,
+      "scheme_name": "Quant Aggressive Hybrid Fund Growth Option Direct Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF966L01580": {
+      "isin": "INF966L01580",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 6789.44,
+      "scheme_name": "Quant Multi Asset Allocation Fund Growth Option Direct Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi Asset Allocation"
+    },
+    "INF955L01HF7": {
+      "isin": "INF955L01HF7",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 5629.27,
+      "scheme_name": "Baroda BNP Paribas Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF966L01689": {
+      "isin": "INF966L01689",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 35265.52,
+      "scheme_name": "Quant Small Cap Fund Growth Option Direct Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Small-Cap"
+    },
+    "INF917K01LE4": {
+      "isin": "INF917K01LE4",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 5979.81,
+      "scheme_name": "HSBC Aggressive Hybrid Fund Direct Plan Growth Option",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF966L01853": {
+      "isin": "INF966L01853",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 844.17,
+      "scheme_name": "Quant Focused fund Growth Option Direct Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Focused Fund"
+    },
+    "INF966L01614": {
+      "isin": "INF966L01614",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 7568.0,
+      "scheme_name": "Quant Multi Cap Fund Growth Option Direct Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Multi-Cap"
+    },
+    "INF966L01648": {
+      "isin": "INF966L01648",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 3537.29,
+      "scheme_name": "Quant Large and Mid Cap Fund Growth Option Direct Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large & Mid-Cap"
+    },
+    "INF966L01887": {
+      "isin": "INF966L01887",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 7669.78,
+      "scheme_name": "Quant Mid Cap Fund Growth Option Direct Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Mid-Cap"
+    },
+    "INF966L01AN3": {
+      "isin": "INF966L01AN3",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 1853.33,
+      "scheme_name": "Quant Value Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Value"
+    },
+    "INF966L01986": {
+      "isin": "INF966L01986",
+      "morningstar_rating": 5,
+      "is_active": "Y",
+      "aum_cr": 13628.12,
+      "scheme_name": "Quant ELSS Tax Saver Growth Option Direct Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "ELSS (Tax Savings)"
+    },
+    "INF966L01911": {
+      "isin": "INF966L01911",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 7705.78,
+      "scheme_name": "Quant Flexi Cap Fund Growth Option Direct Plan",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    },
+    "INF966L01AT0": {
+      "isin": "INF966L01AT0",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 4037.69,
+      "scheme_name": "Quant Large Cap Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Large-Cap"
+    },
+    "INF966L01DW8": {
+      "isin": "INF966L01DW8",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 1271.44,
+      "scheme_name": "Quant Arbitrage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Arbitrage Fund"
+    },
+    "INF959L01CX3": {
+      "isin": "INF959L01CX3",
+      "morningstar_rating": 4,
+      "is_active": "Y",
+      "aum_cr": 120.96,
+      "scheme_name": "Navi Aggressive Hybrid Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Aggressive Allocation"
+    },
+    "INF966L01BL5": {
+      "isin": "INF966L01BL5",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 809.78,
+      "scheme_name": "Quant Dynamic Asset Allocation Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF966L01EC8": {
+      "isin": "INF966L01EC8",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 61.27,
+      "scheme_name": "quant Equity Savings Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF277K01QH5": {
+      "isin": "INF277K01QH5",
+      "morningstar_rating": 3,
+      "is_active": "N",
+      "aum_cr": 284.62,
+      "scheme_name": "Tata Equity Savings Direct Plan Growth",
+      "nav_date": "20 Feb, 2026",
+      "category_name": "Equity Savings"
+    },
+    "INF0GCD01917": {
+      "isin": "INF0GCD01917",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": null,
+      "scheme_name": "TRUSTMF Balanced Advantage Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Dynamic Asset Allocation"
+    },
+    "INF03VN01BJ8": {
+      "isin": "INF03VN01BJ8",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": null,
+      "scheme_name": "WhiteOak Capital Contra Fund Direct Growth",
+      "nav_date": "24 Dec, 2026",
+      "category_name": "Flexi Cap"
+    }
+  }
+}

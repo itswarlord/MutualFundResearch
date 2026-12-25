@@ -587,13 +587,26 @@ function renderTable() {
       else if (rank === 3) medalClass = "bronze";
 
       // Score Tier
-      const score = fund.composite_score ? fund.composite_score.toFixed(1) : "N/A";
-      const tierText = (fund.rating_tier || "Unrated").split(" ")[0].replace("(", "");
+      const score = fund.composite_score !== null && fund.composite_score !== undefined ? fund.composite_score.toFixed(1) : "N/A";
+      const rawTier = fund.rating_tier || "Unrated";
+      let tierText = "Unrated";
       let tierClass = "tier-below";
-      if (tierText.includes("BEST")) tierClass = "tier-best";
-      else if (tierText.includes("Tier 2")) tierClass = "tier-superior";
-      else if (tierText.includes("Tier 3")) tierClass = "tier-average";
-      else if (tierText.includes("WORST")) tierClass = "tier-worst";
+      if (rawTier.includes("BEST")) {
+        tierText = "BEST";
+        tierClass = "tier-best";
+      } else if (rawTier.includes("Tier 2")) {
+        tierText = "Tier 2";
+        tierClass = "tier-superior";
+      } else if (rawTier.includes("Tier 3")) {
+        tierText = "Tier 3";
+        tierClass = "tier-average";
+      } else if (rawTier.includes("Tier 4")) {
+        tierText = "Tier 4";
+        tierClass = "tier-below";
+      } else if (rawTier.includes("WORST")) {
+        tierText = "WORST";
+        tierClass = "tier-worst";
+      }
 
       // Agency Chips
       const msStar = fund.morningstar_rating ? `${fund.morningstar_rating}★` : "-";
@@ -793,7 +806,10 @@ function openFundDrawer(schemeCode) {
     .join("");
 
   const isAi = fund.summary_source && fund.summary_source.includes("gemini");
-  const badgeText = isAi ? "✨ Gemini 2.0 Flash AI" : "Quantitative Analysis";
+  const aiModelLabel = isAi
+    ? fund.summary_source.replace(/^gemini-/i, "").replace(/-latest$/i, "")
+    : "";
+  const badgeText = isAi ? `✨ Gemini ${aiModelLabel} AI` : "Quantitative Analysis";
 
   content.innerHTML = `
     <!-- Fund Executive Summary Card (5-6 Lines) -->
@@ -1695,22 +1711,16 @@ function escapeHtml(str) {
 // Normalize user model name or slug into API-compatible slug
 function normalizeGeminiModel(input) {
   if (!input || typeof input !== "string") return "gemini-3.1-pro";
-  const trimmed = input.trim();
-  const lower = trimmed.toLowerCase();
-  if (lower.includes("nano") && lower.includes("banana")) {
-    return "nano-banana-2-lite";
-  }
+  const lower = input.trim().toLowerCase();
   return lower.replace(/[\(\)]/g, "").trim().replace(/\s+/g, "-");
 }
 
-// Ordered fallback models in requested priority sequence
+// Ordered text-generation fallback models in priority sequence
+// (excludes non-text TTS / image-generation models)
 const FALLBACK_CANDIDATE_MODELS = [
   "gemini-3.1-pro",
   "gemini-3.1-flash-lite",
   "gemini-3.5-flash-lite",
-  "gemini-3.8-flash-lite-tts",
-  "nano-banana-2-lite",
-  "gemini-3.1-flash-lite-image",
   "gemini-3.5-flash",
   "gemini-3.6-flash",
   "gemini-3.7-flash",

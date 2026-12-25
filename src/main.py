@@ -42,12 +42,13 @@ from storage import (
     save_nav_history,
     save_fund_metrics,
     save_fund_ratings,
+    prune_inactive_and_duplicate_schemes,
     export_all_equity_data,
     get_connection
 )
 from ratings import (
     fetch_all_equity_one_finance_data,
-    fetch_morningstar_rating_via_mc,
+    get_or_load_morningstar_ratings,
     compute_advisorkhoj_category_volatility_rankings,
     compute_composite_rating,
     VR_CRISIL_MEDALIST_MAP,
@@ -83,7 +84,7 @@ HYBRID_CATEGORIES = [
 ALL_CATEGORIES = DIVERSIFIED_EQUITY_CATEGORIES + HYBRID_CATEGORIES
 
 
-def run_full_equity_pipeline(categories=None, limit_per_cat=0, plan_filter="Direct"):
+def run_full_equity_pipeline(categories=None, limit_per_cat=0, plan_filter="Direct", refresh_morningstar=False):
     if categories is None:
         categories = ALL_CATEGORIES
 
@@ -200,6 +201,24 @@ def run_full_equity_pipeline(categories=None, limit_per_cat=0, plan_filter="Dire
     crisil_ratings = get_or_load_crisil_rankings()
     print(f"Loaded CRISIL CMFR records ({len(crisil_ratings)} funds from CRISIL Intelligence).")
 
+    # Ingest Morningstar official Star Ratings via Moneycontrol ISIN JSON API (7-day cache)
+    all_isins = [s["isin_growth"] for s in selected_schemes if s.get("isin_growth")]
+    ms_ratings = get_or_load_morningstar_ratings(all_isins, force_refresh=refresh_morningstar)
+    ms_rated_total = sum(1 for r in ms_ratings.values() if isinstance(r, dict) and r.get("morningstar_rating"))
+    print(f"Loaded Morningstar Star Ratings ({ms_rated_total}/{len(ms_ratings)} ISINs rated 1-5★).")
+
+    # Prune closed/segregated/stale/duplicate schemes before ranking
+    active_codes = [s["scheme_code"] for s in selected_schemes] if limit_per_cat == 0 else None
+    pruned_codes = prune_inactive_and_duplicate_schemes(
+        ms_ratings=ms_ratings,
+        categories=categories,
+        active_scheme_codes=active_codes,
+    )
+    if pruned_codes:
+        pruned_set = set(pruned_codes)
+        selected_schemes = [s for s in selected_schemes if s["scheme_code"] not in pruned_set]
+        print(f"Pruned {len(pruned_codes)} inactive/segregated/duplicate schemes from database.")
+
     # Ingest ratings per category and rank BEST to WORST
     for cat in categories:
         cat_funds = [s for s in selected_schemes if s["category"] == cat]
@@ -244,9 +263,11 @@ def run_full_equity_pipeline(categories=None, limit_per_cat=0, plan_filter="Dire
                     crisil_rank = map_cr
                 ms_medalist = map_med
 
-            ms_star = fetch_morningstar_rating_via_mc(isin)
-            if ms_star is None and vr_rating:
-                ms_star = vr_rating
+            # Independent Morningstar Star Rating from Moneycontrol JSON API (no VR backfill)
+            ms_entry = ms_ratings.get(isin, {}) if isin else {}
+            ms_star = ms_entry.get("morningstar_rating")
+            if live_aum is None and ms_entry.get("is_active") == "Y" and ms_entry.get("aum_cr"):
+                live_aum = ms_entry.get("aum_cr")
 
             payload = {
                 "scheme_code": code,
@@ -281,11 +302,11 @@ def run_full_equity_pipeline(categories=None, limit_per_cat=0, plan_filter="Dire
     print("\n[Pipeline Complete] All data generated successfully!")
 
 
-def update_ratings_from_pdf(categories=None):
+def update_ratings_from_pdf(categories=None, refresh_morningstar=False):
     """
-    Directly incorporates Value Research PDF ratings for all schemes already stored in DB,
-    re-computes composite scores/tiers, and exports updated datasets.
-    Runs in seconds with zero network calls.
+    Directly incorporates Value Research PDF ratings, CRISIL rankings, and cached/live
+    Morningstar Star Ratings for all schemes already stored in DB, re-computes composite
+    scores/tiers, and exports updated datasets.
     """
     if categories is None:
         categories = ALL_CATEGORIES
@@ -318,6 +339,21 @@ def update_ratings_from_pdf(categories=None):
             WHERE s.category IN ({seq})
         """.format(seq=",".join(["?"] * len(categories))), categories).fetchall()
 
+    all_isins = [row["isin_growth"] for row in schemes if row["isin_growth"]]
+    ms_ratings = get_or_load_morningstar_ratings(all_isins, force_refresh=refresh_morningstar)
+    ms_rated_total = sum(1 for r in ms_ratings.values() if isinstance(r, dict) and r.get("morningstar_rating"))
+    print(f"Loaded Morningstar Star Ratings ({ms_rated_total}/{len(ms_ratings)} ISINs rated 1-5★).")
+
+    # Prune closed/segregated/stale/duplicate schemes before ranking & exporting
+    pruned_codes = prune_inactive_and_duplicate_schemes(
+        ms_ratings=ms_ratings,
+        categories=categories,
+    )
+    if pruned_codes:
+        pruned_set = set(pruned_codes)
+        schemes = [row for row in schemes if row["scheme_code"] not in pruned_set]
+        print(f"Pruned {len(pruned_codes)} inactive/segregated/duplicate schemes from database.")
+
     cat_vol_tuples = {}
     for row in schemes:
         cat = row["category"]
@@ -330,6 +366,7 @@ def update_ratings_from_pdf(categories=None):
 
     matched_count = 0
     rated_count = 0
+    ms_assigned_count = 0
 
     for cat in categories:
         cat_funds = [s for s in schemes if s["category"] == cat]
@@ -358,13 +395,14 @@ def update_ratings_from_pdf(categories=None):
                 if resolved_aum is None and vr_match.get("assets_cr"):
                     resolved_aum = vr_match.get("assets_cr")
 
-            # Match with CRISIL official rankings
+            # Match with CRISIL official rankings (clear stale rank when CRISIL dataset is loaded)
             crisil_match = match_scheme_to_crisil(name, cat, crisil_ratings)
-            crisil_rank = None
             if crisil_match:
                 crisil_rank = crisil_match.get("crisil_rank")
-            else:
+            elif not crisil_ratings:
                 crisil_rank = s["crisil_rank"]
+            else:
+                crisil_rank = None
 
             # Fallback to curated map
             ms_medalist = s["morningstar_medalist"]
@@ -377,9 +415,13 @@ def update_ratings_from_pdf(categories=None):
                 if not ms_medalist:
                     ms_medalist = map_med
 
-            ms_star = s["morningstar_rating"]
-            if ms_star is None and vr_rating:
-                ms_star = vr_rating
+            # Independent Morningstar Star Rating from Moneycontrol JSON API (no VR backfill)
+            ms_entry = ms_ratings.get(isin, {}) if isin else {}
+            ms_star = ms_entry.get("morningstar_rating")
+            if ms_star:
+                ms_assigned_count += 1
+            if resolved_aum is None and ms_entry.get("is_active") == "Y" and ms_entry.get("aum_cr"):
+                resolved_aum = ms_entry.get("aum_cr")
 
             payload = {
                 "scheme_code": code,
@@ -410,6 +452,7 @@ def update_ratings_from_pdf(categories=None):
 
     print(f"\n[Value Research Ingestion] Matched {matched_count}/{len(schemes)} schemes with PDF scorecard.")
     print(f"[Value Research Ingestion] Assigned 1-to-5 star ratings to {rated_count} schemes.")
+    print(f"[Morningstar Ingestion] Assigned independent 1-to-5 star ratings to {ms_assigned_count}/{len(schemes)} schemes.")
     print("\nRegenerating all separate CSV sheets and Master Excel Workbook...")
     export_all_equity_data()
     print("[Success] All ratings updated and exported!")
@@ -482,7 +525,8 @@ def print_category_leaderboard(category="Flexi Cap"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Indian Equity Mutual Funds Data Pipeline")
     parser.add_argument("--sync", action="store_true", help="Run full pipeline across equity categories")
-    parser.add_argument("--update-ratings", action="store_true", help="Incorporate Value Research PDF ratings and recompute rankings")
+    parser.add_argument("--update-ratings", action="store_true", help="Incorporate Value Research PDF, CRISIL, and Morningstar ratings and recompute rankings")
+    parser.add_argument("--refresh-morningstar", action="store_true", help="Force-refresh Morningstar Star Ratings from Moneycontrol JSON API bypassing 7-day cache")
     parser.add_argument("--category", type=str, default="", help="Specific category to run or inspect")
     parser.add_argument("--report", action="store_true", help="Display leaderboard report")
     parser.add_argument("--limit-per-cat", type=int, default=0, help="Limit number of schemes per category")
@@ -492,11 +536,15 @@ if __name__ == "__main__":
     target_cats = [args.category] if args.category else ALL_CATEGORIES
 
     if args.sync:
-        run_full_equity_pipeline(categories=target_cats, limit_per_cat=args.limit_per_cat)
+        run_full_equity_pipeline(
+            categories=target_cats,
+            limit_per_cat=args.limit_per_cat,
+            refresh_morningstar=args.refresh_morningstar,
+        )
         for cat in target_cats[:4]:
             print_category_leaderboard(cat)
-    elif getattr(args, "update_ratings", False):
-        update_ratings_from_pdf(categories=target_cats)
+    elif getattr(args, "update_ratings", False) or getattr(args, "refresh_morningstar", False):
+        update_ratings_from_pdf(categories=target_cats, refresh_morningstar=args.refresh_morningstar)
         for cat in target_cats[:4]:
             print_category_leaderboard(cat)
     elif args.report:

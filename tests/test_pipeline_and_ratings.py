@@ -29,6 +29,7 @@ if WEB_DIR not in sys.path:
 
 from ratings import (
     AMC_PATTERNS,
+    CRISIL_CAT_ALIASES,
     extract_amc,
     clean_fund_tokens,
     get_or_load_vr_pdf_ratings,
@@ -38,6 +39,11 @@ from ratings import (
     get_or_load_crisil_rankings,
     match_scheme_to_crisil,
     fetch_crisil_rankings,
+    _parse_mc_star_rating,
+    _parse_mc_aum,
+    fetch_morningstar_overview_via_mc,
+    fetch_morningstar_rating_via_mc,
+    get_or_load_morningstar_ratings,
 )
 from storage import (
     get_connection,
@@ -169,6 +175,57 @@ class TestCrisilIntelligenceRatings(unittest.TestCase):
         # Unknown AMC should not match
         no_match = match_scheme_to_crisil("NonExistent AMC Super Fund", "Large Cap", self.crisil_funds)
         self.assertIsNone(no_match)
+
+    def test_crisil_no_cross_category_or_strategy_mismatches(self):
+        """Verifies CRISIL matcher strictly blocks cross-category and Value-vs-Contra false positives."""
+        cross_cat_cases = [
+            ("ICICI Prudential Balanced Advantage Fund", "Dynamic Asset Allocation"),
+            ("Parag Parikh Dynamic Asset Allocation Fund", "Dynamic Asset Allocation"),
+            ("Groww Arbitrage Fund", "Arbitrage"),
+            ("360 ONE Balanced Hybrid Fund", "Balanced Hybrid"),
+            ("360 ONE Multi Asset Allocation Fund", "Multi Asset Allocation"),
+            ("ICICI Prudential Balanced Hybrid Fund", "Balanced Hybrid"),
+            ("SBI Balanced Hybrid Fund", "Balanced Hybrid"),
+            ("ICICI Prudential Dividend Yield Fund", "Dividend Yield"),
+            ("PGIM India Equity Savings Fund", "Equity Savings"),
+            ("ICICI Prudential Contra Fund", "Value & Contra"),
+            ("Bandhan Contra Fund", "Value & Contra"),
+        ]
+        for scheme_name, cat in cross_cat_cases:
+            res = match_scheme_to_crisil(scheme_name, cat, self.crisil_funds)
+            if res is not None:
+                self.assertIn(
+                    res.get("crisil_category"),
+                    CRISIL_CAT_ALIASES.get(cat, [cat]),
+                    f"Cross-category CRISIL match for '{scheme_name}' ({cat}) -> {res}",
+                )
+                if "contra" in scheme_name.lower():
+                    self.assertIn(
+                        "contra",
+                        (res.get("display_name") or "").lower(),
+                        f"Contra fund falsely matched non-Contra CRISIL fund: {res}",
+                    )
+
+        # Verify zero cross-category matches across every scheme in web/data/funds.json
+        with open(os.path.join(WEB_DIR, "data", "funds.json"), "r", encoding="utf-8") as f:
+            funds = json.load(f)["funds"]
+        for fund in funds:
+            res = match_scheme_to_crisil(fund["scheme_name"], fund["category"], self.crisil_funds)
+            if res is not None:
+                self.assertIn(
+                    res["crisil_category"],
+                    CRISIL_CAT_ALIASES.get(fund["category"], [fund["category"]]),
+                    f"Cross-category match for {fund['scheme_name']} ({fund['category']}): {res}",
+                )
+
+        # Categories not ranked by CRISIL must not have stale CRISIL ranks in funds.json
+        unranked_crisil_cats = {"Dividend Yield", "Dynamic Asset Allocation", "Multi Asset Allocation", "Equity Savings", "Balanced Hybrid"}
+        stale = [
+            (f["category"], f["scheme_name"], f["crisil_rank"])
+            for f in funds
+            if f["category"] in unranked_crisil_cats and f.get("crisil_rank")
+        ]
+        self.assertEqual(stale, [], f"Stale CRISIL ranks leaked into unranked categories: {stale[:5]}")
 
     def test_crisil_coverage_in_summary_data(self):
         """Verifies that the majority of active equity schemes in summary datasets have CRISIL ranks populated."""
@@ -423,6 +480,30 @@ class TestWebServerEndpoints(unittest.TestCase):
         with urllib.request.urlopen(url_flexi, timeout=5) as resp:
             self.assertEqual(resp.status, 200)
             self.assertIn("text/csv", resp.headers.get("Content-Type", ""))
+
+    def test_server_blocks_path_traversal_and_binds_loopback(self):
+        """Verifies /download/csv/ rejects path traversal attempts and server defaults to 127.0.0.1."""
+        import server
+        self.assertEqual(server.HOST, "127.0.0.1")
+
+        with self.assertRaises(ValueError):
+            server.resolve_safe_data_file("../README.md")
+        with self.assertRaises(ValueError):
+            server.resolve_safe_data_file("sub/file.csv")
+
+        for bad_path in [
+            "/download/csv/..%2f..%2fetc%2fpasswd",
+            "/download/csv/../../README",
+            "/download/csv/flexi-cap;rm",
+            "/download/csv/sub/flexi_cap",
+        ]:
+            url = f"http://127.0.0.1:{self.port}{bad_path}"
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(url, timeout=5)
+            try:
+                self.assertEqual(ctx.exception.code, 400, f"Expected 400 for {bad_path}, got {ctx.exception.code}")
+            finally:
+                ctx.exception.close()
 
 
 class TestWebAppUIChanges(unittest.TestCase):
@@ -824,32 +905,102 @@ class TestGeminiAISummarizer(unittest.TestCase):
         self.assertIn("ai-badge", js)
 
     def test_candidate_fallback_models_order(self):
-        """Verifies candidate fallback models exist in both backend and frontend in the exact requested order."""
+        """Verifies valid text-generation fallback models exist in order and non-text TTS/image models are excluded."""
         from ai_summarizer import CANDIDATE_MODELS
-        requested_models = [
+        expected_text_models = [
+            "gemini-3.1-pro",
             "gemini-3.1-flash-lite",
             "gemini-3.5-flash-lite",
-            "gemini-3.8-flash-lite-tts",
-            "nano-banana-2-lite",
             "gemini-3.5-flash",
             "gemini-3.6-flash",
             "gemini-3.7-flash",
             "gemini-3.8-flash",
+            "gemini-2.5-flash",
+            "gemini-2.0-flash",
         ]
-        # Verify all models are present in backend CANDIDATE_MODELS
-        for m in requested_models:
+        excluded_non_text = [
+            "gemini-3.8-flash-lite-tts",
+            "nano-banana-2-lite",
+            "gemini-3.1-flash-lite-image",
+        ]
+        for m in expected_text_models:
             self.assertIn(m, CANDIDATE_MODELS)
+        for bad in excluded_non_text:
+            self.assertNotIn(bad, CANDIDATE_MODELS)
 
         # Verify ordering is preserved
-        indices = [CANDIDATE_MODELS.index(m) for m in requested_models]
+        indices = [CANDIDATE_MODELS.index(m) for m in expected_text_models]
         self.assertEqual(indices, sorted(indices))
 
-        # Verify web/app.js contains FALLBACK_CANDIDATE_MODELS and the same order
+        # Verify web/app.js contains FALLBACK_CANDIDATE_MODELS in the same order and excludes non-text models
         with open(os.path.join(WEB_DIR, "app.js"), "r", encoding="utf-8") as f:
             js = f.read()
         self.assertIn("FALLBACK_CANDIDATE_MODELS", js)
-        for m in requested_models:
+        for m in expected_text_models:
             self.assertIn(f'"{m}"', js)
+        for bad in excluded_non_text:
+            self.assertNotIn(f'"{bad}"', js)
+
+    def test_gemini_404_fallback_iterative_no_recursion(self):
+        """Verifies HTTP 404 iterates through each candidate at most once without recursion, and records winning model."""
+        from unittest.mock import patch, MagicMock
+        from ai_summarizer import CANDIDATE_MODELS, call_gemini_api, get_fund_summary, build_prompt_payload
+
+        payload = build_prompt_payload(self.sample_fund)
+
+        # 1. All models return 404 -> must call urlopen exactly once per unique candidate, no RecursionError
+        def all_404(req, timeout=30):
+            raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, None)
+
+        with patch("urllib.request.urlopen", side_effect=all_404) as mock_open:
+            res = call_gemini_api(payload, "fake-key", model=CANDIDATE_MODELS[0], max_retries=2)
+            self.assertIsNone(res)
+            self.assertEqual(mock_open.call_count, len(CANDIDATE_MODELS))
+
+        # 2. First two return 404, third succeeds -> returns lines and records winning model as source
+        seen_urls = []
+        valid_body = {
+            "candidates": [{
+                "content": {
+                    "parts": [{
+                        "text": json.dumps({
+                            "summary_lines": [
+                                "Line 1 mandate summary text.",
+                                "Line 2 composite rank summary.",
+                                "Line 3 historical CAGR summary.",
+                                "Line 4 volatility and Sharpe summary.",
+                                "Line 5 Jensen alpha and capture summary.",
+                            ]
+                        })
+                    }]
+                }
+            }]
+        }
+
+        def third_succeeds(req, timeout=30):
+            seen_urls.append(req.full_url)
+            if len(seen_urls) < 3:
+                raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, None)
+            mock_resp = MagicMock()
+            mock_resp.status = 200
+            mock_resp.read.return_value = json.dumps(valid_body).encode("utf-8")
+            mock_resp.__enter__.return_value = mock_resp
+            mock_resp.__exit__.return_value = False
+            return mock_resp
+
+        with patch("urllib.request.urlopen", side_effect=third_succeeds):
+            summary = get_fund_summary(self.sample_fund, api_key="fake-key", use_cache=False, model=CANDIDATE_MODELS[0])
+            self.assertEqual(summary["source"], CANDIDATE_MODELS[2])
+            self.assertEqual(len(summary["summary_lines"]), 5)
+
+        # 3. Auth error (HTTP 403) must fail fast on the first attempt without trying fallbacks
+        def auth_403(req, timeout=30):
+            raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, None)
+
+        with patch("urllib.request.urlopen", side_effect=auth_403) as mock_open:
+            res = call_gemini_api(payload, "bad-key", model=CANDIDATE_MODELS[0], max_retries=3)
+            self.assertIsNone(res)
+            self.assertEqual(mock_open.call_count, 1)
 
 
 class TestJan2027PDFAndHybridExtraction(unittest.TestCase):
@@ -1019,6 +1170,243 @@ class TestWeb3DRemovalAndHybridUI(unittest.TestCase):
         for token in ["view2D", "apply2DZoomFactor", "reset2DView", "clamp2DPan", 'addEventListener("wheel"']:
             self.assertIn(token, self.js, f"Missing 2D zoom JS logic '{token}'")
         self.assertIn(".zoom-controls-group", self.css)
+
+
+class TestMorningstarRatings(unittest.TestCase):
+    """Tests for Morningstar Star Rating fetching via Moneycontrol ISIN JSON API and 7-day caching."""
+
+    def test_parse_mc_star_rating(self):
+        """Verifies strict 1-to-5 star parsing and rejection of invalid/zero/boolean values."""
+        for valid, expected in [(1, 1), (5, 5), ("3", 3), (" 4 ", 4)]:
+            self.assertEqual(_parse_mc_star_rating(valid), expected)
+        for invalid in [None, 0, "0", 6, -1, "", "NR", True, False, "abc"]:
+            self.assertIsNone(_parse_mc_star_rating(invalid))
+
+    def test_parse_mc_aum(self):
+        """Verifies Moneycontrol comma-formatted AUM parsing."""
+        self.assertAlmostEqual(_parse_mc_aum("161,562.09"), 161562.09)
+        self.assertAlmostEqual(_parse_mc_aum(4250.5), 4250.5)
+        for empty in [None, "", "0", "0.00", "N/A", "-5"]:
+            self.assertIsNone(_parse_mc_aum(empty))
+
+    def test_fetch_morningstar_overview_mocked(self):
+        """Verifies single-call JSON overview parsing for rated, unrated, and error responses."""
+        from unittest.mock import patch, MagicMock
+
+        def _make_resp(payload_dict):
+            mock_resp = MagicMock()
+            mock_resp.read.return_value = json.dumps(payload_dict).encode("utf-8")
+            mock_resp.__enter__.return_value = mock_resp
+            mock_resp.__exit__.return_value = False
+            return mock_resp
+
+        rated_payload = {
+            "success": 1,
+            "data": {
+                "rating": 5,
+                "aum": "161,562.09",
+                "schemeName": "Parag Parikh Flexi Cap Direct Growth",
+                "navDate": "24 Dec, 2026",
+                "subCategoryName": "Flexi Cap",
+                "scheme_status": {"isActive": "Y"},
+            },
+        }
+        with patch("urllib.request.urlopen", return_value=_make_resp(rated_payload)):
+            ok, rec = fetch_morningstar_overview_via_mc("INF879O01027")
+            self.assertTrue(ok)
+            self.assertEqual(rec["morningstar_rating"], 5)
+            self.assertAlmostEqual(rec["aum_cr"], 161562.09)
+            self.assertEqual(rec["is_active"], "Y")
+            self.assertEqual(fetch_morningstar_rating_via_mc("INF879O01027"), 5)
+
+        unrated_payload = {
+            "success": 1,
+            "data": {"rating": None, "aum": "71.72", "scheme_status": {"isActive": "Y"}},
+        }
+        with patch("urllib.request.urlopen", return_value=_make_resp(unrated_payload)):
+            ok, rec = fetch_morningstar_overview_via_mc("INF0TEST0001")
+            self.assertTrue(ok)
+            self.assertIsNone(rec["morningstar_rating"])
+
+        with patch("urllib.request.urlopen", side_effect=urllib.error.URLError("timeout")):
+            ok, rec = fetch_morningstar_overview_via_mc("INF0TEST0002")
+            self.assertFalse(ok)
+            self.assertIsNone(rec)
+
+    def test_morningstar_cache_fresh_partial_and_refresh(self):
+        """Verifies cache reuse, incremental fetch for new ISINs, and force_refresh fallback."""
+        import tempfile
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cache_file = os.path.join(tmpdir, "morningstar_ratings.json")
+
+            def fake_batch(isins, max_workers=6):
+                out = {
+                    i: {"isin": i, "morningstar_rating": 5 if i.endswith("1") else 3, "is_active": "Y", "aum_cr": 1000.0}
+                    for i in isins
+                }
+                return out, []
+
+            with patch("ratings.fetch_morningstar_ratings_batch", side_effect=fake_batch) as mock_batch:
+                # 1. Cold cache: fetches both ISINs
+                res1 = get_or_load_morningstar_ratings(["ISIN001", "ISIN002"], cache_path=cache_file)
+                self.assertEqual(mock_batch.call_count, 1)
+                self.assertEqual(res1["ISIN001"]["morningstar_rating"], 5)
+                self.assertEqual(res1["ISIN002"]["morningstar_rating"], 3)
+                self.assertTrue(os.path.exists(cache_file))
+
+                # 2. Warm cache with same ISINs: zero network calls
+                res2 = get_or_load_morningstar_ratings(["ISIN001", "ISIN002"], cache_path=cache_file)
+                self.assertEqual(mock_batch.call_count, 1)
+                self.assertEqual(res2["ISIN001"]["morningstar_rating"], 5)
+
+                # 3. Incremental fetch when a new ISIN appears: fetches only ISIN003
+                res3 = get_or_load_morningstar_ratings(["ISIN001", "ISIN002", "ISIN003"], cache_path=cache_file)
+                self.assertEqual(mock_batch.call_count, 2)
+                self.assertEqual(mock_batch.call_args_list[1][0][0], ["ISIN003"])
+                self.assertIn("ISIN003", res3)
+
+            # 4. Force refresh preserves cached entry if an ISIN transiently fails
+            def partial_fail_batch(isins, max_workers=6):
+                return (
+                    {"ISIN001": {"isin": "ISIN001", "morningstar_rating": 4, "is_active": "Y", "aum_cr": 1100.0}},
+                    ["ISIN002"],
+                )
+
+            with patch("ratings.fetch_morningstar_ratings_batch", side_effect=partial_fail_batch):
+                res4 = get_or_load_morningstar_ratings(["ISIN001", "ISIN002"], cache_path=cache_file, force_refresh=True)
+                self.assertEqual(res4["ISIN001"]["morningstar_rating"], 4)
+                self.assertEqual(res4["ISIN002"]["morningstar_rating"], 3)
+
+    def test_morningstar_ratings_populated_and_independent(self):
+        """Verifies real Morningstar ratings are cached and genuinely independent from Value Research."""
+        cache_path = os.path.join(DATA_DIR, "morningstar_ratings.json")
+        self.assertTrue(os.path.exists(cache_path), "data/morningstar_ratings.json must exist")
+        with open(cache_path, "r", encoding="utf-8") as f:
+            cache_payload = json.load(f)
+        self.assertGreaterEqual(cache_payload.get("total_isins", 0), 400)
+        self.assertGreaterEqual(cache_payload.get("rated_count", 0), 250)
+
+        with open(os.path.join(WEB_DIR, "data", "funds.json"), "r", encoding="utf-8") as f:
+            funds = json.load(f)["funds"]
+
+        ms_vals = [x.get("morningstar_rating") for x in funds if x.get("morningstar_rating") is not None]
+        self.assertGreaterEqual(len(ms_vals), 250, "Should have at least 250 Morningstar-rated schemes")
+        self.assertTrue(set(ms_vals).issubset({1, 2, 3, 4, 5}), f"Invalid Morningstar stars: {set(ms_vals)}")
+
+        # Ensure Morningstar ratings are not a verbatim clone of Value Research ratings
+        divergent = [
+            x for x in funds
+            if x.get("morningstar_rating") != x.get("valueresearch_rating")
+            and (x.get("morningstar_rating") is not None or x.get("valueresearch_rating") is not None)
+        ]
+        self.assertGreaterEqual(
+            len(divergent),
+            50,
+            f"Morningstar ratings appear duplicated from Value Research (only {len(divergent)} divergences)",
+        )
+
+        # Verify no VR -> MS backfill remains in src/main.py
+        with open(os.path.join(SRC_DIR, "main.py"), "r", encoding="utf-8") as f:
+            main_src = f.read()
+        self.assertNotIn("ms_star = vr_rating", main_src)
+
+
+class TestP0DataIntegrityAndUIBadges(unittest.TestCase):
+    """Tests P0 fixes: segregated/stale/duplicate pruning and Tier 2/3 badge rendering."""
+
+    def test_filter_and_deduplicate_amfi_schemes(self):
+        """Verifies zero-NAV, stale, segregated, and duplicate IDCW AMFI rows are filtered out."""
+        from fetcher import filter_and_deduplicate_amfi_schemes
+
+        sample = [
+            # Active parent fund (must keep)
+            {"scheme_code": 118726, "scheme_name": "Nippon India Conservative Hybrid Fund (Existing number of Segregated Portfolios - 1)", "category": "Conservative Hybrid", "isin_div": None, "latest_nav": 70.53, "nav_date": "24-Dec-2026"},
+            # Stale segregated portfolio 1 (must drop)
+            {"scheme_code": 148143, "scheme_name": "Nippon India Conservative Hybrid Fund (Existing number of Segregated Portfolios - 1)", "category": "Conservative Hybrid", "isin_div": None, "latest_nav": 4.08, "nav_date": "10-Jul-2020"},
+            # Zero-NAV segregated portfolio 2 (must drop)
+            {"scheme_code": 148296, "scheme_name": "Nippon India Conservative Hybrid Fund (Existing number of Segregated Portfolios - 1)", "category": "Conservative Hybrid", "isin_div": None, "latest_nav": 0.0, "nav_date": "24-Dec-2026"},
+            # Explicit segregated name (must drop)
+            {"scheme_code": 199999, "scheme_name": "Test Fund Segregated Portfolio 1", "category": "Aggressive Hybrid", "isin_div": None, "latest_nav": 10.0, "nav_date": "24-Dec-2026"},
+            # Duplicate Kotak Aggressive Hybrid: true Growth vs IDCW with isin_div (must keep 133035 only)
+            {"scheme_code": 119767, "scheme_name": "Kotak Aggressive Hybrid Fund", "category": "Aggressive Hybrid", "isin_div": "INF174K01LM5", "latest_nav": 48.13, "nav_date": "24-Dec-2026"},
+            {"scheme_code": 133035, "scheme_name": "Kotak Aggressive Hybrid Fund", "category": "Aggressive Hybrid", "isin_div": None, "latest_nav": 78.52, "nav_date": "24-Dec-2026"},
+        ]
+        cleaned = filter_and_deduplicate_amfi_schemes(sample, max_stale_days=30)
+        kept_codes = [s["scheme_code"] for s in cleaned]
+        self.assertEqual(kept_codes, [118726, 133035])
+
+    def test_prune_inactive_and_duplicate_schemes_temp_db(self):
+        """Verifies SQLite pruning removes stale/inactive/segregated/duplicate rows without touching live funds."""
+        import tempfile
+        from storage import prune_inactive_and_duplicate_schemes, save_scheme_meta, save_fund_metrics
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_db = os.path.join(tmpdir, "test_mf.db")
+            init_db(tmp_db)
+            rows = [
+                ({"scheme_code": 1, "scheme_name": "Live Fund", "amc": "AMC", "category": "Large Cap", "isin_growth": "ISIN_LIVE", "isin_div": None}, {"as_of_date": "2026-12-21", "latest_nav": 100.0}),
+                ({"scheme_code": 2, "scheme_name": "Stale Fund", "amc": "AMC", "category": "Large Cap", "isin_growth": "ISIN_STALE", "isin_div": None}, {"as_of_date": "2025-03-21", "latest_nav": 10.0}),
+                ({"scheme_code": 3, "scheme_name": "Null Nav Segregated", "amc": "AMC", "category": "Large Cap", "isin_growth": "ISIN_SEG", "isin_div": None}, {"as_of_date": None, "latest_nav": None}),
+                ({"scheme_code": 4, "scheme_name": "Closed In MC", "amc": "AMC", "category": "Large Cap", "isin_growth": "ISIN_CLOSED", "isin_div": None}, {"as_of_date": "2026-12-21", "latest_nav": 50.0}),
+                ({"scheme_code": 5, "scheme_name": "Dup Fund", "amc": "AMC", "category": "Small Cap", "isin_growth": "ISIN_DUP_G", "isin_div": None}, {"as_of_date": "2026-12-21", "latest_nav": 300.0}),
+                ({"scheme_code": 6, "scheme_name": "Dup Fund", "amc": "AMC", "category": "Small Cap", "isin_growth": "ISIN_DUP_D", "isin_div": "ISIN_DIV"}, {"as_of_date": "2026-12-21", "latest_nav": 40.0}),
+            ]
+            for meta, met in rows:
+                save_scheme_meta(meta, db_path=tmp_db)
+                save_fund_metrics(meta["scheme_code"], meta["category"], met, {}, db_path=tmp_db)
+
+            ms_mock = {"ISIN_CLOSED": {"is_active": "N", "scheme_name": "Closed Fund"}}
+            pruned = prune_inactive_and_duplicate_schemes(ms_ratings=ms_mock, db_path=tmp_db)
+            self.assertEqual(set(pruned), {2, 3, 4, 6})
+
+            conn = get_connection(tmp_db)
+            try:
+                remaining = {r[0] for r in conn.execute("SELECT scheme_code FROM schemes").fetchall()}
+            finally:
+                conn.close()
+            self.assertEqual(remaining, {1, 5})
+
+    def test_funds_json_has_no_segregated_stale_or_duplicate_schemes(self):
+        """Verifies exported funds.json contains zero defunct segregated units or duplicate scheme names."""
+        with open(os.path.join(WEB_DIR, "data", "funds.json"), "r", encoding="utf-8") as f:
+            funds = json.load(f)["funds"]
+
+        defunct_codes = {148143, 148296, 147689, 148265, 147697, 148274, 119960, 119767, 119588}
+        present_defunct = [f["scheme_code"] for f in funds if f["scheme_code"] in defunct_codes]
+        self.assertEqual(present_defunct, [], f"Defunct/duplicate schemes still in funds.json: {present_defunct}")
+
+        seen = set()
+        dups = []
+        for f in funds:
+            key = (f["category"], " ".join((f["scheme_name"] or "").lower().split()))
+            if key in seen:
+                dups.append(key)
+            seen.add(key)
+        self.assertEqual(dups, [], f"Duplicate (category, scheme_name) pairs found: {dups}")
+
+        null_navs = [f["scheme_code"] for f in funds if not f.get("latest_nav") or f["latest_nav"] <= 0]
+        self.assertEqual(null_navs, [], f"Schemes with NULL/zero NAV found: {null_navs}")
+
+    def test_tier_2_and_3_badges_and_css_defined(self):
+        """Verifies Tier 2/3/4/BEST/WORST badges are properly mapped in app.js and styled in style.css."""
+        with open(os.path.join(WEB_DIR, "app.js"), "r", encoding="utf-8") as f:
+            js = f.read()
+        with open(os.path.join(WEB_DIR, "style.css"), "r", encoding="utf-8") as f:
+            css = f.read()
+
+        self.assertNotIn('.split(" ")[0].replace("(", "")', js)
+        for token in ['tierText = "Tier 2"', 'tierText = "Tier 3"', 'tierClass = "tier-superior"', 'tierClass = "tier-average"']:
+            self.assertIn(token, js)
+        for sel in [
+            ".score-tier-tag.tier-best",
+            ".score-tier-tag.tier-superior",
+            ".score-tier-tag.tier-average",
+            ".score-tier-tag.tier-below",
+            ".score-tier-tag.tier-worst",
+        ]:
+            self.assertIn(sel, css)
 
 
 if __name__ == "__main__":

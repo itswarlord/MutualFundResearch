@@ -17,12 +17,17 @@ import json
 import sqlite3
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Dict, List, Optional, Tuple, Any
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (MutualFundResearchBot/2.0)"}
 ONE_FINANCE_EQUITY_URL = "https://onehub.1finance.co.in/scoring-ranking/mutual-funds/v2/schemes?type={inv_type}&page={page}&limit=100"
-MC_MAP_URL = "https://api.moneycontrol.com/swiftapi/v1/mutualfunds/getMcMfMapping?searchKey=ISIN&value={isin}&responseType=json"
-MC_PAGE_URL = "https://www.moneycontrol.com/mutual-funds/nav/{slug}"
+MC_OVERVIEW_URL = "https://api.moneycontrol.com/swiftapi/v1/mutualfunds/overview?isin={isin}&responseType=json"
+MC_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+}
 
 CRISIL_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
@@ -140,32 +145,210 @@ def fetch_all_equity_one_finance_data() -> Dict[str, Dict]:
     return isin_map
 
 
-def fetch_morningstar_rating_via_mc(isin: str) -> Optional[int]:
-    """Retrieves official Morningstar Star Rating (1 to 5) via Moneycontrol's feed."""
-    if not isin:
+def _parse_mc_star_rating(raw_rating: Any) -> Optional[int]:
+    """Parses Morningstar star rating (strictly 1 to 5) from Moneycontrol overview payload."""
+    if raw_rating is None or isinstance(raw_rating, bool):
         return None
     try:
-        url = MC_MAP_URL.format(isin=isin)
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=6) as resp:
-            mapping = json.loads(resp.read().decode("utf-8"))
-            slug = mapping.get("data", {}).get("slugUrl")
-            if not slug:
-                return None
+        val = int(str(raw_rating).strip())
+        return val if 1 <= val <= 5 else None
+    except (ValueError, TypeError):
+        return None
 
-        page_url = MC_PAGE_URL.format(slug=slug)
-        p_req = urllib.request.Request(page_url, headers=HEADERS)
-        with urllib.request.urlopen(p_req, timeout=6) as p_resp:
-            html = p_resp.read().decode("utf-8", errors="ignore")
-            m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', html)
-            if m:
-                p_data = json.loads(m.group(1))["props"]["pageProps"]["data"]
-                rating = p_data.get("overview", {}).get("rating")
-                if rating is not None and str(rating).isdigit():
-                    return int(rating)
+
+def _parse_mc_aum(raw_aum: Any) -> Optional[float]:
+    """Parses live AUM (in ₹ Cr) from Moneycontrol formatted string (e.g. '161,562.09')."""
+    if raw_aum is None:
+        return None
+    try:
+        val = float(str(raw_aum).replace(",", "").strip())
+        return round(val, 2) if val > 0 else None
+    except (ValueError, TypeError):
+        return None
+
+
+def fetch_morningstar_overview_via_mc(isin: str, timeout: int = 8) -> Tuple[bool, Optional[Dict[str, Any]]]:
+    """
+    Fetches official Morningstar Star Rating (1 to 5) and scheme status directly via
+    Moneycontrol's ISIN-keyed JSON overview API (single lightweight JSON call, no HTML scraping).
+
+    Returns:
+        (ok, record) where ok=True means the API responded cleanly (even if the fund is unrated),
+        and ok=False means a network/HTTP/JSON error occurred.
+    """
+    if not isin:
+        return True, None
+
+    url = MC_OVERVIEW_URL.format(isin=urllib.parse.quote(isin.strip()))
+    try:
+        req = urllib.request.Request(url, headers=MC_HEADERS)
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            if not isinstance(payload, dict) or payload.get("success") != 1:
+                return True, {
+                    "isin": isin,
+                    "morningstar_rating": None,
+                    "is_active": None,
+                    "aum_cr": None,
+                    "scheme_name": None,
+                    "nav_date": None,
+                    "category_name": None,
+                }
+            data = payload.get("data")
+            if not isinstance(data, dict):
+                return True, {
+                    "isin": isin,
+                    "morningstar_rating": None,
+                    "is_active": None,
+                    "aum_cr": None,
+                    "scheme_name": None,
+                    "nav_date": None,
+                    "category_name": None,
+                }
+
+            scheme_status = data.get("scheme_status") if isinstance(data.get("scheme_status"), dict) else {}
+            return True, {
+                "isin": isin,
+                "morningstar_rating": _parse_mc_star_rating(data.get("rating")),
+                "is_active": scheme_status.get("isActive"),
+                "aum_cr": _parse_mc_aum(data.get("aum")),
+                "scheme_name": data.get("schemeName"),
+                "nav_date": data.get("navDate"),
+                "category_name": data.get("subCategoryName") or data.get("categoryName"),
+            }
     except Exception:
-        pass
+        return False, None
+
+
+def fetch_morningstar_rating_via_mc(isin: str) -> Optional[int]:
+    """Retrieves official Morningstar Star Rating (1 to 5) via Moneycontrol's JSON overview API."""
+    ok, record = fetch_morningstar_overview_via_mc(isin)
+    if ok and record:
+        return record.get("morningstar_rating")
     return None
+
+
+def fetch_morningstar_ratings_batch(
+    isins: List[str],
+    max_workers: int = 6
+) -> Tuple[Dict[str, Dict[str, Any]], List[str]]:
+    """
+    Concurrently fetches Morningstar Star Ratings via Moneycontrol's JSON overview API.
+    Performs a low-concurrency retry pass for transient network/timeout failures.
+
+    Returns:
+        (results_by_isin, failed_isins)
+    """
+    unique_isins = sorted({i.strip() for i in isins if i and isinstance(i, str) and i.strip()})
+    results: Dict[str, Dict[str, Any]] = {}
+    failed: List[str] = []
+
+    if not unique_isins:
+        return results, failed
+
+    def _run_pass(target_isins: List[str], workers: int) -> List[str]:
+        pass_failed: List[str] = []
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            future_to_isin = {
+                executor.submit(fetch_morningstar_overview_via_mc, isin): isin
+                for isin in target_isins
+            }
+            for future in as_completed(future_to_isin):
+                isin = future_to_isin[future]
+                try:
+                    ok, rec = future.result()
+                    if ok and rec is not None:
+                        results[isin] = rec
+                    elif not ok:
+                        pass_failed.append(isin)
+                except Exception:
+                    pass_failed.append(isin)
+        return pass_failed
+
+    first_failed = _run_pass(unique_isins, min(max_workers, 8))
+    if first_failed:
+        time.sleep(1.0)
+        failed = _run_pass(first_failed, 2)
+
+    return results, failed
+
+
+def get_or_load_morningstar_ratings(
+    isins: Optional[List[str]] = None,
+    cache_path: Optional[str] = None,
+    force_refresh: bool = False,
+    max_age_days: int = 7,
+    max_workers: int = 6
+) -> Dict[str, Dict[str, Any]]:
+    """
+    Loads Morningstar ratings (keyed by ISIN) from cache or fetches live concurrently from
+    Moneycontrol's JSON overview API.
+    - If cache is fresh (< max_age_days) and covers all requested ISINs, zero network calls occur.
+    - If cache is fresh but some ISINs are missing (e.g. newly launched funds), fetches only missing ISINs.
+    - If cache is missing/stale or force_refresh=True, refreshes all requested ISINs while preserving
+      previous cached values for any transient failures.
+    """
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if cache_path is None:
+        cache_path = os.path.join(repo_root, "data", "morningstar_ratings.json")
+
+    requested = sorted({i.strip() for i in (isins or []) if i and isinstance(i, str) and i.strip()})
+
+    cached_ratings: Dict[str, Dict[str, Any]] = {}
+    cache_is_fresh = False
+
+    if os.path.exists(cache_path):
+        try:
+            with open(cache_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict) and isinstance(data.get("ratings"), dict):
+                    cached_ratings = data["ratings"]
+            mtime = os.path.getmtime(cache_path)
+            if (time.time() - mtime) < max_age_days * 86400:
+                cache_is_fresh = True
+        except Exception as e:
+            print(f"[Warning] Failed reading Morningstar cache: {e}")
+
+    if not requested:
+        return cached_ratings
+
+    if not force_refresh and cache_is_fresh:
+        missing_isins = [i for i in requested if i not in cached_ratings]
+        if not missing_isins:
+            return cached_ratings
+        to_fetch = missing_isins
+        print(f"[Morningstar] Cache fresh; fetching {len(to_fetch)} new/missing ISINs from Moneycontrol JSON API...")
+    else:
+        to_fetch = requested
+        print(f"[Morningstar] Fetching live Morningstar Star Ratings for {len(to_fetch)} ISINs from Moneycontrol JSON API...")
+
+    t0 = time.time()
+    fetched, failed = fetch_morningstar_ratings_batch(to_fetch, max_workers=max_workers)
+    merged = dict(cached_ratings)
+    merged.update(fetched)
+
+    if fetched:
+        rated_count = sum(1 for r in merged.values() if isinstance(r, dict) and r.get("morningstar_rating"))
+        try:
+            os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+            with open(cache_path, "w", encoding="utf-8") as f:
+                json.dump({
+                    "source": "api.moneycontrol.com/swiftapi/v1/mutualfunds/overview (Morningstar Rating)",
+                    "total_isins": len(merged),
+                    "rated_count": rated_count,
+                    "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    "ratings": merged,
+                }, f, indent=2)
+            print(
+                f"[Morningstar] Fetched {len(fetched)}/{len(to_fetch)} ISINs in {time.time() - t0:.1f}s "
+                f"({rated_count} rated 1-5★, {len(failed)} failed); cached to {cache_path}."
+            )
+        except Exception as e:
+            print(f"[Warning] Failed saving Morningstar cache: {e}")
+    elif failed:
+        print(f"[Warning] Morningstar live fetch failed for {len(failed)}/{len(to_fetch)} ISINs; using {len(cached_ratings)} cached entries.")
+
+    return merged
 
 
 def fetch_crisil_rankings(
@@ -780,7 +963,7 @@ CRISIL_CAT_ALIASES = {
     "Value & Contra": ["Value/Contra Fund", "Value Fund", "Contra Fund"],
     "Dividend Yield": ["Dividend Yield Fund", "Thematic-Dividend Yield"],
     "Aggressive Hybrid": ["Aggressive Hybrid Fund"],
-    "Balanced Hybrid": ["Balanced Hybrid Fund", "Aggressive Hybrid Fund"],
+    "Balanced Hybrid": ["Balanced Hybrid Fund"],
     "Conservative Hybrid": ["Conservative Hybrid Fund"],
     "Dynamic Asset Allocation": ["Dynamic Asset Allocation Fund", "Balanced Advantage Fund"],
     "Multi Asset Allocation": ["Multi Asset Allocation Fund"],
@@ -796,24 +979,31 @@ def match_scheme_to_crisil(
 ) -> Optional[Dict[str, Any]]:
     """
     Matches an AMFI/database mutual fund scheme to its official CRISIL Mutual Fund Ranking record.
-    Uses AMC strict verification and category token scoring.
+    Uses strict SEBI category alignment, AMC verification, and distinguishing non-AMC token overlap.
     """
     if not crisil_funds:
         return None
 
     db_amc = extract_amc(scheme_name)
+    if db_amc == "unknown":
+        return None
+
+    preferred_cats = CRISIL_CAT_ALIASES.get(category, [category])
     candidates = []
     for f in crisil_funds:
+        if f.get("categoryName") not in preferred_cats:
+            continue
         c_amc = extract_amc((f.get("fundName") or "") + " " + (f.get("displayName") or ""))
-        if db_amc == c_amc and db_amc != "unknown":
+        if db_amc == c_amc:
             candidates.append(f)
 
     if not candidates:
         return None
 
+    amc_words = set(db_amc.split())
     db_clean = clean_fund_tokens(scheme_name)
     db_words = set(db_clean.split())
-    preferred_cats = CRISIL_CAT_ALIASES.get(category, [category])
+    db_non_amc = db_words - amc_words
 
     best_match = None
     best_score = 0.0
@@ -822,15 +1012,21 @@ def match_scheme_to_crisil(
         c_name = cand.get("displayName") or cand.get("schemeName") or ""
         cand_clean = clean_fund_tokens(c_name)
         cand_words = set(cand_clean.split())
+        cand_non_amc = cand_words - amc_words
+
+        # Require overlap on non-AMC distinguishing tokens (prevents e.g. 'ICICI Pru Contra' -> 'ICICI Pru Value')
+        if db_non_amc and cand_non_amc:
+            if not db_non_amc.intersection(cand_non_amc):
+                continue
+        elif db_non_amc != cand_non_amc:
+            continue
+
         inter = db_words.intersection(cand_words)
         if not inter:
             continue
 
         score = len(inter) / max(len(db_words), len(cand_words))
-
-        # Category bonus
-        if cand.get("categoryName") in preferred_cats:
-            score += 0.25
+        score += 0.25  # Category matched preferred_cats
 
         if score > best_score:
             best_score = score

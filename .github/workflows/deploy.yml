@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -15,36 +16,61 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  test-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  test-and-upload:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
       - name: Install System Dependencies
         run: |
-          sudo apt-get update && sudo apt-get install -y poppler-utils
+          if ! command -v pdftotext >/dev/null 2>&1; then
+            if ! sudo apt-get update -o Acquire::Retries=3; then
+              sudo rm -f /etc/apt/sources.list.d/*microsoft*
+              sudo apt-get update -o Acquire::Retries=3
+            fi
+            sudo apt-get install -y poppler-utils
+          fi
 
       - name: Run Test Suite
         run: |
           python3 -m unittest discover tests -v
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
       - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: 'web'
 
+  deploy:
+    needs: test-and-upload
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Wait for Artifact Propagation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 6); do
+            COUNT=$(curl -sf -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=github-pages" | python3 -c "import sys, json; print(json.load(sys.stdin).get('total_count', 0))" 2>/dev/null || echo 0)
+            if [ "$COUNT" -ge 1 ]; then
+              echo "Artifact github-pages is visible (attempt $i)."
+              break
+            fi
+            echo "Waiting for github-pages artifact metadata to propagate (attempt $i/6)..."
+            sleep 5
+          done
+          sleep 5
+
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

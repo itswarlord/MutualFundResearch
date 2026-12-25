@@ -332,6 +332,132 @@ def save_fund_ratings(scheme_code: int, category: str, ratings: Dict[str, Any], 
         conn.commit()
 
 
+def prune_inactive_and_duplicate_schemes(
+    ms_ratings: Optional[Dict[str, Dict[str, Any]]] = None,
+    categories: Optional[List[str]] = None,
+    active_scheme_codes: Optional[List[int]] = None,
+    max_stale_days: int = 30,
+    db_path: str = DB_PATH
+) -> List[int]:
+    """
+    Removes defunct segregated portfolios, closed/stale schemes, and duplicate IDCW/plan
+    rows from the SQLite database (cascading to nav_history, fund_metrics, and fund_ratings).
+    Returns the list of pruned scheme_codes.
+    """
+    ms_map = ms_ratings or {}
+    active_set = set(active_scheme_codes) if active_scheme_codes is not None else None
+
+    with get_connection(db_path) as conn:
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+
+        if categories:
+            placeholders = ",".join(["?"] * len(categories))
+            rows = cursor.execute(f"""
+                SELECT
+                    s.scheme_code,
+                    s.scheme_name,
+                    s.category,
+                    s.isin_growth,
+                    s.isin_div,
+                    m.as_of_date,
+                    m.latest_nav
+                FROM schemes s
+                LEFT JOIN fund_metrics m ON s.scheme_code = m.scheme_code
+                WHERE s.category IN ({placeholders})
+            """, categories).fetchall()
+        else:
+            rows = cursor.execute("""
+                SELECT
+                    s.scheme_code,
+                    s.scheme_name,
+                    s.category,
+                    s.isin_growth,
+                    s.isin_div,
+                    m.as_of_date,
+                    m.latest_nav
+                FROM schemes s
+                LEFT JOIN fund_metrics m ON s.scheme_code = m.scheme_code
+            """).fetchall()
+
+        if not rows:
+            return []
+
+        def _parse_iso(d_str: Optional[str]) -> Optional[datetime.date]:
+            if not d_str:
+                return None
+            try:
+                return datetime.date.fromisoformat(d_str[:10])
+            except ValueError:
+                return None
+
+        all_dates = [d for d in (_parse_iso(r["as_of_date"]) for r in rows) if d is not None]
+        max_date = max(all_dates) if all_dates else None
+        cutoff_date = (max_date - datetime.timedelta(days=max_stale_days)) if max_date else None
+
+        to_prune = set()
+        survivors = []
+
+        for r in rows:
+            code = r["scheme_code"]
+            name = r["scheme_name"] or ""
+            isin = r["isin_growth"]
+            nav = r["latest_nav"]
+            dt = _parse_iso(r["as_of_date"])
+            ms_info = ms_map.get(isin, {}) if isin else {}
+            ms_name = (ms_info.get("scheme_name") or "").lower()
+            ms_active = ms_info.get("is_active")
+
+            if active_set is not None and code not in active_set:
+                to_prune.add(code)
+                continue
+            if nav is None or nav <= 0 or dt is None:
+                to_prune.add(code)
+                continue
+            if cutoff_date is not None and dt < cutoff_date:
+                to_prune.add(code)
+                continue
+            if ms_active == "N":
+                to_prune.add(code)
+                continue
+            if "segregated portfolio" in ms_name or re.search(r"\bsegregated\s+portfolio\b(?!s)", name, flags=re.I):
+                to_prune.add(code)
+                continue
+
+            survivors.append(r)
+
+        # Deduplicate exact (category, normalized scheme_name) survivors (e.g., IDCW Payout mislabeled as Growth)
+        grouped: Dict[tuple, List[sqlite3.Row]] = {}
+        for r in survivors:
+            norm_name = re.sub(r"\s+", " ", (r["scheme_name"] or "").strip().lower())
+            key = (r["category"] or "", norm_name)
+            grouped.setdefault(key, []).append(r)
+
+        for _, group in grouped.items():
+            if len(group) <= 1:
+                continue
+
+            def _rank_candidate(row: sqlite3.Row):
+                isin = row["isin_growth"]
+                ms_name = (ms_map.get(isin, {}).get("scheme_name") or "").lower() if isin else ""
+                is_idcw = ("payout of income distribution" in ms_name) or ("idcw" in ms_name)
+                return (
+                    not is_idcw,
+                    row["isin_div"] is None,
+                    row["latest_nav"] or 0.0,
+                )
+
+            group_sorted = sorted(group, key=_rank_candidate, reverse=True)
+            for dup in group_sorted[1:]:
+                to_prune.add(dup["scheme_code"])
+
+        if to_prune:
+            cursor.executemany("DELETE FROM schemes WHERE scheme_code = ?", [(c,) for c in sorted(to_prune)])
+            conn.commit()
+
+        return sorted(to_prune)
+
+
 def generate_fund_summary_lines(f: Dict[str, Any]) -> List[str]:
     """
     Generates a concise 5-6 line institutional quantitative narrative summarizing

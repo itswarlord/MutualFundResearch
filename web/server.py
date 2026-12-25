@@ -3,20 +3,34 @@ server.py - Lightweight zero-dependency HTTP server for Indian Mutual Fund Resea
 Serves static frontend assets from web/ and provides direct file downloads from data/.
 """
 
+import argparse
 import http.server
 import socketserver
 import os
+import re
 import urllib.parse
 import mimetypes
 
+HOST = "127.0.0.1"
 PORT = 8000
 WEB_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(os.path.dirname(WEB_DIR), "data")
+DATA_DIR = os.path.realpath(os.path.join(os.path.dirname(WEB_DIR), "data"))
+SAFE_SLUG_RE = re.compile(r"^[a-z0-9_]+$")
 
 mimetypes.add_type("application/javascript", ".js")
 mimetypes.add_type("text/css", ".css")
 mimetypes.add_type("application/json", ".json")
 mimetypes.add_type("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".xlsx")
+
+
+def resolve_safe_data_file(filename: str) -> str:
+    """Resolves a filename strictly inside DATA_DIR, raising ValueError on path traversal."""
+    if not filename or "/" in filename or "\\" in filename or ".." in filename:
+        raise ValueError("Invalid filename")
+    candidate = os.path.realpath(os.path.join(DATA_DIR, filename))
+    if os.path.commonpath([DATA_DIR, candidate]) != DATA_DIR:
+        raise ValueError("Path escapes data directory")
+    return candidate
 
 
 class MutualFundAppHandler(http.server.SimpleHTTPRequestHandler):
@@ -29,8 +43,8 @@ class MutualFundAppHandler(http.server.SimpleHTTPRequestHandler):
 
         # 1. Download Master Excel (.xlsx)
         if path == "/download/excel":
-            excel_path = os.path.join(DATA_DIR, "Indian_Equity_Mutual_Funds_Master.xlsx")
-            if os.path.exists(excel_path):
+            excel_path = resolve_safe_data_file("Indian_Equity_Mutual_Funds_Master.xlsx")
+            if os.path.isfile(excel_path):
                 self.send_file(
                     excel_path,
                     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -42,8 +56,8 @@ class MutualFundAppHandler(http.server.SimpleHTTPRequestHandler):
 
         # 2. Download Master CSV
         if path == "/download/csv/master":
-            csv_path = os.path.join(DATA_DIR, "all_equity_summary.csv")
-            if os.path.exists(csv_path):
+            csv_path = resolve_safe_data_file("all_equity_summary.csv")
+            if os.path.isfile(csv_path):
                 self.send_file(csv_path, "text/csv", "all_equity_summary.csv")
             else:
                 self.send_error(404, "Master CSV not found.")
@@ -51,12 +65,20 @@ class MutualFundAppHandler(http.server.SimpleHTTPRequestHandler):
 
         # 3. Download Category CSV (e.g. /download/csv/flexi_cap)
         if path.startswith("/download/csv/"):
-            slug = path.replace("/download/csv/", "").strip("/")
-            csv_path = os.path.join(DATA_DIR, f"{slug}_summary.csv")
-            if os.path.exists(csv_path):
-                self.send_file(csv_path, "text/csv", f"{slug}_summary.csv")
+            raw_slug = urllib.parse.unquote(path[len("/download/csv/"):]).strip("/")
+            if not SAFE_SLUG_RE.fullmatch(raw_slug):
+                self.send_error(400, "Invalid category slug.")
+                return
+            filename = f"{raw_slug}_summary.csv"
+            try:
+                csv_path = resolve_safe_data_file(filename)
+            except ValueError:
+                self.send_error(400, "Invalid category path.")
+                return
+            if os.path.isfile(csv_path):
+                self.send_file(csv_path, "text/csv", filename)
             else:
-                self.send_error(404, f"Category CSV '{slug}_summary.csv' not found.")
+                self.send_error(404, f"Category CSV '{filename}' not found.")
             return
 
         # 4. Standard Static File Serving
@@ -71,14 +93,14 @@ class MutualFundAppHandler(http.server.SimpleHTTPRequestHandler):
 
     def send_file(self, filepath: str, content_type: str, download_filename: str):
         try:
+            safe_name = os.path.basename(download_filename).replace('"', "").replace("\r", "").replace("\n", "")
             with open(filepath, "rb") as f:
                 content = f.read()
 
             self.send_response(200)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(content)))
-            self.send_header("Content-Disposition", f'attachment; filename="{download_filename}"')
-            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Content-Disposition", f'attachment; filename="{safe_name}"')
             self.end_headers()
             if self.command != "HEAD":
                 self.wfile.write(content)
@@ -97,9 +119,9 @@ class ReusableTCPServer(socketserver.TCPServer):
     allow_reuse_address = True
 
 
-def start_server(port=PORT):
-    with ReusableTCPServer(("", port), MutualFundAppHandler) as httpd:
-        print(f"🚀 MF Research Web Server running at: http://localhost:{port}")
+def start_server(port=PORT, host=HOST):
+    with ReusableTCPServer((host, port), MutualFundAppHandler) as httpd:
+        print(f"🚀 MF Research Web Server running at: http://{host}:{port}")
         print(f"📁 Serving static files from: {WEB_DIR}")
         print(f"📊 Serving downloads from   : {DATA_DIR}")
         print("Press Ctrl+C to terminate.")
@@ -110,4 +132,8 @@ def start_server(port=PORT):
 
 
 if __name__ == "__main__":
-    start_server()
+    parser = argparse.ArgumentParser(description="Local HTTP server for Indian Mutual Fund Research")
+    parser.add_argument("--host", default=HOST, help=f"Bind host (default: {HOST})")
+    parser.add_argument("--port", type=int, default=PORT, help=f"Bind port (default: {PORT})")
+    cli_args = parser.parse_args()
+    start_server(port=cli_args.port, host=cli_args.host)

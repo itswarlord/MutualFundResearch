@@ -8,6 +8,7 @@ fetcher.py - Ingests mutual fund data from official and community sources across
 import urllib.request
 import json
 import csv
+import datetime
 import io
 import re
 import time
@@ -70,9 +71,102 @@ def normalize_category_name(cat_str: str) -> Optional[str]:
     return None
 
 
-def fetch_all_amfi_equity_schemes(plan_filter: str = "Direct", target_categories: Optional[List[str]] = None) -> List[Dict]:
+def _parse_amfi_nav_date(date_str: str) -> Optional[datetime.date]:
+    """Parses AMFI NAV date strings (e.g., '24-Dec-2026', '24-12-2026', '2026-12-24')."""
+    if not date_str:
+        return None
+    s = date_str.strip()
+    for fmt in ("%d-%b-%Y", "%d-%m-%Y", "%Y-%m-%d"):
+        try:
+            return datetime.datetime.strptime(s, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def _is_segregated_scheme_name(scheme_name: str) -> bool:
     """
-    Parses AMFI's official NAV master file and extracts all Equity schemes categorized by SEBI type.
+    Returns True for standalone side-pocketed / segregated portfolio units (e.g.,
+    'Segregated Portfolio 1'), while preserving active parent schemes whose AMFI names
+    carry '(Existing number of Segregated Portfolios - 1)'.
+    """
+    if not scheme_name:
+        return False
+    return bool(re.search(r"\bsegregated\s+portfolio\b(?!s)", scheme_name, flags=re.I))
+
+
+def filter_and_deduplicate_amfi_schemes(
+    schemes: List[Dict],
+    max_stale_days: int = 30
+) -> List[Dict]:
+    """
+    Filters out defunct/segregated/zero-NAV/stale AMFI schemes and deduplicates duplicate
+    (category, scheme_name) rows (such as AMFI IDCW Payout rows mislabeled as Growth),
+    keeping the true active Direct Growth option.
+    """
+    if not schemes:
+        return []
+
+    parsed_dates: List[Tuple[Dict, Optional[datetime.date]]] = []
+    valid_dates: List[datetime.date] = []
+    for s in schemes:
+        nav_val = s.get("latest_nav")
+        if nav_val is None or nav_val <= 0:
+            continue
+        if _is_segregated_scheme_name(s.get("scheme_name", "")):
+            continue
+        dt = _parse_amfi_nav_date(s.get("nav_date", ""))
+        parsed_dates.append((s, dt))
+        if dt is not None:
+            valid_dates.append(dt)
+
+    max_date = max(valid_dates) if valid_dates else None
+    cutoff_date = (max_date - datetime.timedelta(days=max_stale_days)) if max_date else None
+
+    active: List[Dict] = []
+    for s, dt in parsed_dates:
+        if cutoff_date is not None and dt is not None and dt < cutoff_date:
+            continue
+        active.append(s)
+
+    # Deduplicate identical (category, normalized scheme_name) pairs.
+    # Prefer true Growth plans (no dividend-reinvestment ISIN) and higher NAV.
+    grouped: Dict[Tuple[str, str], List[Dict]] = {}
+    order: List[Tuple[str, str]] = []
+    for s in active:
+        norm_name = re.sub(r"\s+", " ", (s.get("scheme_name") or "").strip().lower())
+        key = (s.get("category") or "", norm_name)
+        if key not in grouped:
+            grouped[key] = []
+            order.append(key)
+        grouped[key].append(s)
+
+    deduped: List[Dict] = []
+    for key in order:
+        cands = grouped[key]
+        if len(cands) == 1:
+            deduped.append(cands[0])
+        else:
+            cands.sort(
+                key=lambda x: (
+                    x.get("isin_div") is None,
+                    x.get("latest_nav") or 0.0,
+                ),
+                reverse=True,
+            )
+            deduped.append(cands[0])
+
+    return deduped
+
+
+def fetch_all_amfi_equity_schemes(
+    plan_filter: str = "Direct",
+    target_categories: Optional[List[str]] = None,
+    max_stale_days: int = 30
+) -> List[Dict]:
+    """
+    Parses AMFI's official NAV master file and extracts all active Equity/Hybrid schemes
+    categorized by SEBI type, excluding zero-NAV/stale/segregated units and duplicates.
     """
     raw_content = fetch_url(AMFI_NAV_URL)
     lines = raw_content.splitlines()
@@ -139,7 +233,7 @@ def fetch_all_amfi_equity_schemes(plan_filter: str = "Direct", target_categories
                         "nav_date": nav_date,
                     })
 
-    return schemes
+    return filter_and_deduplicate_amfi_schemes(schemes, max_stale_days=max_stale_days)
 
 
 def fetch_ter_map() -> Dict[str, Dict[str, float]]:
