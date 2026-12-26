@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "total_funds": 519,
   "total_categories": 17,
-  "total_aum_cr": 4508932.6,
+  "total_aum_cr": 4509854.9,
   "categories": [
     {
       "name": "Large Cap",
@@ -24,7 +24,7 @@
       "name": "Small Cap",
       "group": "Equity",
       "count": 36,
-      "aum_cr": 445496.4,
+      "aum_cr": 446330.3,
       "benchmark": "NIFTY Smallcap 250 TRI",
       "benchmark_proxy": "NIFTY Smallcap 250"
     },
@@ -96,7 +96,7 @@
       "name": "Dynamic Asset Allocation",
       "group": "Hybrid",
       "count": 39,
-      "aum_cr": 333509.8,
+      "aum_cr": 333549.3,
       "benchmark": "NIFTY 50 Hybrid Composite Debt 50:50 Index",
       "benchmark_proxy": "NIFTY 50 Hybrid Composite Debt 50:50"
     },
@@ -112,7 +112,7 @@
       "name": "Equity Savings",
       "group": "Hybrid",
       "count": 24,
-      "aum_cr": 37171.8,
+      "aum_cr": 37198.0,
       "benchmark": "NIFTY Equity Savings Index",
       "benchmark_proxy": "NIFTY Equity Savings"
     },
@@ -120,7 +120,7 @@
       "name": "Arbitrage",
       "group": "Hybrid",
       "count": 40,
-      "aum_cr": 365155.1,
+      "aum_cr": 365177.9,
       "benchmark": "NIFTY 50 Arbitrage Index",
       "benchmark_proxy": "NIFTY 50 Arbitrage"
     },
@@ -2495,16 +2495,16 @@
       "one_finance_rank": "11/33",
       "advisorkhoj_volatility_rank": 6,
       "advisorkhoj_quartile": "Q1 (Lowest Volatility)",
-      "aum_cr": 1019.02,
+      "aum_cr": 1041.81,
       "summary_lines": [
         "BARODA BNP PARIBAS ARBITRAGE FUND is an open-ended Arbitrage mutual fund offered by Baroda BNP Paribas Mutual Fund, benchmarked against the NIFTY 50 Arbitrage Index and capturing risk-free price differentials between cash equities and derivatives markets with ultra-low volatility and equity taxation.",
         "Under our multi-agency quantitative framework, the fund ranks #13 in the Arbitrage peer category with a composite score of 71.5/100, placing it in Tier 2 - Superior.",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.18% CAGR, 1-year return of 6.29%, since inception: 6.88% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 1.17% and a market Beta of 0.16, resulting in a Sharpe Ratio of 0.15 and Sortino Ratio of 0.30.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +0.21%, accompanied by an upside capture of 105% and downside capture of 0% (overall capture ratio: 0.00).",
-        "Across independent rating agencies, it is assigned Unrated from Morningstar, 4\u2605 [Average Risk] from Value Research, Rank 4 from CRISIL, and a 71/100 score from 1 Finance, managing \u20b91,019 Cr in AUM with a Direct TER of 1.47%."
+        "Across independent rating agencies, it is assigned Unrated from Morningstar, 4\u2605 [Average Risk] from Value Research, Rank 4 from CRISIL, and a 71/100 score from 1 Finance, managing \u20b91,042 Cr in AUM with a Direct TER of 1.47%."
       ],
-      "summary": "BARODA BNP PARIBAS ARBITRAGE FUND is an open-ended Arbitrage mutual fund offered by Baroda BNP Paribas Mutual Fund, benchmarked against the NIFTY 50 Arbitrage Index and capturing risk-free price differentials between cash equities and derivatives markets with ultra-low volatility and equity taxation.\nUnder our multi-agency quantitative framework, the fund ranks #13 in the Arbitrage peer category with a composite score of 71.5/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.18% CAGR, 1-year return of 6.29%, since inception: 6.88% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 1.17% and a market Beta of 0.16, resulting in a Sharpe Ratio of 0.15 and Sortino Ratio of 0.30.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +0.21%, accompanied by an upside capture of 105% and downside capture of 0% (overall capture ratio: 0.00).\nAcross independent rating agencies, it is assigned Unrated from Morningstar, 4\u2605 [Average Risk] from Value Research, Rank 4 from CRISIL, and a 71/100 score from 1 Finance, managing \u20b91,019 Cr in AUM with a Direct TER of 1.47%.",
+      "summary": "BARODA BNP PARIBAS ARBITRAGE FUND is an open-ended Arbitrage mutual fund offered by Baroda BNP Paribas Mutual Fund, benchmarked against the NIFTY 50 Arbitrage Index and capturing risk-free price differentials between cash equities and derivatives markets with ultra-low volatility and equity taxation.\nUnder our multi-agency quantitative framework, the fund ranks #13 in the Arbitrage peer category with a composite score of 71.5/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.18% CAGR, 1-year return of 6.29%, since inception: 6.88% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 1.17% and a market Beta of 0.16, resulting in a Sharpe Ratio of 0.15 and Sortino Ratio of 0.30.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +0.21%, accompanied by an upside capture of 105% and downside capture of 0% (overall capture ratio: 0.00).\nAcross independent rating agencies, it is assigned Unrated from Morningstar, 4\u2605 [Average Risk] from Value Research, Rank 4 from CRISIL, and a 71/100 score from 1 Finance, managing \u20b91,042 Cr in AUM with a Direct TER of 1.47%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -7665,16 +7665,16 @@
       "one_finance_rank": "34/39",
       "advisorkhoj_volatility_rank": 35,
       "advisorkhoj_quartile": "Q4 (Highest Volatility)",
-      "aum_cr": 703.77,
+      "aum_cr": 743.26,
       "summary_lines": [
         "Motilal Oswal Balanced Advantage Fund is an open-ended Dynamic Asset Allocation mutual fund offered by Motilal Oswal Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and dynamically shifting allocations between equity and debt models based on market valuations and volatility cycles.",
         "Under our multi-agency quantitative framework, the fund ranks #32 in the Dynamic Asset Allocation peer category with a composite score of 31.1/100, placing it in WORST (Tier 5 - Lagging/Unproven).",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 4.96% CAGR, 1-year return of 8.80%, 5-year CAGR of 7.89% CAGR, since inception: 8.76% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 12.46% and a market Beta of 0.58, resulting in a Sharpe Ratio of -0.16 and Sortino Ratio of -0.23.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of -1.77%, accompanied by an upside capture of 73% and downside capture of 79% (overall capture ratio: 0.92).",
-        "Across independent rating agencies, it is assigned 2\u2605 from Morningstar, 1\u2605 [High Risk] from Value Research, Unranked from CRISIL, and a 41/100 score from 1 Finance, managing \u20b9704 Cr in AUM with a Direct TER of 1.49%."
+        "Across independent rating agencies, it is assigned 2\u2605 from Morningstar, 1\u2605 [High Risk] from Value Research, Unranked from CRISIL, and a 41/100 score from 1 Finance, managing \u20b9743 Cr in AUM with a Direct TER of 1.49%."
       ],
-      "summary": "Motilal Oswal Balanced Advantage Fund is an open-ended Dynamic Asset Allocation mutual fund offered by Motilal Oswal Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and dynamically shifting allocations between equity and debt models based on market valuations and volatility cycles.\nUnder our multi-agency quantitative framework, the fund ranks #32 in the Dynamic Asset Allocation peer category with a composite score of 31.1/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 4.96% CAGR, 1-year return of 8.80%, 5-year CAGR of 7.89% CAGR, since inception: 8.76% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 12.46% and a market Beta of 0.58, resulting in a Sharpe Ratio of -0.16 and Sortino Ratio of -0.23.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -1.77%, accompanied by an upside capture of 73% and downside capture of 79% (overall capture ratio: 0.92).\nAcross independent rating agencies, it is assigned 2\u2605 from Morningstar, 1\u2605 [High Risk] from Value Research, Unranked from CRISIL, and a 41/100 score from 1 Finance, managing \u20b9704 Cr in AUM with a Direct TER of 1.49%.",
+      "summary": "Motilal Oswal Balanced Advantage Fund is an open-ended Dynamic Asset Allocation mutual fund offered by Motilal Oswal Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and dynamically shifting allocations between equity and debt models based on market valuations and volatility cycles.\nUnder our multi-agency quantitative framework, the fund ranks #32 in the Dynamic Asset Allocation peer category with a composite score of 31.1/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 4.96% CAGR, 1-year return of 8.80%, 5-year CAGR of 7.89% CAGR, since inception: 8.76% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 12.46% and a market Beta of 0.58, resulting in a Sharpe Ratio of -0.16 and Sortino Ratio of -0.23.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -1.77%, accompanied by an upside capture of 73% and downside capture of 79% (overall capture ratio: 0.92).\nAcross independent rating agencies, it is assigned 2\u2605 from Morningstar, 1\u2605 [High Risk] from Value Research, Unranked from CRISIL, and a 41/100 score from 1 Finance, managing \u20b9743 Cr in AUM with a Direct TER of 1.49%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -10470,16 +10470,16 @@
       "one_finance_rank": "13/24",
       "advisorkhoj_volatility_rank": 10,
       "advisorkhoj_quartile": "Q2 (Moderate-Low)",
-      "aum_cr": 796.45,
+      "aum_cr": 822.64,
       "summary_lines": [
         "UTI - Equity Savings Fund is an open-ended Equity Savings mutual fund offered by UTI Mutual Fund, benchmarked against the NIFTY Equity Savings Index and combining hedged equity arbitrage, unhedged directional equity, and fixed-income debt for tax-efficient moderate growth.",
         "Under our multi-agency quantitative framework, the fund ranks #6 in the Equity Savings peer category with a composite score of 75.9/100, placing it in BEST (Tier 1 - Elite).",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.52% CAGR, 1-year return of 2.16%, 5-year CAGR of 9.20% CAGR, since inception: 9.17% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 4.56% and a market Beta of 0.32, resulting in a Sharpe Ratio of 0.11 and Sortino Ratio of 0.17.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +0.60%, accompanied by an upside capture of 41% and downside capture of 22% (overall capture ratio: 1.88).",
-        "Across independent rating agencies, it is assigned 4\u2605 from Morningstar, 4\u2605 [Average Risk] from Value Research, Unranked from CRISIL, and a 63/100 score from 1 Finance, managing \u20b9796 Cr in AUM with a Direct TER of 1.01%."
+        "Across independent rating agencies, it is assigned 4\u2605 from Morningstar, 4\u2605 [Average Risk] from Value Research, Unranked from CRISIL, and a 63/100 score from 1 Finance, managing \u20b9823 Cr in AUM with a Direct TER of 1.01%."
       ],
-      "summary": "UTI - Equity Savings Fund is an open-ended Equity Savings mutual fund offered by UTI Mutual Fund, benchmarked against the NIFTY Equity Savings Index and combining hedged equity arbitrage, unhedged directional equity, and fixed-income debt for tax-efficient moderate growth.\nUnder our multi-agency quantitative framework, the fund ranks #6 in the Equity Savings peer category with a composite score of 75.9/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.52% CAGR, 1-year return of 2.16%, 5-year CAGR of 9.20% CAGR, since inception: 9.17% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 4.56% and a market Beta of 0.32, resulting in a Sharpe Ratio of 0.11 and Sortino Ratio of 0.17.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +0.60%, accompanied by an upside capture of 41% and downside capture of 22% (overall capture ratio: 1.88).\nAcross independent rating agencies, it is assigned 4\u2605 from Morningstar, 4\u2605 [Average Risk] from Value Research, Unranked from CRISIL, and a 63/100 score from 1 Finance, managing \u20b9796 Cr in AUM with a Direct TER of 1.01%.",
+      "summary": "UTI - Equity Savings Fund is an open-ended Equity Savings mutual fund offered by UTI Mutual Fund, benchmarked against the NIFTY Equity Savings Index and combining hedged equity arbitrage, unhedged directional equity, and fixed-income debt for tax-efficient moderate growth.\nUnder our multi-agency quantitative framework, the fund ranks #6 in the Equity Savings peer category with a composite score of 75.9/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.52% CAGR, 1-year return of 2.16%, 5-year CAGR of 9.20% CAGR, since inception: 9.17% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 4.56% and a market Beta of 0.32, resulting in a Sharpe Ratio of 0.11 and Sortino Ratio of 0.17.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +0.60%, accompanied by an upside capture of 41% and downside capture of 22% (overall capture ratio: 1.88).\nAcross independent rating agencies, it is assigned 4\u2605 from Morningstar, 4\u2605 [Average Risk] from Value Research, Unranked from CRISIL, and a 63/100 score from 1 Finance, managing \u20b9823 Cr in AUM with a Direct TER of 1.01%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -26530,16 +26530,16 @@
       "one_finance_rank": "6/31",
       "advisorkhoj_volatility_rank": 24,
       "advisorkhoj_quartile": "Q3 (Moderate-High)",
-      "aum_cr": 11827.42,
+      "aum_cr": 12661.32,
       "summary_lines": [
         "Tata Small Cap Fund is an open-ended Small Cap mutual fund offered by Tata Mutual Fund, benchmarked against the NIFTY Smallcap 250 TRI and seeking rapid capital appreciation through high-potential companies ranked 251st and beyond.",
         "Under our multi-agency quantitative framework, the fund ranks #27 in the Small Cap peer category with a composite score of 37.0/100, placing it in Tier 4 - Below Average.",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 6.00% CAGR, 1-year return of 0.00%, 5-year CAGR of 12.77% CAGR, since inception: 19.16% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 17.86% and a market Beta of 0.88, resulting in a Sharpe Ratio of -0.06 and Sortino Ratio of -0.08.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of -2.96%, accompanied by an upside capture of 82% and downside capture of 94% (overall capture ratio: 0.88).",
-        "Across independent rating agencies, it is assigned 2\u2605 from Morningstar, 1\u2605 [Above Average Risk] from Value Research, Rank 5 from CRISIL, and a 70/100 score from 1 Finance, managing \u20b911,827 Cr in AUM with a Direct TER of 0.54%."
+        "Across independent rating agencies, it is assigned 2\u2605 from Morningstar, 1\u2605 [Above Average Risk] from Value Research, Rank 5 from CRISIL, and a 70/100 score from 1 Finance, managing \u20b912,661 Cr in AUM with a Direct TER of 0.54%."
       ],
-      "summary": "Tata Small Cap Fund is an open-ended Small Cap mutual fund offered by Tata Mutual Fund, benchmarked against the NIFTY Smallcap 250 TRI and seeking rapid capital appreciation through high-potential companies ranked 251st and beyond.\nUnder our multi-agency quantitative framework, the fund ranks #27 in the Small Cap peer category with a composite score of 37.0/100, placing it in Tier 4 - Below Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 6.00% CAGR, 1-year return of 0.00%, 5-year CAGR of 12.77% CAGR, since inception: 19.16% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 17.86% and a market Beta of 0.88, resulting in a Sharpe Ratio of -0.06 and Sortino Ratio of -0.08.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -2.96%, accompanied by an upside capture of 82% and downside capture of 94% (overall capture ratio: 0.88).\nAcross independent rating agencies, it is assigned 2\u2605 from Morningstar, 1\u2605 [Above Average Risk] from Value Research, Rank 5 from CRISIL, and a 70/100 score from 1 Finance, managing \u20b911,827 Cr in AUM with a Direct TER of 0.54%.",
+      "summary": "Tata Small Cap Fund is an open-ended Small Cap mutual fund offered by Tata Mutual Fund, benchmarked against the NIFTY Smallcap 250 TRI and seeking rapid capital appreciation through high-potential companies ranked 251st and beyond.\nUnder our multi-agency quantitative framework, the fund ranks #27 in the Small Cap peer category with a composite score of 37.0/100, placing it in Tier 4 - Below Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 6.00% CAGR, 1-year return of 0.00%, 5-year CAGR of 12.77% CAGR, since inception: 19.16% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 17.86% and a market Beta of 0.88, resulting in a Sharpe Ratio of -0.06 and Sortino Ratio of -0.08.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -2.96%, accompanied by an upside capture of 82% and downside capture of 94% (overall capture ratio: 0.88).\nAcross independent rating agencies, it is assigned 2\u2605 from Morningstar, 1\u2605 [Above Average Risk] from Value Research, Rank 5 from CRISIL, and a 70/100 score from 1 Finance, managing \u20b912,661 Cr in AUM with a Direct TER of 0.54%.",
       "summary_source": "quantitative-fallback"
     },
     {
