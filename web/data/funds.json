@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "total_funds": 519,
   "total_categories": 17,
-  "total_aum_cr": 4509854.9,
+  "total_aum_cr": 4512171.9,
   "categories": [
     {
       "name": "Large Cap",
@@ -16,7 +16,7 @@
       "name": "Mid Cap",
       "group": "Equity",
       "count": 33,
-      "aum_cr": 474478.1,
+      "aum_cr": 474956.0,
       "benchmark": "NIFTY Midcap 150 TRI",
       "benchmark_proxy": "NIFTY Midcap 150"
     },
@@ -32,7 +32,7 @@
       "name": "Flexi Cap",
       "group": "Equity",
       "count": 46,
-      "aum_cr": 641104.5,
+      "aum_cr": 642363.2,
       "benchmark": "NIFTY 500 TRI",
       "benchmark_proxy": "NIFTY 500"
     },
@@ -96,7 +96,7 @@
       "name": "Dynamic Asset Allocation",
       "group": "Hybrid",
       "count": 39,
-      "aum_cr": 333549.3,
+      "aum_cr": 334129.7,
       "benchmark": "NIFTY 50 Hybrid Composite Debt 50:50 Index",
       "benchmark_proxy": "NIFTY 50 Hybrid Composite Debt 50:50"
     },
@@ -6400,16 +6400,16 @@
       "one_finance_rank": "6/39",
       "advisorkhoj_volatility_rank": 33,
       "advisorkhoj_quartile": "Q4 (Highest Volatility)",
-      "aum_cr": 5136.04,
+      "aum_cr": 5629.27,
       "summary_lines": [
         "Baroda BNP Paribas Balanced Advantage Fund is an open-ended Dynamic Asset Allocation mutual fund offered by Baroda BNP Paribas Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and dynamically shifting allocations between equity and debt models based on market valuations and volatility cycles.",
         "Under our multi-agency quantitative framework, the fund ranks #9 in the Dynamic Asset Allocation peer category with a composite score of 75.2/100, placing it in BEST (Tier 1 - Elite).",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 10.66% CAGR, 1-year return of 5.97%, 5-year CAGR of 11.61% CAGR, since inception: 14.20% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 10.75% and a market Beta of 0.72, resulting in a Sharpe Ratio of 0.34 and Sortino Ratio of 0.47.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +3.90%, accompanied by an upside capture of 85% and downside capture of 63% (overall capture ratio: 1.36).",
-        "Across independent rating agencies, it is assigned 5\u2605 from Morningstar, 4\u2605 [Above Average Risk] from Value Research, Unranked from CRISIL, and a 76/100 score from 1 Finance, managing \u20b95,136 Cr in AUM with a Direct TER of 0.89%."
+        "Across independent rating agencies, it is assigned 5\u2605 from Morningstar, 4\u2605 [Above Average Risk] from Value Research, Unranked from CRISIL, and a 76/100 score from 1 Finance, managing \u20b95,629 Cr in AUM with a Direct TER of 0.89%."
       ],
-      "summary": "Baroda BNP Paribas Balanced Advantage Fund is an open-ended Dynamic Asset Allocation mutual fund offered by Baroda BNP Paribas Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and dynamically shifting allocations between equity and debt models based on market valuations and volatility cycles.\nUnder our multi-agency quantitative framework, the fund ranks #9 in the Dynamic Asset Allocation peer category with a composite score of 75.2/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 10.66% CAGR, 1-year return of 5.97%, 5-year CAGR of 11.61% CAGR, since inception: 14.20% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 10.75% and a market Beta of 0.72, resulting in a Sharpe Ratio of 0.34 and Sortino Ratio of 0.47.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +3.90%, accompanied by an upside capture of 85% and downside capture of 63% (overall capture ratio: 1.36).\nAcross independent rating agencies, it is assigned 5\u2605 from Morningstar, 4\u2605 [Above Average Risk] from Value Research, Unranked from CRISIL, and a 76/100 score from 1 Finance, managing \u20b95,136 Cr in AUM with a Direct TER of 0.89%.",
+      "summary": "Baroda BNP Paribas Balanced Advantage Fund is an open-ended Dynamic Asset Allocation mutual fund offered by Baroda BNP Paribas Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and dynamically shifting allocations between equity and debt models based on market valuations and volatility cycles.\nUnder our multi-agency quantitative framework, the fund ranks #9 in the Dynamic Asset Allocation peer category with a composite score of 75.2/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 10.66% CAGR, 1-year return of 5.97%, 5-year CAGR of 11.61% CAGR, since inception: 14.20% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 10.75% and a market Beta of 0.72, resulting in a Sharpe Ratio of 0.34 and Sortino Ratio of 0.47.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +3.90%, accompanied by an upside capture of 85% and downside capture of 63% (overall capture ratio: 1.36).\nAcross independent rating agencies, it is assigned 5\u2605 from Morningstar, 4\u2605 [Above Average Risk] from Value Research, Unranked from CRISIL, and a 76/100 score from 1 Finance, managing \u20b95,629 Cr in AUM with a Direct TER of 0.89%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -7335,16 +7335,16 @@
       "one_finance_rank": "23/39",
       "advisorkhoj_volatility_rank": 21,
       "advisorkhoj_quartile": "Q3 (Moderate-High)",
-      "aum_cr": 1134.6,
+      "aum_cr": 1221.72,
       "summary_lines": [
         "Union Balanced Advantage Fund is an open-ended Dynamic Asset Allocation mutual fund offered by Union Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and dynamically shifting allocations between equity and debt models based on market valuations and volatility cycles.",
         "Under our multi-agency quantitative framework, the fund ranks #26 in the Dynamic Asset Allocation peer category with a composite score of 51.5/100, placing it in Tier 3 - Average.",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.88% CAGR, 1-year return of 4.10%, 5-year CAGR of 8.72% CAGR, since inception: 9.88% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 8.86% and a market Beta of 0.60, resulting in a Sharpe Ratio of 0.10 and Sortino Ratio of 0.14.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +1.07%, accompanied by an upside capture of 63% and downside capture of 51% (overall capture ratio: 1.22).",
-        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Average Risk] from Value Research, Unranked from CRISIL, and a 58/100 score from 1 Finance, managing \u20b91,135 Cr in AUM with a Direct TER of 1.40%."
+        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Average Risk] from Value Research, Unranked from CRISIL, and a 58/100 score from 1 Finance, managing \u20b91,222 Cr in AUM with a Direct TER of 1.40%."
       ],
-      "summary": "Union Balanced Advantage Fund is an open-ended Dynamic Asset Allocation mutual fund offered by Union Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and dynamically shifting allocations between equity and debt models based on market valuations and volatility cycles.\nUnder our multi-agency quantitative framework, the fund ranks #26 in the Dynamic Asset Allocation peer category with a composite score of 51.5/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.88% CAGR, 1-year return of 4.10%, 5-year CAGR of 8.72% CAGR, since inception: 9.88% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 8.86% and a market Beta of 0.60, resulting in a Sharpe Ratio of 0.10 and Sortino Ratio of 0.14.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +1.07%, accompanied by an upside capture of 63% and downside capture of 51% (overall capture ratio: 1.22).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Average Risk] from Value Research, Unranked from CRISIL, and a 58/100 score from 1 Finance, managing \u20b91,135 Cr in AUM with a Direct TER of 1.40%.",
+      "summary": "Union Balanced Advantage Fund is an open-ended Dynamic Asset Allocation mutual fund offered by Union Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and dynamically shifting allocations between equity and debt models based on market valuations and volatility cycles.\nUnder our multi-agency quantitative framework, the fund ranks #26 in the Dynamic Asset Allocation peer category with a composite score of 51.5/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.88% CAGR, 1-year return of 4.10%, 5-year CAGR of 8.72% CAGR, since inception: 9.88% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 8.86% and a market Beta of 0.60, resulting in a Sharpe Ratio of 0.10 and Sortino Ratio of 0.14.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +1.07%, accompanied by an upside capture of 63% and downside capture of 51% (overall capture ratio: 1.22).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Average Risk] from Value Research, Unranked from CRISIL, and a 58/100 score from 1 Finance, managing \u20b91,222 Cr in AUM with a Direct TER of 1.40%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -12505,16 +12505,16 @@
       "one_finance_rank": "18/41",
       "advisorkhoj_volatility_rank": 21,
       "advisorkhoj_quartile": "Q2 (Moderate-Low)",
-      "aum_cr": 13100.33,
+      "aum_cr": 14359.02,
       "summary_lines": [
         "Axis Flexi Cap Fund is an open-ended Flexi Cap mutual fund offered by Axis Mutual Fund, benchmarked against the NIFTY 500 TRI and executing a flexible multi-cap equity mandate dynamically distributed across large, mid, and small cap equities.",
         "Under our multi-agency quantitative framework, the fund ranks #19 in the Flexi Cap peer category with a composite score of 67.6/100, placing it in Tier 2 - Superior.",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 13.29% CAGR, 1-year return of 11.84%, 5-year CAGR of 10.41% CAGR, since inception: 14.10% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 14.37% and a market Beta of 0.95, resulting in a Sharpe Ratio of 0.44 and Sortino Ratio of 0.61.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +5.26%, accompanied by an upside capture of 118% and downside capture of 95% (overall capture ratio: 1.24).",
-        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Above Average Risk] from Value Research, Rank 2 from CRISIL, and a 69/100 score from 1 Finance, managing \u20b913,100 Cr in AUM with a Direct TER of 0.84%."
+        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Above Average Risk] from Value Research, Rank 2 from CRISIL, and a 69/100 score from 1 Finance, managing \u20b914,359 Cr in AUM with a Direct TER of 0.84%."
       ],
-      "summary": "Axis Flexi Cap Fund is an open-ended Flexi Cap mutual fund offered by Axis Mutual Fund, benchmarked against the NIFTY 500 TRI and executing a flexible multi-cap equity mandate dynamically distributed across large, mid, and small cap equities.\nUnder our multi-agency quantitative framework, the fund ranks #19 in the Flexi Cap peer category with a composite score of 67.6/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 13.29% CAGR, 1-year return of 11.84%, 5-year CAGR of 10.41% CAGR, since inception: 14.10% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 14.37% and a market Beta of 0.95, resulting in a Sharpe Ratio of 0.44 and Sortino Ratio of 0.61.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +5.26%, accompanied by an upside capture of 118% and downside capture of 95% (overall capture ratio: 1.24).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Above Average Risk] from Value Research, Rank 2 from CRISIL, and a 69/100 score from 1 Finance, managing \u20b913,100 Cr in AUM with a Direct TER of 0.84%.",
+      "summary": "Axis Flexi Cap Fund is an open-ended Flexi Cap mutual fund offered by Axis Mutual Fund, benchmarked against the NIFTY 500 TRI and executing a flexible multi-cap equity mandate dynamically distributed across large, mid, and small cap equities.\nUnder our multi-agency quantitative framework, the fund ranks #19 in the Flexi Cap peer category with a composite score of 67.6/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 13.29% CAGR, 1-year return of 11.84%, 5-year CAGR of 10.41% CAGR, since inception: 14.10% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 14.37% and a market Beta of 0.95, resulting in a Sharpe Ratio of 0.44 and Sortino Ratio of 0.61.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +5.26%, accompanied by an upside capture of 118% and downside capture of 95% (overall capture ratio: 1.24).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Above Average Risk] from Value Research, Rank 2 from CRISIL, and a 69/100 score from 1 Finance, managing \u20b914,359 Cr in AUM with a Direct TER of 0.84%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -19985,16 +19985,16 @@
       "one_finance_rank": "5/31",
       "advisorkhoj_volatility_rank": 22,
       "advisorkhoj_quartile": "Q3 (Moderate-High)",
-      "aum_cr": 4892.19,
+      "aum_cr": 5370.1,
       "summary_lines": [
         "Mahindra Manulife Mid Cap Fund is an open-ended Mid Cap mutual fund offered by Mahindra Manulife Mutual Fund, benchmarked against the NIFTY Midcap 150 TRI and targeting high-growth emerging leaders positioned in the 101st-250th market capitalization segment.",
         "Under our multi-agency quantitative framework, the fund ranks #10 in the Mid Cap peer category with a composite score of 69.4/100, placing it in Tier 2 - Superior.",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 12.91% CAGR, 1-year return of 4.76%, 5-year CAGR of 17.08% CAGR, since inception: 17.82% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 16.96% and a market Beta of 0.96, resulting in a Sharpe Ratio of 0.35 and Sortino Ratio of 0.47.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +2.47%, accompanied by an upside capture of 100% and downside capture of 93% (overall capture ratio: 1.08).",
-        "Across independent rating agencies, it is assigned 4\u2605 from Morningstar, 4\u2605 [Average Risk] from Value Research, Rank 3 from CRISIL, and a 66/100 score from 1 Finance, managing \u20b94,892 Cr in AUM with a Direct TER of 0.81%."
+        "Across independent rating agencies, it is assigned 4\u2605 from Morningstar, 4\u2605 [Average Risk] from Value Research, Rank 3 from CRISIL, and a 66/100 score from 1 Finance, managing \u20b95,370 Cr in AUM with a Direct TER of 0.81%."
       ],
-      "summary": "Mahindra Manulife Mid Cap Fund is an open-ended Mid Cap mutual fund offered by Mahindra Manulife Mutual Fund, benchmarked against the NIFTY Midcap 150 TRI and targeting high-growth emerging leaders positioned in the 101st-250th market capitalization segment.\nUnder our multi-agency quantitative framework, the fund ranks #10 in the Mid Cap peer category with a composite score of 69.4/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 12.91% CAGR, 1-year return of 4.76%, 5-year CAGR of 17.08% CAGR, since inception: 17.82% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 16.96% and a market Beta of 0.96, resulting in a Sharpe Ratio of 0.35 and Sortino Ratio of 0.47.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +2.47%, accompanied by an upside capture of 100% and downside capture of 93% (overall capture ratio: 1.08).\nAcross independent rating agencies, it is assigned 4\u2605 from Morningstar, 4\u2605 [Average Risk] from Value Research, Rank 3 from CRISIL, and a 66/100 score from 1 Finance, managing \u20b94,892 Cr in AUM with a Direct TER of 0.81%.",
+      "summary": "Mahindra Manulife Mid Cap Fund is an open-ended Mid Cap mutual fund offered by Mahindra Manulife Mutual Fund, benchmarked against the NIFTY Midcap 150 TRI and targeting high-growth emerging leaders positioned in the 101st-250th market capitalization segment.\nUnder our multi-agency quantitative framework, the fund ranks #10 in the Mid Cap peer category with a composite score of 69.4/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 12.91% CAGR, 1-year return of 4.76%, 5-year CAGR of 17.08% CAGR, since inception: 17.82% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 16.96% and a market Beta of 0.96, resulting in a Sharpe Ratio of 0.35 and Sortino Ratio of 0.47.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +2.47%, accompanied by an upside capture of 100% and downside capture of 93% (overall capture ratio: 1.08).\nAcross independent rating agencies, it is assigned 4\u2605 from Morningstar, 4\u2605 [Average Risk] from Value Research, Rank 3 from CRISIL, and a 66/100 score from 1 Finance, managing \u20b95,370 Cr in AUM with a Direct TER of 0.81%.",
       "summary_source": "quantitative-fallback"
     },
     {
