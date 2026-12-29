@@ -1,8 +1,8 @@
 {
   "source": "api.moneycontrol.com/swiftapi/v1/mutualfunds/overview (Morningstar Rating)",
-  "total_isins": 527,
+  "total_isins": 528,
   "rated_count": 352,
-  "fetched_at": "2026-12-25T11:23:00Z",
+  "fetched_at": "2026-12-29T23:30:09Z",
   "ratings": {
     "INF00XX01747": {
       "isin": "INF00XX01747",
@@ -4746,6 +4746,15 @@
       "scheme_name": "WhiteOak Capital Contra Fund Direct Growth",
       "nav_date": "24 Dec, 2026",
       "category_name": "Flexi Cap"
+    },
+    "INF680P01711": {
+      "isin": "INF680P01711",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": null,
+      "scheme_name": "Shriram Large & Mid Cap Fund Direct Growth",
+      "nav_date": "",
+      "category_name": "Large & Mid-Cap"
     }
   }
 }
