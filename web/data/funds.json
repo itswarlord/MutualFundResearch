@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-29",
   "total_funds": 519,
   "total_categories": 17,
-  "total_aum_cr": 4512171.9,
+  "total_aum_cr": 4517810.1,
   "categories": [
     {
       "name": "Large Cap",
@@ -16,7 +16,7 @@
       "name": "Mid Cap",
       "group": "Equity",
       "count": 33,
-      "aum_cr": 474956.0,
+      "aum_cr": 477176.9,
       "benchmark": "NIFTY Midcap 150 TRI",
       "benchmark_proxy": "NIFTY Midcap 150"
     },
@@ -24,7 +24,7 @@
       "name": "Small Cap",
       "group": "Equity",
       "count": 36,
-      "aum_cr": 446330.3,
+      "aum_cr": 447786.6,
       "benchmark": "NIFTY Smallcap 250 TRI",
       "benchmark_proxy": "NIFTY Smallcap 250"
     },
@@ -40,7 +40,7 @@
       "name": "Multi Cap",
       "group": "Equity",
       "count": 32,
-      "aum_cr": 257205.2,
+      "aum_cr": 257571.1,
       "benchmark": "NIFTY 500 Multicap 50:25:25 TRI",
       "benchmark_proxy": "NIFTY 500 Multicap 50:25:25"
     },
@@ -48,7 +48,7 @@
       "name": "Large & Mid Cap",
       "group": "Equity",
       "count": 37,
-      "aum_cr": 366638.3,
+      "aum_cr": 366805.8,
       "benchmark": "NIFTY LargeMidcap 250 TRI",
       "benchmark_proxy": "NIFTY LargeMidcap 250"
     },
@@ -72,7 +72,7 @@
       "name": "Value & Contra",
       "group": "Equity",
       "count": 30,
-      "aum_cr": 212172.7,
+      "aum_cr": 213151.6,
       "benchmark": "NIFTY 500 TRI",
       "benchmark_proxy": "NIFTY 500"
     },
@@ -88,7 +88,7 @@
       "name": "Aggressive Hybrid",
       "group": "Hybrid",
       "count": 30,
-      "aum_cr": 263366.4,
+      "aum_cr": 263455.1,
       "benchmark": "CRISIL Hybrid 35+65 - Aggressive Index",
       "benchmark_proxy": "CRISIL Hybrid 35+65 Aggressive"
     },
@@ -104,7 +104,7 @@
       "name": "Multi Asset Allocation",
       "group": "Hybrid",
       "count": 37,
-      "aum_cr": 226571.3,
+      "aum_cr": 226675.3,
       "benchmark": "NIFTY 500 + Debt + Gold Composite Index",
       "benchmark_proxy": "NIFTY 500 + Multi-Asset Composite"
     },
@@ -112,7 +112,7 @@
       "name": "Equity Savings",
       "group": "Hybrid",
       "count": 24,
-      "aum_cr": 37198.0,
+      "aum_cr": 37203.8,
       "benchmark": "NIFTY Equity Savings Index",
       "benchmark_proxy": "NIFTY Equity Savings"
     },
@@ -120,7 +120,7 @@
       "name": "Arbitrage",
       "group": "Hybrid",
       "count": 40,
-      "aum_cr": 365177.9,
+      "aum_cr": 365428.2,
       "benchmark": "NIFTY 50 Arbitrage Index",
       "benchmark_proxy": "NIFTY 50 Arbitrage"
     },
@@ -173,7 +173,7 @@
       "downside_capture": 56.43,
       "capture_ratio": 1.45,
       "max_drawdown_3y": 11.18,
-      "direct_ter": 1.05,
+      "direct_ter": 1.06,
       "regular_ter": 1.58,
       "morningstar_rating": 5,
       "morningstar_medalist": null,
@@ -192,9 +192,9 @@
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 11.28% CAGR, 1-year return of 1.16%, 5-year CAGR of 14.92% CAGR, since inception: 16.21% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 10.14% and a market Beta of 0.71, resulting in a Sharpe Ratio of 0.42 and Sortino Ratio of 0.60.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +4.44%, accompanied by an upside capture of 82% and downside capture of 56% (overall capture ratio: 1.45).",
-        "Across independent rating agencies, it is assigned 5\u2605 from Morningstar, 5\u2605 [Low Risk] from Value Research, Rank 3 from CRISIL, and a 89/100 score from 1 Finance, managing \u20b950,087 Cr in AUM with a Direct TER of 1.05%."
+        "Across independent rating agencies, it is assigned 5\u2605 from Morningstar, 5\u2605 [Low Risk] from Value Research, Rank 3 from CRISIL, and a 89/100 score from 1 Finance, managing \u20b950,087 Cr in AUM with a Direct TER of 1.06%."
       ],
-      "summary": "ICICI Prudential Aggressive Hybrid Fund is an open-ended Aggressive Hybrid mutual fund offered by ICICI Prudential Mutual Fund, benchmarked against the CRISIL Hybrid 35+65 - Aggressive Index and maintaining 65%-80% in growth equities alongside 20%-35% in debt instruments for balanced capital appreciation and stability.\nUnder our multi-agency quantitative framework, the fund ranks #1 in the Aggressive Hybrid peer category with a composite score of 90.3/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 11.28% CAGR, 1-year return of 1.16%, 5-year CAGR of 14.92% CAGR, since inception: 16.21% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 10.14% and a market Beta of 0.71, resulting in a Sharpe Ratio of 0.42 and Sortino Ratio of 0.60.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +4.44%, accompanied by an upside capture of 82% and downside capture of 56% (overall capture ratio: 1.45).\nAcross independent rating agencies, it is assigned 5\u2605 from Morningstar, 5\u2605 [Low Risk] from Value Research, Rank 3 from CRISIL, and a 89/100 score from 1 Finance, managing \u20b950,087 Cr in AUM with a Direct TER of 1.05%.",
+      "summary": "ICICI Prudential Aggressive Hybrid Fund is an open-ended Aggressive Hybrid mutual fund offered by ICICI Prudential Mutual Fund, benchmarked against the CRISIL Hybrid 35+65 - Aggressive Index and maintaining 65%-80% in growth equities alongside 20%-35% in debt instruments for balanced capital appreciation and stability.\nUnder our multi-agency quantitative framework, the fund ranks #1 in the Aggressive Hybrid peer category with a composite score of 90.3/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 11.28% CAGR, 1-year return of 1.16%, 5-year CAGR of 14.92% CAGR, since inception: 16.21% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 10.14% and a market Beta of 0.71, resulting in a Sharpe Ratio of 0.42 and Sortino Ratio of 0.60.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +4.44%, accompanied by an upside capture of 82% and downside capture of 56% (overall capture ratio: 1.45).\nAcross independent rating agencies, it is assigned 5\u2605 from Morningstar, 5\u2605 [Low Risk] from Value Research, Rank 3 from CRISIL, and a 89/100 score from 1 Finance, managing \u20b950,087 Cr in AUM with a Direct TER of 1.06%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -460,16 +460,16 @@
       "one_finance_rank": "7/29",
       "advisorkhoj_volatility_rank": 27,
       "advisorkhoj_quartile": "Q4 (Highest Volatility)",
-      "aum_cr": 2107.64,
+      "aum_cr": 2196.34,
       "summary_lines": [
         "Quant Aggressive Hybrid Fund is an open-ended Aggressive Hybrid mutual fund offered by quant Mutual Fund, benchmarked against the CRISIL Hybrid 35+65 - Aggressive Index and maintaining 65%-80% in growth equities alongside 20%-35% in debt instruments for balanced capital appreciation and stability.",
         "Under our multi-agency quantitative framework, the fund ranks #6 in the Aggressive Hybrid peer category with a composite score of 76.5/100, placing it in BEST (Tier 1 - Elite).",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.75% CAGR, 1-year return of 4.60%, 5-year CAGR of 12.04% CAGR, since inception: 15.89% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 13.00% and a market Beta of 0.78, resulting in a Sharpe Ratio of 0.21 and Sortino Ratio of 0.30.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +3.00%, accompanied by an upside capture of 87% and downside capture of 71% (overall capture ratio: 1.22).",
-        "Across independent rating agencies, it is assigned 5\u2605 from Morningstar, 4\u2605 [High Risk] from Value Research, Rank 2 from CRISIL, and a 78/100 score from 1 Finance, managing \u20b92,108 Cr in AUM with a Direct TER of 1.45%."
+        "Across independent rating agencies, it is assigned 5\u2605 from Morningstar, 4\u2605 [High Risk] from Value Research, Rank 2 from CRISIL, and a 78/100 score from 1 Finance, managing \u20b92,196 Cr in AUM with a Direct TER of 1.45%."
       ],
-      "summary": "Quant Aggressive Hybrid Fund is an open-ended Aggressive Hybrid mutual fund offered by quant Mutual Fund, benchmarked against the CRISIL Hybrid 35+65 - Aggressive Index and maintaining 65%-80% in growth equities alongside 20%-35% in debt instruments for balanced capital appreciation and stability.\nUnder our multi-agency quantitative framework, the fund ranks #6 in the Aggressive Hybrid peer category with a composite score of 76.5/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.75% CAGR, 1-year return of 4.60%, 5-year CAGR of 12.04% CAGR, since inception: 15.89% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 13.00% and a market Beta of 0.78, resulting in a Sharpe Ratio of 0.21 and Sortino Ratio of 0.30.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +3.00%, accompanied by an upside capture of 87% and downside capture of 71% (overall capture ratio: 1.22).\nAcross independent rating agencies, it is assigned 5\u2605 from Morningstar, 4\u2605 [High Risk] from Value Research, Rank 2 from CRISIL, and a 78/100 score from 1 Finance, managing \u20b92,108 Cr in AUM with a Direct TER of 1.45%.",
+      "summary": "Quant Aggressive Hybrid Fund is an open-ended Aggressive Hybrid mutual fund offered by quant Mutual Fund, benchmarked against the CRISIL Hybrid 35+65 - Aggressive Index and maintaining 65%-80% in growth equities alongside 20%-35% in debt instruments for balanced capital appreciation and stability.\nUnder our multi-agency quantitative framework, the fund ranks #6 in the Aggressive Hybrid peer category with a composite score of 76.5/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.75% CAGR, 1-year return of 4.60%, 5-year CAGR of 12.04% CAGR, since inception: 15.89% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 13.00% and a market Beta of 0.78, resulting in a Sharpe Ratio of 0.21 and Sortino Ratio of 0.30.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +3.00%, accompanied by an upside capture of 87% and downside capture of 71% (overall capture ratio: 1.22).\nAcross independent rating agencies, it is assigned 5\u2605 from Morningstar, 4\u2605 [High Risk] from Value Research, Rank 2 from CRISIL, and a 78/100 score from 1 Finance, managing \u20b92,196 Cr in AUM with a Direct TER of 1.45%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -1163,7 +1163,7 @@
       "downside_capture": 68.03,
       "capture_ratio": 1.19,
       "max_drawdown_3y": 12.87,
-      "direct_ter": 1.1,
+      "direct_ter": 1.09,
       "regular_ter": 1.94,
       "morningstar_rating": 3,
       "morningstar_medalist": null,
@@ -1182,9 +1182,9 @@
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 8.93% CAGR, 1-year return of 1.55%, 5-year CAGR of 11.68% CAGR, since inception: 11.84% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 10.73% and a market Beta of 0.75, resulting in a Sharpe Ratio of 0.18 and Sortino Ratio of 0.25.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +2.17%, accompanied by an upside capture of 81% and downside capture of 68% (overall capture ratio: 1.19).",
-        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 4 from CRISIL, and a 56/100 score from 1 Finance, managing \u20b93,857 Cr in AUM with a Direct TER of 1.10%."
+        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 4 from CRISIL, and a 56/100 score from 1 Finance, managing \u20b93,857 Cr in AUM with a Direct TER of 1.09%."
       ],
-      "summary": "Nippon India Aggressive Hybrid Fund (Existing Number of Segregated Portfolios - 2) is an open-ended Aggressive Hybrid mutual fund offered by Nippon India Mutual Fund, benchmarked against the CRISIL Hybrid 35+65 - Aggressive Index and maintaining 65%-80% in growth equities alongside 20%-35% in debt instruments for balanced capital appreciation and stability.\nUnder our multi-agency quantitative framework, the fund ranks #19 in the Aggressive Hybrid peer category with a composite score of 57.6/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 8.93% CAGR, 1-year return of 1.55%, 5-year CAGR of 11.68% CAGR, since inception: 11.84% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 10.73% and a market Beta of 0.75, resulting in a Sharpe Ratio of 0.18 and Sortino Ratio of 0.25.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +2.17%, accompanied by an upside capture of 81% and downside capture of 68% (overall capture ratio: 1.19).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 4 from CRISIL, and a 56/100 score from 1 Finance, managing \u20b93,857 Cr in AUM with a Direct TER of 1.10%.",
+      "summary": "Nippon India Aggressive Hybrid Fund (Existing Number of Segregated Portfolios - 2) is an open-ended Aggressive Hybrid mutual fund offered by Nippon India Mutual Fund, benchmarked against the CRISIL Hybrid 35+65 - Aggressive Index and maintaining 65%-80% in growth equities alongside 20%-35% in debt instruments for balanced capital appreciation and stability.\nUnder our multi-agency quantitative framework, the fund ranks #19 in the Aggressive Hybrid peer category with a composite score of 57.6/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 8.93% CAGR, 1-year return of 1.55%, 5-year CAGR of 11.68% CAGR, since inception: 11.84% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 10.73% and a market Beta of 0.75, resulting in a Sharpe Ratio of 0.18 and Sortino Ratio of 0.25.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +2.17%, accompanied by an upside capture of 81% and downside capture of 68% (overall capture ratio: 1.19).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 4 from CRISIL, and a 56/100 score from 1 Finance, managing \u20b93,857 Cr in AUM with a Direct TER of 1.09%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -1768,7 +1768,7 @@
       "downside_capture": null,
       "capture_ratio": null,
       "max_drawdown_3y": null,
-      "direct_ter": 0.99,
+      "direct_ter": 0.98,
       "regular_ter": 2.75,
       "morningstar_rating": null,
       "morningstar_medalist": null,
@@ -1787,9 +1787,9 @@
         "As a relatively newly launched or seasoned scheme, full multi-year rolling CAGR track records are maturing over ongoing market cycles.",
         "Statistical risk parameters and annualized volatility are calibrating as the fund builds its historical trading series against the category benchmark.",
         "Active benchmark alpha and dual-market capture ratios (upside/downside) will compute once mandatory 36-month daily return histories conclude.",
-        "Across independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b9752 Cr in AUM with a Direct TER of 0.99%."
+        "Across independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b9752 Cr in AUM with a Direct TER of 0.98%."
       ],
-      "summary": "WhiteOak Capital Aggressive Hybrid Fund is an open-ended Aggressive Hybrid mutual fund offered by WhiteOak Capital Mutual Fund, benchmarked against the CRISIL Hybrid 35+65 - Aggressive Index and maintaining 65%-80% in growth equities alongside 20%-35% in debt instruments for balanced capital appreciation and stability.\nUnder our multi-agency quantitative framework, the fund ranks #30 in the Aggressive Hybrid peer category with a composite score of 0.0/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nAs a relatively newly launched or seasoned scheme, full multi-year rolling CAGR track records are maturing over ongoing market cycles.\nStatistical risk parameters and annualized volatility are calibrating as the fund builds its historical trading series against the category benchmark.\nActive benchmark alpha and dual-market capture ratios (upside/downside) will compute once mandatory 36-month daily return histories conclude.\nAcross independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b9752 Cr in AUM with a Direct TER of 0.99%.",
+      "summary": "WhiteOak Capital Aggressive Hybrid Fund is an open-ended Aggressive Hybrid mutual fund offered by WhiteOak Capital Mutual Fund, benchmarked against the CRISIL Hybrid 35+65 - Aggressive Index and maintaining 65%-80% in growth equities alongside 20%-35% in debt instruments for balanced capital appreciation and stability.\nUnder our multi-agency quantitative framework, the fund ranks #30 in the Aggressive Hybrid peer category with a composite score of 0.0/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nAs a relatively newly launched or seasoned scheme, full multi-year rolling CAGR track records are maturing over ongoing market cycles.\nStatistical risk parameters and annualized volatility are calibrating as the fund builds its historical trading series against the category benchmark.\nActive benchmark alpha and dual-market capture ratios (upside/downside) will compute once mandatory 36-month daily return histories conclude.\nAcross independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b9752 Cr in AUM with a Direct TER of 0.98%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -2220,16 +2220,16 @@
       "one_finance_rank": "10/33",
       "advisorkhoj_volatility_rank": 2,
       "advisorkhoj_quartile": "Q1 (Lowest Volatility)",
-      "aum_cr": 10888.59,
+      "aum_cr": 11138.88,
       "summary_lines": [
         "UTI - Arbitrage Fund is an open-ended Arbitrage mutual fund offered by UTI Mutual Fund, benchmarked against the NIFTY 50 Arbitrage Index and capturing risk-free price differentials between cash equities and derivatives markets with ultra-low volatility and equity taxation.",
         "Under our multi-agency quantitative framework, the fund ranks #8 in the Arbitrage peer category with a composite score of 75.7/100, placing it in BEST (Tier 1 - Elite).",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.32% CAGR, 1-year return of 6.62%, 5-year CAGR of 6.84% CAGR, since inception: 6.76% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 1.14% and a market Beta of 0.47, resulting in a Sharpe Ratio of 0.28 and Sortino Ratio of 0.53.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +0.40%, accompanied by an upside capture of 106% and downside capture of 0% (overall capture ratio: 0.00).",
-        "Across independent rating agencies, it is assigned Unrated from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 2 from CRISIL, and a 72/100 score from 1 Finance, managing \u20b910,889 Cr in AUM with a Direct TER of 1.22%."
+        "Across independent rating agencies, it is assigned Unrated from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 2 from CRISIL, and a 72/100 score from 1 Finance, managing \u20b911,139 Cr in AUM with a Direct TER of 1.22%."
       ],
-      "summary": "UTI - Arbitrage Fund is an open-ended Arbitrage mutual fund offered by UTI Mutual Fund, benchmarked against the NIFTY 50 Arbitrage Index and capturing risk-free price differentials between cash equities and derivatives markets with ultra-low volatility and equity taxation.\nUnder our multi-agency quantitative framework, the fund ranks #8 in the Arbitrage peer category with a composite score of 75.7/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.32% CAGR, 1-year return of 6.62%, 5-year CAGR of 6.84% CAGR, since inception: 6.76% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 1.14% and a market Beta of 0.47, resulting in a Sharpe Ratio of 0.28 and Sortino Ratio of 0.53.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +0.40%, accompanied by an upside capture of 106% and downside capture of 0% (overall capture ratio: 0.00).\nAcross independent rating agencies, it is assigned Unrated from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 2 from CRISIL, and a 72/100 score from 1 Finance, managing \u20b910,889 Cr in AUM with a Direct TER of 1.22%.",
+      "summary": "UTI - Arbitrage Fund is an open-ended Arbitrage mutual fund offered by UTI Mutual Fund, benchmarked against the NIFTY 50 Arbitrage Index and capturing risk-free price differentials between cash equities and derivatives markets with ultra-low volatility and equity taxation.\nUnder our multi-agency quantitative framework, the fund ranks #8 in the Arbitrage peer category with a composite score of 75.7/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.32% CAGR, 1-year return of 6.62%, 5-year CAGR of 6.84% CAGR, since inception: 6.76% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 1.14% and a market Beta of 0.47, resulting in a Sharpe Ratio of 0.28 and Sortino Ratio of 0.53.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +0.40%, accompanied by an upside capture of 106% and downside capture of 0% (overall capture ratio: 0.00).\nAcross independent rating agencies, it is assigned Unrated from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 2 from CRISIL, and a 72/100 score from 1 Finance, managing \u20b911,139 Cr in AUM with a Direct TER of 1.22%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -3253,8 +3253,8 @@
       "downside_capture": 0.0,
       "capture_ratio": 0.0,
       "max_drawdown_3y": 0.53,
-      "direct_ter": 1.18,
-      "regular_ter": 1.94,
+      "direct_ter": 1.19,
+      "regular_ter": 1.95,
       "morningstar_rating": null,
       "morningstar_medalist": null,
       "valueresearch_rating": null,
@@ -3272,9 +3272,9 @@
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 6.47% CAGR, 1-year return of 6.23%, 5-year CAGR of 5.99% CAGR, since inception: 5.49% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 1.29% and a market Beta of 0.40, resulting in a Sharpe Ratio of -0.41 and Sortino Ratio of -0.72.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of -0.47%, accompanied by an upside capture of 94% and downside capture of 0% (overall capture ratio: 0.00).",
-        "Across independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Rank 5 from CRISIL, and a 30/100 score from 1 Finance, managing \u20b9146 Cr in AUM with a Direct TER of 1.18%."
+        "Across independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Rank 5 from CRISIL, and a 30/100 score from 1 Finance, managing \u20b9146 Cr in AUM with a Direct TER of 1.19%."
       ],
-      "summary": "Mahindra Manulife Arbitrage Fund is an open-ended Arbitrage mutual fund offered by Mahindra Manulife Mutual Fund, benchmarked against the NIFTY 50 Arbitrage Index and capturing risk-free price differentials between cash equities and derivatives markets with ultra-low volatility and equity taxation.\nUnder our multi-agency quantitative framework, the fund ranks #27 in the Arbitrage peer category with a composite score of 32.0/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 6.47% CAGR, 1-year return of 6.23%, 5-year CAGR of 5.99% CAGR, since inception: 5.49% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 1.29% and a market Beta of 0.40, resulting in a Sharpe Ratio of -0.41 and Sortino Ratio of -0.72.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -0.47%, accompanied by an upside capture of 94% and downside capture of 0% (overall capture ratio: 0.00).\nAcross independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Rank 5 from CRISIL, and a 30/100 score from 1 Finance, managing \u20b9146 Cr in AUM with a Direct TER of 1.18%.",
+      "summary": "Mahindra Manulife Arbitrage Fund is an open-ended Arbitrage mutual fund offered by Mahindra Manulife Mutual Fund, benchmarked against the NIFTY 50 Arbitrage Index and capturing risk-free price differentials between cash equities and derivatives markets with ultra-low volatility and equity taxation.\nUnder our multi-agency quantitative framework, the fund ranks #27 in the Arbitrage peer category with a composite score of 32.0/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 6.47% CAGR, 1-year return of 6.23%, 5-year CAGR of 5.99% CAGR, since inception: 5.49% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 1.29% and a market Beta of 0.40, resulting in a Sharpe Ratio of -0.41 and Sortino Ratio of -0.72.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -0.47%, accompanied by an upside capture of 94% and downside capture of 0% (overall capture ratio: 0.00).\nAcross independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Rank 5 from CRISIL, and a 30/100 score from 1 Finance, managing \u20b9146 Cr in AUM with a Direct TER of 1.19%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -4188,8 +4188,8 @@
       "downside_capture": null,
       "capture_ratio": null,
       "max_drawdown_3y": null,
-      "direct_ter": 0.42,
-      "regular_ter": 2.05,
+      "direct_ter": 0.41,
+      "regular_ter": 2.04,
       "morningstar_rating": null,
       "morningstar_medalist": null,
       "valueresearch_rating": 3,
@@ -4207,9 +4207,9 @@
         "As a relatively newly launched or seasoned scheme, full multi-year rolling CAGR track records are maturing over ongoing market cycles.",
         "Statistical risk parameters and annualized volatility are calibrating as the fund builds its historical trading series against the category benchmark.",
         "Active benchmark alpha and dual-market capture ratios (upside/downside) will compute once mandatory 36-month daily return histories conclude.",
-        "Across independent rating agencies, it is assigned Unrated from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b91,188 Cr in AUM with a Direct TER of 0.42%."
+        "Across independent rating agencies, it is assigned Unrated from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b91,188 Cr in AUM with a Direct TER of 0.41%."
       ],
-      "summary": "Baroda BNP Paribas Balanced Hybrid Fund is an open-ended Balanced Hybrid mutual fund offered by Baroda BNP Paribas Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and maintaining a steady 40%-60% structural balance between equities and debt securities without arbitrage exposure.\nUnder our multi-agency quantitative framework, the fund ranks #4 in the Balanced Hybrid peer category with a composite score of 30.0/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nAs a relatively newly launched or seasoned scheme, full multi-year rolling CAGR track records are maturing over ongoing market cycles.\nStatistical risk parameters and annualized volatility are calibrating as the fund builds its historical trading series against the category benchmark.\nActive benchmark alpha and dual-market capture ratios (upside/downside) will compute once mandatory 36-month daily return histories conclude.\nAcross independent rating agencies, it is assigned Unrated from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b91,188 Cr in AUM with a Direct TER of 0.42%.",
+      "summary": "Baroda BNP Paribas Balanced Hybrid Fund is an open-ended Balanced Hybrid mutual fund offered by Baroda BNP Paribas Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and maintaining a steady 40%-60% structural balance between equities and debt securities without arbitrage exposure.\nUnder our multi-agency quantitative framework, the fund ranks #4 in the Balanced Hybrid peer category with a composite score of 30.0/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nAs a relatively newly launched or seasoned scheme, full multi-year rolling CAGR track records are maturing over ongoing market cycles.\nStatistical risk parameters and annualized volatility are calibrating as the fund builds its historical trading series against the category benchmark.\nActive benchmark alpha and dual-market capture ratios (upside/downside) will compute once mandatory 36-month daily return histories conclude.\nAcross independent rating agencies, it is assigned Unrated from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b91,188 Cr in AUM with a Direct TER of 0.41%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -4243,8 +4243,8 @@
       "downside_capture": null,
       "capture_ratio": null,
       "max_drawdown_3y": null,
-      "direct_ter": 1.13,
-      "regular_ter": 2.12,
+      "direct_ter": 1.12,
+      "regular_ter": 2.11,
       "morningstar_rating": null,
       "morningstar_medalist": null,
       "valueresearch_rating": null,
@@ -4262,9 +4262,9 @@
         "As a relatively newly launched or seasoned scheme, full multi-year rolling CAGR track records are maturing over ongoing market cycles.",
         "Statistical risk parameters and annualized volatility are calibrating as the fund builds its historical trading series against the category benchmark.",
         "Active benchmark alpha and dual-market capture ratios (upside/downside) will compute once mandatory 36-month daily return histories conclude.",
-        "Across independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b92,157 Cr in AUM with a Direct TER of 1.13%."
+        "Across independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b92,157 Cr in AUM with a Direct TER of 1.12%."
       ],
-      "summary": "SBI Balanced Hybrid Fund is an open-ended Balanced Hybrid mutual fund offered by SBI Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and maintaining a steady 40%-60% structural balance between equities and debt securities without arbitrage exposure.\nUnder our multi-agency quantitative framework, the fund ranks #5 in the Balanced Hybrid peer category with a composite score of 0.0/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nAs a relatively newly launched or seasoned scheme, full multi-year rolling CAGR track records are maturing over ongoing market cycles.\nStatistical risk parameters and annualized volatility are calibrating as the fund builds its historical trading series against the category benchmark.\nActive benchmark alpha and dual-market capture ratios (upside/downside) will compute once mandatory 36-month daily return histories conclude.\nAcross independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b92,157 Cr in AUM with a Direct TER of 1.13%.",
+      "summary": "SBI Balanced Hybrid Fund is an open-ended Balanced Hybrid mutual fund offered by SBI Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and maintaining a steady 40%-60% structural balance between equities and debt securities without arbitrage exposure.\nUnder our multi-agency quantitative framework, the fund ranks #5 in the Balanced Hybrid peer category with a composite score of 0.0/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nAs a relatively newly launched or seasoned scheme, full multi-year rolling CAGR track records are maturing over ongoing market cycles.\nStatistical risk parameters and annualized volatility are calibrating as the fund builds its historical trading series against the category benchmark.\nActive benchmark alpha and dual-market capture ratios (upside/downside) will compute once mandatory 36-month daily return histories conclude.\nAcross independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b92,157 Cr in AUM with a Direct TER of 1.12%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -4628,7 +4628,7 @@
       "downside_capture": 0.0,
       "capture_ratio": 0.0,
       "max_drawdown_3y": 3.19,
-      "direct_ter": 0.54,
+      "direct_ter": 0.53,
       "regular_ter": 2.05,
       "morningstar_rating": 5,
       "morningstar_medalist": null,
@@ -4647,9 +4647,9 @@
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.51% CAGR, 1-year return of 4.02%, since inception: 8.13% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 3.74% and a market Beta of 1.30, resulting in a Sharpe Ratio of 0.14 and Sortino Ratio of 0.20.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +0.68%, accompanied by an upside capture of 108% and downside capture of 0% (overall capture ratio: 0.00).",
-        "Across independent rating agencies, it is assigned 5\u2605 from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 2 from CRISIL, and a 79/100 score from 1 Finance, managing \u20b9936 Cr in AUM with a Direct TER of 0.54%."
+        "Across independent rating agencies, it is assigned 5\u2605 from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 2 from CRISIL, and a 79/100 score from 1 Finance, managing \u20b9936 Cr in AUM with a Direct TER of 0.53%."
       ],
-      "summary": "BARODA BNP PARIBAS CONSERVATIVE HYBRID FUND is an open-ended Conservative Hybrid mutual fund offered by Baroda BNP Paribas Mutual Fund, benchmarked against the CRISIL Hybrid 85+15 - Conservative Index and allocating 75%-90% to fixed-income debt instruments complemented by 10%-25% equity exposure for steady income.\nUnder our multi-agency quantitative framework, the fund ranks #7 in the Conservative Hybrid peer category with a composite score of 75.3/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.51% CAGR, 1-year return of 4.02%, since inception: 8.13% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 3.74% and a market Beta of 1.30, resulting in a Sharpe Ratio of 0.14 and Sortino Ratio of 0.20.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +0.68%, accompanied by an upside capture of 108% and downside capture of 0% (overall capture ratio: 0.00).\nAcross independent rating agencies, it is assigned 5\u2605 from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 2 from CRISIL, and a 79/100 score from 1 Finance, managing \u20b9936 Cr in AUM with a Direct TER of 0.54%.",
+      "summary": "BARODA BNP PARIBAS CONSERVATIVE HYBRID FUND is an open-ended Conservative Hybrid mutual fund offered by Baroda BNP Paribas Mutual Fund, benchmarked against the CRISIL Hybrid 85+15 - Conservative Index and allocating 75%-90% to fixed-income debt instruments complemented by 10%-25% equity exposure for steady income.\nUnder our multi-agency quantitative framework, the fund ranks #7 in the Conservative Hybrid peer category with a composite score of 75.3/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.51% CAGR, 1-year return of 4.02%, since inception: 8.13% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 3.74% and a market Beta of 1.30, resulting in a Sharpe Ratio of 0.14 and Sortino Ratio of 0.20.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +0.68%, accompanied by an upside capture of 108% and downside capture of 0% (overall capture ratio: 0.00).\nAcross independent rating agencies, it is assigned 5\u2605 from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 2 from CRISIL, and a 79/100 score from 1 Finance, managing \u20b9936 Cr in AUM with a Direct TER of 0.53%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -7213,8 +7213,8 @@
       "downside_capture": 54.04,
       "capture_ratio": 1.02,
       "max_drawdown_3y": 14.75,
-      "direct_ter": 1.11,
-      "regular_ter": 2.39,
+      "direct_ter": 1.12,
+      "regular_ter": 2.4,
       "morningstar_rating": 3,
       "morningstar_medalist": null,
       "valueresearch_rating": 2,
@@ -7232,9 +7232,9 @@
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 5.68% CAGR, 1-year return of 1.94%, 5-year CAGR of 8.37% CAGR, since inception: 7.77% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 8.43% and a market Beta of 0.52, resulting in a Sharpe Ratio of -0.16 and Sortino Ratio of -0.22.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of -1.28%, accompanied by an upside capture of 55% and downside capture of 54% (overall capture ratio: 1.02).",
-        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Above Average Risk] from Value Research, Unranked from CRISIL, and a 35/100 score from 1 Finance, managing \u20b93,345 Cr in AUM with a Direct TER of 1.11%."
+        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Above Average Risk] from Value Research, Unranked from CRISIL, and a 35/100 score from 1 Finance, managing \u20b93,345 Cr in AUM with a Direct TER of 1.12%."
       ],
-      "summary": "NJ Balanced Advantage Fund is an open-ended Dynamic Asset Allocation mutual fund offered by NJ Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and dynamically shifting allocations between equity and debt models based on market valuations and volatility cycles.\nUnder our multi-agency quantitative framework, the fund ranks #24 in the Dynamic Asset Allocation peer category with a composite score of 51.9/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 5.68% CAGR, 1-year return of 1.94%, 5-year CAGR of 8.37% CAGR, since inception: 7.77% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 8.43% and a market Beta of 0.52, resulting in a Sharpe Ratio of -0.16 and Sortino Ratio of -0.22.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -1.28%, accompanied by an upside capture of 55% and downside capture of 54% (overall capture ratio: 1.02).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Above Average Risk] from Value Research, Unranked from CRISIL, and a 35/100 score from 1 Finance, managing \u20b93,345 Cr in AUM with a Direct TER of 1.11%.",
+      "summary": "NJ Balanced Advantage Fund is an open-ended Dynamic Asset Allocation mutual fund offered by NJ Mutual Fund, benchmarked against the NIFTY 50 Hybrid Composite Debt 50:50 Index and dynamically shifting allocations between equity and debt models based on market valuations and volatility cycles.\nUnder our multi-agency quantitative framework, the fund ranks #24 in the Dynamic Asset Allocation peer category with a composite score of 51.9/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 5.68% CAGR, 1-year return of 1.94%, 5-year CAGR of 8.37% CAGR, since inception: 7.77% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 8.43% and a market Beta of 0.52, resulting in a Sharpe Ratio of -0.16 and Sortino Ratio of -0.22.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -1.28%, accompanied by an upside capture of 55% and downside capture of 54% (overall capture ratio: 1.02).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Above Average Risk] from Value Research, Unranked from CRISIL, and a 35/100 score from 1 Finance, managing \u20b93,345 Cr in AUM with a Direct TER of 1.12%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -8478,8 +8478,8 @@
       "downside_capture": 90.26,
       "capture_ratio": 1.04,
       "max_drawdown_3y": 17.7,
-      "direct_ter": 0.92,
-      "regular_ter": 1.97,
+      "direct_ter": 0.93,
+      "regular_ter": 1.98,
       "morningstar_rating": 4,
       "morningstar_medalist": null,
       "valueresearch_rating": 3,
@@ -8497,9 +8497,9 @@
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.00% CAGR, 1-year return of 1.87%, 5-year CAGR of 12.28% CAGR, since inception: 16.40% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 12.70% and a market Beta of 0.86, resulting in a Sharpe Ratio of 0.16 and Sortino Ratio of 0.22.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +0.94%, accompanied by an upside capture of 94% and downside capture of 90% (overall capture ratio: 1.04).",
-        "Across independent rating agencies, it is assigned 4\u2605 from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 3 from CRISIL, and a N/A score from 1 Finance, managing \u20b96,582 Cr in AUM with a Direct TER of 0.92%."
+        "Across independent rating agencies, it is assigned 4\u2605 from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 3 from CRISIL, and a N/A score from 1 Finance, managing \u20b96,582 Cr in AUM with a Direct TER of 0.93%."
       ],
-      "summary": "BANDHAN ELSS - Tax Saver Fund is an open-ended ELSS mutual fund offered by Bandhan Mutual Fund, benchmarked against the NIFTY 500 TRI and combining long-term equity wealth generation with tax savings under Section 80C through a 3-year statutory lock-in.\nUnder our multi-agency quantitative framework, the fund ranks #8 in the ELSS peer category with a composite score of 72.9/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.00% CAGR, 1-year return of 1.87%, 5-year CAGR of 12.28% CAGR, since inception: 16.40% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 12.70% and a market Beta of 0.86, resulting in a Sharpe Ratio of 0.16 and Sortino Ratio of 0.22.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +0.94%, accompanied by an upside capture of 94% and downside capture of 90% (overall capture ratio: 1.04).\nAcross independent rating agencies, it is assigned 4\u2605 from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 3 from CRISIL, and a N/A score from 1 Finance, managing \u20b96,582 Cr in AUM with a Direct TER of 0.92%.",
+      "summary": "BANDHAN ELSS - Tax Saver Fund is an open-ended ELSS mutual fund offered by Bandhan Mutual Fund, benchmarked against the NIFTY 500 TRI and combining long-term equity wealth generation with tax savings under Section 80C through a 3-year statutory lock-in.\nUnder our multi-agency quantitative framework, the fund ranks #8 in the ELSS peer category with a composite score of 72.9/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.00% CAGR, 1-year return of 1.87%, 5-year CAGR of 12.28% CAGR, since inception: 16.40% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 12.70% and a market Beta of 0.86, resulting in a Sharpe Ratio of 0.16 and Sortino Ratio of 0.22.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +0.94%, accompanied by an upside capture of 94% and downside capture of 90% (overall capture ratio: 1.04).\nAcross independent rating agencies, it is assigned 4\u2605 from Morningstar, 3\u2605 [Below Average Risk] from Value Research, Rank 3 from CRISIL, and a N/A score from 1 Finance, managing \u20b96,582 Cr in AUM with a Direct TER of 0.93%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -8918,8 +8918,8 @@
       "downside_capture": 93.51,
       "capture_ratio": 1.07,
       "max_drawdown_3y": 17.62,
-      "direct_ter": 1.2,
-      "regular_ter": 1.77,
+      "direct_ter": 1.21,
+      "regular_ter": 1.78,
       "morningstar_rating": 3,
       "morningstar_medalist": null,
       "valueresearch_rating": 3,
@@ -8937,9 +8937,9 @@
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.56% CAGR, 1-year return of 0.14%, 5-year CAGR of 11.18% CAGR, since inception: 14.60% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 13.01% and a market Beta of 0.87, resulting in a Sharpe Ratio of 0.20 and Sortino Ratio of 0.28.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +1.59%, accompanied by an upside capture of 100% and downside capture of 94% (overall capture ratio: 1.07).",
-        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Average Risk] from Value Research, Rank 3 from CRISIL, and a N/A score from 1 Finance, managing \u20b913,241 Cr in AUM with a Direct TER of 1.20%."
+        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Average Risk] from Value Research, Rank 3 from CRISIL, and a N/A score from 1 Finance, managing \u20b913,241 Cr in AUM with a Direct TER of 1.21%."
       ],
-      "summary": "ICICI Prudential ELSS - Tax Saver Fund is an open-ended ELSS mutual fund offered by ICICI Prudential Mutual Fund, benchmarked against the NIFTY 500 TRI and combining long-term equity wealth generation with tax savings under Section 80C through a 3-year statutory lock-in.\nUnder our multi-agency quantitative framework, the fund ranks #16 in the ELSS peer category with a composite score of 67.1/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.56% CAGR, 1-year return of 0.14%, 5-year CAGR of 11.18% CAGR, since inception: 14.60% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 13.01% and a market Beta of 0.87, resulting in a Sharpe Ratio of 0.20 and Sortino Ratio of 0.28.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +1.59%, accompanied by an upside capture of 100% and downside capture of 94% (overall capture ratio: 1.07).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Average Risk] from Value Research, Rank 3 from CRISIL, and a N/A score from 1 Finance, managing \u20b913,241 Cr in AUM with a Direct TER of 1.20%.",
+      "summary": "ICICI Prudential ELSS - Tax Saver Fund is an open-ended ELSS mutual fund offered by ICICI Prudential Mutual Fund, benchmarked against the NIFTY 500 TRI and combining long-term equity wealth generation with tax savings under Section 80C through a 3-year statutory lock-in.\nUnder our multi-agency quantitative framework, the fund ranks #16 in the ELSS peer category with a composite score of 67.1/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.56% CAGR, 1-year return of 0.14%, 5-year CAGR of 11.18% CAGR, since inception: 14.60% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 13.01% and a market Beta of 0.87, resulting in a Sharpe Ratio of 0.20 and Sortino Ratio of 0.28.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +1.59%, accompanied by an upside capture of 100% and downside capture of 94% (overall capture ratio: 1.07).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Average Risk] from Value Research, Rank 3 from CRISIL, and a N/A score from 1 Finance, managing \u20b913,241 Cr in AUM with a Direct TER of 1.21%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -9304,7 +9304,7 @@
       "capture_ratio": 1.05,
       "max_drawdown_3y": 18.32,
       "direct_ter": 1.65,
-      "regular_ter": 2.6,
+      "regular_ter": 2.59,
       "morningstar_rating": 3,
       "morningstar_medalist": null,
       "valueresearch_rating": 3,
@@ -10525,16 +10525,16 @@
       "one_finance_rank": "8/24",
       "advisorkhoj_volatility_rank": 4,
       "advisorkhoj_quartile": "Q1 (Lowest Volatility)",
-      "aum_cr": 56.5,
+      "aum_cr": 62.33,
       "summary_lines": [
         "PGIM India Equity Savings Fund is an open-ended Equity Savings mutual fund offered by PGIM India Mutual Fund, benchmarked against the NIFTY Equity Savings Index and combining hedged equity arbitrage, unhedged directional equity, and fixed-income debt for tax-efficient moderate growth.",
         "Under our multi-agency quantitative framework, the fund ranks #7 in the Equity Savings peer category with a composite score of 73.4/100, placing it in Tier 2 - Superior.",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 6.58% CAGR, 1-year return of 4.36%, 5-year CAGR of 6.53% CAGR, since inception: 7.99% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 2.96% and a market Beta of 0.19, resulting in a Sharpe Ratio of -0.14 and Sortino Ratio of -0.22.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of -0.35%, accompanied by an upside capture of 31% and downside capture of 10% (overall capture ratio: 3.05).",
-        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a 69/100 score from 1 Finance, managing \u20b956 Cr in AUM with a Direct TER of 1.11%."
+        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a 69/100 score from 1 Finance, managing \u20b962 Cr in AUM with a Direct TER of 1.11%."
       ],
-      "summary": "PGIM India Equity Savings Fund is an open-ended Equity Savings mutual fund offered by PGIM India Mutual Fund, benchmarked against the NIFTY Equity Savings Index and combining hedged equity arbitrage, unhedged directional equity, and fixed-income debt for tax-efficient moderate growth.\nUnder our multi-agency quantitative framework, the fund ranks #7 in the Equity Savings peer category with a composite score of 73.4/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 6.58% CAGR, 1-year return of 4.36%, 5-year CAGR of 6.53% CAGR, since inception: 7.99% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 2.96% and a market Beta of 0.19, resulting in a Sharpe Ratio of -0.14 and Sortino Ratio of -0.22.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -0.35%, accompanied by an upside capture of 31% and downside capture of 10% (overall capture ratio: 3.05).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a 69/100 score from 1 Finance, managing \u20b956 Cr in AUM with a Direct TER of 1.11%.",
+      "summary": "PGIM India Equity Savings Fund is an open-ended Equity Savings mutual fund offered by PGIM India Mutual Fund, benchmarked against the NIFTY Equity Savings Index and combining hedged equity arbitrage, unhedged directional equity, and fixed-income debt for tax-efficient moderate growth.\nUnder our multi-agency quantitative framework, the fund ranks #7 in the Equity Savings peer category with a composite score of 73.4/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 6.58% CAGR, 1-year return of 4.36%, 5-year CAGR of 6.53% CAGR, since inception: 7.99% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 2.96% and a market Beta of 0.19, resulting in a Sharpe Ratio of -0.14 and Sortino Ratio of -0.22.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -0.35%, accompanied by an upside capture of 31% and downside capture of 10% (overall capture ratio: 3.05).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a 69/100 score from 1 Finance, managing \u20b962 Cr in AUM with a Direct TER of 1.11%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -11559,7 +11559,7 @@
       "capture_ratio": 1.39,
       "max_drawdown_3y": 17.53,
       "direct_ter": 1.03,
-      "regular_ter": 2.25,
+      "regular_ter": 2.24,
       "morningstar_rating": 5,
       "morningstar_medalist": null,
       "valueresearch_rating": 4,
@@ -12164,7 +12164,7 @@
       "capture_ratio": 1.18,
       "max_drawdown_3y": 19.03,
       "direct_ter": 0.73,
-      "regular_ter": 2.15,
+      "regular_ter": 2.14,
       "morningstar_rating": 4,
       "morningstar_medalist": null,
       "valueresearch_rating": 4,
@@ -15574,7 +15574,7 @@
       "capture_ratio": 1.24,
       "max_drawdown_3y": 17.95,
       "direct_ter": 1.12,
-      "regular_ter": 2.22,
+      "regular_ter": 2.23,
       "morningstar_rating": 5,
       "morningstar_medalist": null,
       "valueresearch_rating": 5,
@@ -16135,16 +16135,16 @@
       "one_finance_rank": "15/33",
       "advisorkhoj_volatility_rank": 29,
       "advisorkhoj_quartile": "Q4 (Highest Volatility)",
-      "aum_cr": 3369.78,
+      "aum_cr": 3537.28,
       "summary_lines": [
         "Quant Large & Mid Cap Fund is an open-ended Large & Mid Cap mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY LargeMidcap 250 TRI and balancing established large-cap resilience with high-growth mid-cap opportunities across the top 250 universe.",
         "Under our multi-agency quantitative framework, the fund ranks #11 in the Large & Mid Cap peer category with a composite score of 65.1/100, placing it in Tier 2 - Superior.",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.49% CAGR, 1-year return of 7.16%, 5-year CAGR of 14.84% CAGR, since inception: 17.37% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 16.56% and a market Beta of 1.00, resulting in a Sharpe Ratio of 0.15 and Sortino Ratio of 0.21.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +0.44%, accompanied by an upside capture of 107% and downside capture of 105% (overall capture ratio: 1.01).",
-        "Across independent rating agencies, it is assigned 4\u2605 from Morningstar, 3\u2605 [High Risk] from Value Research, Rank 2 from CRISIL, and a 69/100 score from 1 Finance, managing \u20b93,370 Cr in AUM with a Direct TER of 1.23%."
+        "Across independent rating agencies, it is assigned 4\u2605 from Morningstar, 3\u2605 [High Risk] from Value Research, Rank 2 from CRISIL, and a 69/100 score from 1 Finance, managing \u20b93,537 Cr in AUM with a Direct TER of 1.23%."
       ],
-      "summary": "Quant Large & Mid Cap Fund is an open-ended Large & Mid Cap mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY LargeMidcap 250 TRI and balancing established large-cap resilience with high-growth mid-cap opportunities across the top 250 universe.\nUnder our multi-agency quantitative framework, the fund ranks #11 in the Large & Mid Cap peer category with a composite score of 65.1/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.49% CAGR, 1-year return of 7.16%, 5-year CAGR of 14.84% CAGR, since inception: 17.37% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 16.56% and a market Beta of 1.00, resulting in a Sharpe Ratio of 0.15 and Sortino Ratio of 0.21.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +0.44%, accompanied by an upside capture of 107% and downside capture of 105% (overall capture ratio: 1.01).\nAcross independent rating agencies, it is assigned 4\u2605 from Morningstar, 3\u2605 [High Risk] from Value Research, Rank 2 from CRISIL, and a 69/100 score from 1 Finance, managing \u20b93,370 Cr in AUM with a Direct TER of 1.23%.",
+      "summary": "Quant Large & Mid Cap Fund is an open-ended Large & Mid Cap mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY LargeMidcap 250 TRI and balancing established large-cap resilience with high-growth mid-cap opportunities across the top 250 universe.\nUnder our multi-agency quantitative framework, the fund ranks #11 in the Large & Mid Cap peer category with a composite score of 65.1/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.49% CAGR, 1-year return of 7.16%, 5-year CAGR of 14.84% CAGR, since inception: 17.37% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 16.56% and a market Beta of 1.00, resulting in a Sharpe Ratio of 0.15 and Sortino Ratio of 0.21.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +0.44%, accompanied by an upside capture of 107% and downside capture of 105% (overall capture ratio: 1.01).\nAcross independent rating agencies, it is assigned 4\u2605 from Morningstar, 3\u2605 [High Risk] from Value Research, Rank 2 from CRISIL, and a 69/100 score from 1 Finance, managing \u20b93,537 Cr in AUM with a Direct TER of 1.23%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -16288,7 +16288,7 @@
       "downside_capture": 96.72,
       "capture_ratio": 1.08,
       "max_drawdown_3y": 16.83,
-      "direct_ter": 1.47,
+      "direct_ter": 1.46,
       "regular_ter": 2.21,
       "morningstar_rating": 3,
       "morningstar_medalist": null,
@@ -16307,9 +16307,9 @@
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 11.00% CAGR, 1-year return of 0.11%, 5-year CAGR of 13.77% CAGR, since inception: 13.54% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 14.87% and a market Beta of 0.97, resulting in a Sharpe Ratio of 0.27 and Sortino Ratio of 0.37.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +2.00%, accompanied by an upside capture of 105% and downside capture of 97% (overall capture ratio: 1.08).",
-        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Average Risk] from Value Research, Rank 3 from CRISIL, and a 59/100 score from 1 Finance, managing \u20b97,338 Cr in AUM with a Direct TER of 1.47%."
+        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Average Risk] from Value Research, Rank 3 from CRISIL, and a 59/100 score from 1 Finance, managing \u20b97,338 Cr in AUM with a Direct TER of 1.46%."
       ],
-      "summary": "Nippon India Vision Large & Mid Cap Fund is an open-ended Large & Mid Cap mutual fund offered by Nippon India Mutual Fund, benchmarked against the NIFTY LargeMidcap 250 TRI and balancing established large-cap resilience with high-growth mid-cap opportunities across the top 250 universe.\nUnder our multi-agency quantitative framework, the fund ranks #14 in the Large & Mid Cap peer category with a composite score of 62.1/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 11.00% CAGR, 1-year return of 0.11%, 5-year CAGR of 13.77% CAGR, since inception: 13.54% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 14.87% and a market Beta of 0.97, resulting in a Sharpe Ratio of 0.27 and Sortino Ratio of 0.37.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +2.00%, accompanied by an upside capture of 105% and downside capture of 97% (overall capture ratio: 1.08).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Average Risk] from Value Research, Rank 3 from CRISIL, and a 59/100 score from 1 Finance, managing \u20b97,338 Cr in AUM with a Direct TER of 1.47%.",
+      "summary": "Nippon India Vision Large & Mid Cap Fund is an open-ended Large & Mid Cap mutual fund offered by Nippon India Mutual Fund, benchmarked against the NIFTY LargeMidcap 250 TRI and balancing established large-cap resilience with high-growth mid-cap opportunities across the top 250 universe.\nUnder our multi-agency quantitative framework, the fund ranks #14 in the Large & Mid Cap peer category with a composite score of 62.1/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 11.00% CAGR, 1-year return of 0.11%, 5-year CAGR of 13.77% CAGR, since inception: 13.54% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 14.87% and a market Beta of 0.97, resulting in a Sharpe Ratio of 0.27 and Sortino Ratio of 0.37.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +2.00%, accompanied by an upside capture of 105% and downside capture of 97% (overall capture ratio: 1.08).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 3\u2605 [Average Risk] from Value Research, Rank 3 from CRISIL, and a 59/100 score from 1 Finance, managing \u20b97,338 Cr in AUM with a Direct TER of 1.46%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -18158,8 +18158,8 @@
       "downside_capture": 87.11,
       "capture_ratio": 1.06,
       "max_drawdown_3y": 15.44,
-      "direct_ter": 0.84,
-      "regular_ter": 1.46,
+      "direct_ter": 0.85,
+      "regular_ter": 1.47,
       "morningstar_rating": 4,
       "morningstar_medalist": null,
       "valueresearch_rating": 3,
@@ -18177,9 +18177,9 @@
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 8.79% CAGR, 1-year return of 1.19%, 5-year CAGR of 10.93% CAGR, since inception: 14.23% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 12.88% and a market Beta of 0.90, resulting in a Sharpe Ratio of 0.14 and Sortino Ratio of 0.20.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +1.31%, accompanied by an upside capture of 93% and downside capture of 87% (overall capture ratio: 1.06).",
-        "Across independent rating agencies, it is assigned 4\u2605 from Morningstar, 3\u2605 [Low Risk] from Value Research, Rank 3 from CRISIL, and a 73/100 score from 1 Finance, managing \u20b952,416 Cr in AUM with a Direct TER of 0.84%."
+        "Across independent rating agencies, it is assigned 4\u2605 from Morningstar, 3\u2605 [Low Risk] from Value Research, Rank 3 from CRISIL, and a 73/100 score from 1 Finance, managing \u20b952,416 Cr in AUM with a Direct TER of 0.85%."
       ],
-      "summary": "SBI Large Cap Fund is an open-ended Large Cap mutual fund offered by SBI Mutual Fund, benchmarked against the NIFTY 100 TRI and investing primarily in top-100 blue-chip market leaders with proven balance sheet stability.\nUnder our multi-agency quantitative framework, the fund ranks #11 in the Large Cap peer category with a composite score of 73.0/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 8.79% CAGR, 1-year return of 1.19%, 5-year CAGR of 10.93% CAGR, since inception: 14.23% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 12.88% and a market Beta of 0.90, resulting in a Sharpe Ratio of 0.14 and Sortino Ratio of 0.20.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +1.31%, accompanied by an upside capture of 93% and downside capture of 87% (overall capture ratio: 1.06).\nAcross independent rating agencies, it is assigned 4\u2605 from Morningstar, 3\u2605 [Low Risk] from Value Research, Rank 3 from CRISIL, and a 73/100 score from 1 Finance, managing \u20b952,416 Cr in AUM with a Direct TER of 0.84%.",
+      "summary": "SBI Large Cap Fund is an open-ended Large Cap mutual fund offered by SBI Mutual Fund, benchmarked against the NIFTY 100 TRI and investing primarily in top-100 blue-chip market leaders with proven balance sheet stability.\nUnder our multi-agency quantitative framework, the fund ranks #11 in the Large Cap peer category with a composite score of 73.0/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 8.79% CAGR, 1-year return of 1.19%, 5-year CAGR of 10.93% CAGR, since inception: 14.23% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 12.88% and a market Beta of 0.90, resulting in a Sharpe Ratio of 0.14 and Sortino Ratio of 0.20.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +1.31%, accompanied by an upside capture of 93% and downside capture of 87% (overall capture ratio: 1.06).\nAcross independent rating agencies, it is assigned 4\u2605 from Morningstar, 3\u2605 [Low Risk] from Value Research, Rank 3 from CRISIL, and a 73/100 score from 1 Finance, managing \u20b952,416 Cr in AUM with a Direct TER of 0.85%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -19589,7 +19589,7 @@
       "capture_ratio": 1.21,
       "max_drawdown_3y": 20.06,
       "direct_ter": 0.69,
-      "regular_ter": 1.85,
+      "regular_ter": 1.84,
       "morningstar_rating": 5,
       "morningstar_medalist": null,
       "valueresearch_rating": 5,
@@ -19600,16 +19600,16 @@
       "one_finance_rank": "7/31",
       "advisorkhoj_volatility_rank": 18,
       "advisorkhoj_quartile": "Q3 (Moderate-High)",
-      "aum_cr": 18724.52,
+      "aum_cr": 20753.35,
       "summary_lines": [
         "Edelweiss Mid Cap Fund is an open-ended Mid Cap mutual fund offered by Edelweiss Mutual Fund, benchmarked against the NIFTY Midcap 150 TRI and targeting high-growth emerging leaders positioned in the 101st-250th market capitalization segment.",
         "Under our multi-agency quantitative framework, the fund ranks #3 in the Mid Cap peer category with a composite score of 83.4/100, placing it in BEST (Tier 1 - Elite).",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 15.54% CAGR, 1-year return of 2.96%, 5-year CAGR of 17.85% CAGR, since inception: 19.46% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 16.68% and a market Beta of 0.95, resulting in a Sharpe Ratio of 0.51 and Sortino Ratio of 0.70.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +5.19%, accompanied by an upside capture of 110% and downside capture of 91% (overall capture ratio: 1.21).",
-        "Across independent rating agencies, it is assigned 5\u2605 from Morningstar, 5\u2605 [Below Average Risk] from Value Research, Rank 2 from CRISIL, and a 66/100 score from 1 Finance, managing \u20b918,725 Cr in AUM with a Direct TER of 0.69%."
+        "Across independent rating agencies, it is assigned 5\u2605 from Morningstar, 5\u2605 [Below Average Risk] from Value Research, Rank 2 from CRISIL, and a 66/100 score from 1 Finance, managing \u20b920,753 Cr in AUM with a Direct TER of 0.69%."
       ],
-      "summary": "Edelweiss Mid Cap Fund is an open-ended Mid Cap mutual fund offered by Edelweiss Mutual Fund, benchmarked against the NIFTY Midcap 150 TRI and targeting high-growth emerging leaders positioned in the 101st-250th market capitalization segment.\nUnder our multi-agency quantitative framework, the fund ranks #3 in the Mid Cap peer category with a composite score of 83.4/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 15.54% CAGR, 1-year return of 2.96%, 5-year CAGR of 17.85% CAGR, since inception: 19.46% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 16.68% and a market Beta of 0.95, resulting in a Sharpe Ratio of 0.51 and Sortino Ratio of 0.70.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +5.19%, accompanied by an upside capture of 110% and downside capture of 91% (overall capture ratio: 1.21).\nAcross independent rating agencies, it is assigned 5\u2605 from Morningstar, 5\u2605 [Below Average Risk] from Value Research, Rank 2 from CRISIL, and a 66/100 score from 1 Finance, managing \u20b918,725 Cr in AUM with a Direct TER of 0.69%.",
+      "summary": "Edelweiss Mid Cap Fund is an open-ended Mid Cap mutual fund offered by Edelweiss Mutual Fund, benchmarked against the NIFTY Midcap 150 TRI and targeting high-growth emerging leaders positioned in the 101st-250th market capitalization segment.\nUnder our multi-agency quantitative framework, the fund ranks #3 in the Mid Cap peer category with a composite score of 83.4/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 15.54% CAGR, 1-year return of 2.96%, 5-year CAGR of 17.85% CAGR, since inception: 19.46% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 16.68% and a market Beta of 0.95, resulting in a Sharpe Ratio of 0.51 and Sortino Ratio of 0.70.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +5.19%, accompanied by an upside capture of 110% and downside capture of 91% (overall capture ratio: 1.21).\nAcross independent rating agencies, it is assigned 5\u2605 from Morningstar, 5\u2605 [Below Average Risk] from Value Research, Rank 2 from CRISIL, and a 66/100 score from 1 Finance, managing \u20b920,753 Cr in AUM with a Direct TER of 0.69%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -20700,16 +20700,16 @@
       "one_finance_rank": "14/31",
       "advisorkhoj_volatility_rank": 21,
       "advisorkhoj_quartile": "Q3 (Moderate-High)",
-      "aum_cr": 7477.7,
+      "aum_cr": 7669.78,
       "summary_lines": [
         "Quant Mid Cap Fund is an open-ended Mid Cap mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY Midcap 150 TRI and targeting high-growth emerging leaders positioned in the 101st-250th market capitalization segment.",
         "Under our multi-agency quantitative framework, the fund ranks #23 in the Mid Cap peer category with a composite score of 51.0/100, placing it in Tier 3 - Average.",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 5.82% CAGR, 1-year return of 0.12%, 5-year CAGR of 14.13% CAGR, since inception: 15.82% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 16.95% and a market Beta of 0.89, resulting in a Sharpe Ratio of -0.07 and Sortino Ratio of -0.09.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of -4.26%, accompanied by an upside capture of 70% and downside capture of 88% (overall capture ratio: 0.80).",
-        "Across independent rating agencies, it is assigned 4\u2605 from Morningstar, 2\u2605 [High Risk] from Value Research, Rank 5 from CRISIL, and a 63/100 score from 1 Finance, managing \u20b97,478 Cr in AUM with a Direct TER of 1.18%."
+        "Across independent rating agencies, it is assigned 4\u2605 from Morningstar, 2\u2605 [High Risk] from Value Research, Rank 5 from CRISIL, and a 63/100 score from 1 Finance, managing \u20b97,670 Cr in AUM with a Direct TER of 1.18%."
       ],
-      "summary": "Quant Mid Cap Fund is an open-ended Mid Cap mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY Midcap 150 TRI and targeting high-growth emerging leaders positioned in the 101st-250th market capitalization segment.\nUnder our multi-agency quantitative framework, the fund ranks #23 in the Mid Cap peer category with a composite score of 51.0/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 5.82% CAGR, 1-year return of 0.12%, 5-year CAGR of 14.13% CAGR, since inception: 15.82% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 16.95% and a market Beta of 0.89, resulting in a Sharpe Ratio of -0.07 and Sortino Ratio of -0.09.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -4.26%, accompanied by an upside capture of 70% and downside capture of 88% (overall capture ratio: 0.80).\nAcross independent rating agencies, it is assigned 4\u2605 from Morningstar, 2\u2605 [High Risk] from Value Research, Rank 5 from CRISIL, and a 63/100 score from 1 Finance, managing \u20b97,478 Cr in AUM with a Direct TER of 1.18%.",
+      "summary": "Quant Mid Cap Fund is an open-ended Mid Cap mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY Midcap 150 TRI and targeting high-growth emerging leaders positioned in the 101st-250th market capitalization segment.\nUnder our multi-agency quantitative framework, the fund ranks #23 in the Mid Cap peer category with a composite score of 51.0/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 5.82% CAGR, 1-year return of 0.12%, 5-year CAGR of 14.13% CAGR, since inception: 15.82% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 16.95% and a market Beta of 0.89, resulting in a Sharpe Ratio of -0.07 and Sortino Ratio of -0.09.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -4.26%, accompanied by an upside capture of 70% and downside capture of 88% (overall capture ratio: 0.80).\nAcross independent rating agencies, it is assigned 4\u2605 from Morningstar, 2\u2605 [High Risk] from Value Research, Rank 5 from CRISIL, and a 63/100 score from 1 Finance, managing \u20b97,670 Cr in AUM with a Direct TER of 1.18%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -21635,16 +21635,16 @@
       "one_finance_rank": "5/30",
       "advisorkhoj_volatility_rank": 24,
       "advisorkhoj_quartile": "Q3 (Moderate-High)",
-      "aum_cr": 6685.48,
+      "aum_cr": 6789.44,
       "summary_lines": [
         "Quant Multi Asset Allocation Fund is an open-ended Multi Asset Allocation mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY 500 + Debt + Gold Composite Index and diversifying across at least three distinct asset classes (equity, debt, and gold/commodities) with minimum 10% allocation each.",
         "Under our multi-agency quantitative framework, the fund ranks #7 in the Multi Asset Allocation peer category with a composite score of 78.7/100, placing it in BEST (Tier 1 - Elite).",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 15.09% CAGR, 1-year return of -0.14%, 5-year CAGR of 16.64% CAGR, since inception: 14.90% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 11.33% and a market Beta of 0.60, resulting in a Sharpe Ratio of 0.71 and Sortino Ratio of 1.03.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +8.38%, accompanied by an upside capture of 74% and downside capture of 25% (overall capture ratio: 2.96).",
-        "Across independent rating agencies, it is assigned Unrated from Morningstar, 5\u2605 [High Risk] from Value Research, Unranked from CRISIL, and a 72/100 score from 1 Finance, managing \u20b96,685 Cr in AUM with a Direct TER of 1.18%."
+        "Across independent rating agencies, it is assigned Unrated from Morningstar, 5\u2605 [High Risk] from Value Research, Unranked from CRISIL, and a 72/100 score from 1 Finance, managing \u20b96,789 Cr in AUM with a Direct TER of 1.18%."
       ],
-      "summary": "Quant Multi Asset Allocation Fund is an open-ended Multi Asset Allocation mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY 500 + Debt + Gold Composite Index and diversifying across at least three distinct asset classes (equity, debt, and gold/commodities) with minimum 10% allocation each.\nUnder our multi-agency quantitative framework, the fund ranks #7 in the Multi Asset Allocation peer category with a composite score of 78.7/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 15.09% CAGR, 1-year return of -0.14%, 5-year CAGR of 16.64% CAGR, since inception: 14.90% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 11.33% and a market Beta of 0.60, resulting in a Sharpe Ratio of 0.71 and Sortino Ratio of 1.03.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +8.38%, accompanied by an upside capture of 74% and downside capture of 25% (overall capture ratio: 2.96).\nAcross independent rating agencies, it is assigned Unrated from Morningstar, 5\u2605 [High Risk] from Value Research, Unranked from CRISIL, and a 72/100 score from 1 Finance, managing \u20b96,685 Cr in AUM with a Direct TER of 1.18%.",
+      "summary": "Quant Multi Asset Allocation Fund is an open-ended Multi Asset Allocation mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY 500 + Debt + Gold Composite Index and diversifying across at least three distinct asset classes (equity, debt, and gold/commodities) with minimum 10% allocation each.\nUnder our multi-agency quantitative framework, the fund ranks #7 in the Multi Asset Allocation peer category with a composite score of 78.7/100, placing it in BEST (Tier 1 - Elite).\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 15.09% CAGR, 1-year return of -0.14%, 5-year CAGR of 16.64% CAGR, since inception: 14.90% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 11.33% and a market Beta of 0.60, resulting in a Sharpe Ratio of 0.71 and Sortino Ratio of 1.03.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +8.38%, accompanied by an upside capture of 74% and downside capture of 25% (overall capture ratio: 2.96).\nAcross independent rating agencies, it is assigned Unrated from Morningstar, 5\u2605 [High Risk] from Value Research, Unranked from CRISIL, and a 72/100 score from 1 Finance, managing \u20b96,789 Cr in AUM with a Direct TER of 1.18%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -21733,7 +21733,7 @@
       "downside_capture": 49.79,
       "capture_ratio": 1.54,
       "max_drawdown_3y": 11.03,
-      "direct_ter": 0.87,
+      "direct_ter": 0.88,
       "regular_ter": 1.81,
       "morningstar_rating": null,
       "morningstar_medalist": null,
@@ -21752,9 +21752,9 @@
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 11.27% CAGR, 1-year return of -1.04%, 5-year CAGR of 13.52% CAGR, since inception: 9.81% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 9.76% and a market Beta of 0.63, resulting in a Sharpe Ratio of 0.44 and Sortino Ratio of 0.62.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +4.39%, accompanied by an upside capture of 76% and downside capture of 50% (overall capture ratio: 1.54).",
-        "Across independent rating agencies, it is assigned Unrated from Morningstar, 3\u2605 [Average Risk] from Value Research, Unranked from CRISIL, and a 53/100 score from 1 Finance, managing \u20b96,819 Cr in AUM with a Direct TER of 0.87%."
+        "Across independent rating agencies, it is assigned Unrated from Morningstar, 3\u2605 [Average Risk] from Value Research, Unranked from CRISIL, and a 53/100 score from 1 Finance, managing \u20b96,819 Cr in AUM with a Direct TER of 0.88%."
       ],
-      "summary": "UTI Multi Asset Allocation Fund is an open-ended Multi Asset Allocation mutual fund offered by UTI Mutual Fund, benchmarked against the NIFTY 500 + Debt + Gold Composite Index and diversifying across at least three distinct asset classes (equity, debt, and gold/commodities) with minimum 10% allocation each.\nUnder our multi-agency quantitative framework, the fund ranks #9 in the Multi Asset Allocation peer category with a composite score of 62.2/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 11.27% CAGR, 1-year return of -1.04%, 5-year CAGR of 13.52% CAGR, since inception: 9.81% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 9.76% and a market Beta of 0.63, resulting in a Sharpe Ratio of 0.44 and Sortino Ratio of 0.62.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +4.39%, accompanied by an upside capture of 76% and downside capture of 50% (overall capture ratio: 1.54).\nAcross independent rating agencies, it is assigned Unrated from Morningstar, 3\u2605 [Average Risk] from Value Research, Unranked from CRISIL, and a 53/100 score from 1 Finance, managing \u20b96,819 Cr in AUM with a Direct TER of 0.87%.",
+      "summary": "UTI Multi Asset Allocation Fund is an open-ended Multi Asset Allocation mutual fund offered by UTI Mutual Fund, benchmarked against the NIFTY 500 + Debt + Gold Composite Index and diversifying across at least three distinct asset classes (equity, debt, and gold/commodities) with minimum 10% allocation each.\nUnder our multi-agency quantitative framework, the fund ranks #9 in the Multi Asset Allocation peer category with a composite score of 62.2/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 11.27% CAGR, 1-year return of -1.04%, 5-year CAGR of 13.52% CAGR, since inception: 9.81% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 9.76% and a market Beta of 0.63, resulting in a Sharpe Ratio of 0.44 and Sortino Ratio of 0.62.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +4.39%, accompanied by an upside capture of 76% and downside capture of 50% (overall capture ratio: 1.54).\nAcross independent rating agencies, it is assigned Unrated from Morningstar, 3\u2605 [Average Risk] from Value Research, Unranked from CRISIL, and a 53/100 score from 1 Finance, managing \u20b96,819 Cr in AUM with a Direct TER of 0.88%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -22613,7 +22613,7 @@
       "downside_capture": 34.84,
       "capture_ratio": 1.98,
       "max_drawdown_3y": 12.42,
-      "direct_ter": 1.28,
+      "direct_ter": 1.27,
       "regular_ter": 2.41,
       "morningstar_rating": null,
       "morningstar_medalist": null,
@@ -22632,9 +22632,9 @@
         "The scheme has delivered a 1-year trailing return of 2.81% (since inception: 9.80% CAGR), while longer 3-year rolling horizons are steadily maturing.",
         "From a risk perspective, it displays an annualized volatility of 11.01% and a market Beta of 0.66, resulting in a Sharpe Ratio of N/A and Sortino Ratio of N/A.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +6.96%, accompanied by an upside capture of 69% and downside capture of 35% (overall capture ratio: 1.98).",
-        "Across independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a 45/100 score from 1 Finance, managing \u20b91,019 Cr in AUM with a Direct TER of 1.28%."
+        "Across independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a 45/100 score from 1 Finance, managing \u20b91,019 Cr in AUM with a Direct TER of 1.27%."
       ],
-      "summary": "Union Multi Asset Allocation Fund is an open-ended Multi Asset Allocation mutual fund offered by Union Mutual Fund, benchmarked against the NIFTY 500 + Debt + Gold Composite Index and diversifying across at least three distinct asset classes (equity, debt, and gold/commodities) with minimum 10% allocation each.\nUnder our multi-agency quantitative framework, the fund ranks #26 in the Multi Asset Allocation peer category with a composite score of 28.5/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nThe scheme has delivered a 1-year trailing return of 2.81% (since inception: 9.80% CAGR), while longer 3-year rolling horizons are steadily maturing.\nFrom a risk perspective, it displays an annualized volatility of 11.01% and a market Beta of 0.66, resulting in a Sharpe Ratio of N/A and Sortino Ratio of N/A.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +6.96%, accompanied by an upside capture of 69% and downside capture of 35% (overall capture ratio: 1.98).\nAcross independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a 45/100 score from 1 Finance, managing \u20b91,019 Cr in AUM with a Direct TER of 1.28%.",
+      "summary": "Union Multi Asset Allocation Fund is an open-ended Multi Asset Allocation mutual fund offered by Union Mutual Fund, benchmarked against the NIFTY 500 + Debt + Gold Composite Index and diversifying across at least three distinct asset classes (equity, debt, and gold/commodities) with minimum 10% allocation each.\nUnder our multi-agency quantitative framework, the fund ranks #26 in the Multi Asset Allocation peer category with a composite score of 28.5/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nThe scheme has delivered a 1-year trailing return of 2.81% (since inception: 9.80% CAGR), while longer 3-year rolling horizons are steadily maturing.\nFrom a risk perspective, it displays an annualized volatility of 11.01% and a market Beta of 0.66, resulting in a Sharpe Ratio of N/A and Sortino Ratio of N/A.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +6.96%, accompanied by an upside capture of 69% and downside capture of 35% (overall capture ratio: 1.98).\nAcross independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a 45/100 score from 1 Finance, managing \u20b91,019 Cr in AUM with a Direct TER of 1.27%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -24648,7 +24648,7 @@
       "downside_capture": 107.46,
       "capture_ratio": 0.83,
       "max_drawdown_3y": 25.3,
-      "direct_ter": 1.05,
+      "direct_ter": 1.06,
       "regular_ter": 2.0,
       "morningstar_rating": 3,
       "morningstar_medalist": null,
@@ -24660,16 +24660,16 @@
       "one_finance_rank": "3/32",
       "advisorkhoj_volatility_rank": 31,
       "advisorkhoj_quartile": "Q4 (Highest Volatility)",
-      "aum_cr": 7202.06,
+      "aum_cr": 7568.0,
       "summary_lines": [
         "Quant Multi Cap Fund is an open-ended Multi Cap mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY 500 Multicap 50:25:25 TRI and maintaining a disciplined minimum 25% mandatory allocation across large, mid, and small cap market tiers.",
         "Under our multi-agency quantitative framework, the fund ranks #25 in the Multi Cap peer category with a composite score of 42.0/100, placing it in Tier 4 - Below Average.",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 5.70% CAGR, 1-year return of 5.82%, 5-year CAGR of 10.68% CAGR, since inception: 17.57% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 17.01% and a market Beta of 1.01, resulting in a Sharpe Ratio of -0.08 and Sortino Ratio of -0.10.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of -5.04%, accompanied by an upside capture of 89% and downside capture of 107% (overall capture ratio: 0.83).",
-        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 1\u2605 [High Risk] from Value Research, Rank 4 from CRISIL, and a 68/100 score from 1 Finance, managing \u20b97,202 Cr in AUM with a Direct TER of 1.05%."
+        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 1\u2605 [High Risk] from Value Research, Rank 4 from CRISIL, and a 68/100 score from 1 Finance, managing \u20b97,568 Cr in AUM with a Direct TER of 1.06%."
       ],
-      "summary": "Quant Multi Cap Fund is an open-ended Multi Cap mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY 500 Multicap 50:25:25 TRI and maintaining a disciplined minimum 25% mandatory allocation across large, mid, and small cap market tiers.\nUnder our multi-agency quantitative framework, the fund ranks #25 in the Multi Cap peer category with a composite score of 42.0/100, placing it in Tier 4 - Below Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 5.70% CAGR, 1-year return of 5.82%, 5-year CAGR of 10.68% CAGR, since inception: 17.57% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 17.01% and a market Beta of 1.01, resulting in a Sharpe Ratio of -0.08 and Sortino Ratio of -0.10.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -5.04%, accompanied by an upside capture of 89% and downside capture of 107% (overall capture ratio: 0.83).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 1\u2605 [High Risk] from Value Research, Rank 4 from CRISIL, and a 68/100 score from 1 Finance, managing \u20b97,202 Cr in AUM with a Direct TER of 1.05%.",
+      "summary": "Quant Multi Cap Fund is an open-ended Multi Cap mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY 500 Multicap 50:25:25 TRI and maintaining a disciplined minimum 25% mandatory allocation across large, mid, and small cap market tiers.\nUnder our multi-agency quantitative framework, the fund ranks #25 in the Multi Cap peer category with a composite score of 42.0/100, placing it in Tier 4 - Below Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 5.70% CAGR, 1-year return of 5.82%, 5-year CAGR of 10.68% CAGR, since inception: 17.57% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 17.01% and a market Beta of 1.01, resulting in a Sharpe Ratio of -0.08 and Sortino Ratio of -0.10.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -5.04%, accompanied by an upside capture of 89% and downside capture of 107% (overall capture ratio: 0.83).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 1\u2605 [High Risk] from Value Research, Rank 4 from CRISIL, and a 68/100 score from 1 Finance, managing \u20b97,568 Cr in AUM with a Direct TER of 1.06%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -25375,16 +25375,16 @@
       "one_finance_rank": "10/31",
       "advisorkhoj_volatility_rank": 23,
       "advisorkhoj_quartile": "Q3 (Moderate-High)",
-      "aum_cr": 33809.27,
+      "aum_cr": 35265.52,
       "summary_lines": [
         "Quant Small Cap Fund is an open-ended Small Cap mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY Smallcap 250 TRI and seeking rapid capital appreciation through high-potential companies ranked 251st and beyond.",
         "Under our multi-agency quantitative framework, the fund ranks #6 in the Small Cap peer category with a composite score of 74.8/100, placing it in Tier 2 - Superior.",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 11.32% CAGR, 1-year return of 11.98%, 5-year CAGR of 18.08% CAGR, since inception: 17.06% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 17.67% and a market Beta of 0.88, resulting in a Sharpe Ratio of 0.24 and Sortino Ratio of 0.33.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +2.25%, accompanied by an upside capture of 87% and downside capture of 83% (overall capture ratio: 1.05).",
-        "Across independent rating agencies, it is assigned 5\u2605 from Morningstar, 4\u2605 [Above Average Risk] from Value Research, Rank 3 from CRISIL, and a 69/100 score from 1 Finance, managing \u20b933,809 Cr in AUM with a Direct TER of 0.92%."
+        "Across independent rating agencies, it is assigned 5\u2605 from Morningstar, 4\u2605 [Above Average Risk] from Value Research, Rank 3 from CRISIL, and a 69/100 score from 1 Finance, managing \u20b935,266 Cr in AUM with a Direct TER of 0.92%."
       ],
-      "summary": "Quant Small Cap Fund is an open-ended Small Cap mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY Smallcap 250 TRI and seeking rapid capital appreciation through high-potential companies ranked 251st and beyond.\nUnder our multi-agency quantitative framework, the fund ranks #6 in the Small Cap peer category with a composite score of 74.8/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 11.32% CAGR, 1-year return of 11.98%, 5-year CAGR of 18.08% CAGR, since inception: 17.06% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 17.67% and a market Beta of 0.88, resulting in a Sharpe Ratio of 0.24 and Sortino Ratio of 0.33.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +2.25%, accompanied by an upside capture of 87% and downside capture of 83% (overall capture ratio: 1.05).\nAcross independent rating agencies, it is assigned 5\u2605 from Morningstar, 4\u2605 [Above Average Risk] from Value Research, Rank 3 from CRISIL, and a 69/100 score from 1 Finance, managing \u20b933,809 Cr in AUM with a Direct TER of 0.92%.",
+      "summary": "Quant Small Cap Fund is an open-ended Small Cap mutual fund offered by quant Mutual Fund, benchmarked against the NIFTY Smallcap 250 TRI and seeking rapid capital appreciation through high-potential companies ranked 251st and beyond.\nUnder our multi-agency quantitative framework, the fund ranks #6 in the Small Cap peer category with a composite score of 74.8/100, placing it in Tier 2 - Superior.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 11.32% CAGR, 1-year return of 11.98%, 5-year CAGR of 18.08% CAGR, since inception: 17.06% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 17.67% and a market Beta of 0.88, resulting in a Sharpe Ratio of 0.24 and Sortino Ratio of 0.33.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +2.25%, accompanied by an upside capture of 87% and downside capture of 83% (overall capture ratio: 1.05).\nAcross independent rating agencies, it is assigned 5\u2605 from Morningstar, 4\u2605 [Above Average Risk] from Value Research, Rank 3 from CRISIL, and a 69/100 score from 1 Finance, managing \u20b935,266 Cr in AUM with a Direct TER of 0.92%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -26078,8 +26078,8 @@
       "downside_capture": 81.18,
       "capture_ratio": 0.89,
       "max_drawdown_3y": 22.16,
-      "direct_ter": 1.14,
-      "regular_ter": 2.06,
+      "direct_ter": 1.17,
+      "regular_ter": 2.07,
       "morningstar_rating": 3,
       "morningstar_medalist": null,
       "valueresearch_rating": 2,
@@ -26097,9 +26097,9 @@
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.34% CAGR, 1-year return of 3.77%, 5-year CAGR of 13.25% CAGR, since inception: 16.17% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 14.48% and a market Beta of 0.72, resulting in a Sharpe Ratio of 0.02 and Sortino Ratio of 0.03.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of -1.24%, accompanied by an upside capture of 72% and downside capture of 81% (overall capture ratio: 0.89).",
-        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Low Risk] from Value Research, Rank 4 from CRISIL, and a 64/100 score from 1 Finance, managing \u20b99,124 Cr in AUM with a Direct TER of 1.14%."
+        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Low Risk] from Value Research, Rank 4 from CRISIL, and a 64/100 score from 1 Finance, managing \u20b99,124 Cr in AUM with a Direct TER of 1.17%."
       ],
-      "summary": "ICICI Prudential Small Cap Fund is an open-ended Small Cap mutual fund offered by ICICI Prudential Mutual Fund, benchmarked against the NIFTY Smallcap 250 TRI and seeking rapid capital appreciation through high-potential companies ranked 251st and beyond.\nUnder our multi-agency quantitative framework, the fund ranks #19 in the Small Cap peer category with a composite score of 57.6/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.34% CAGR, 1-year return of 3.77%, 5-year CAGR of 13.25% CAGR, since inception: 16.17% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 14.48% and a market Beta of 0.72, resulting in a Sharpe Ratio of 0.02 and Sortino Ratio of 0.03.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -1.24%, accompanied by an upside capture of 72% and downside capture of 81% (overall capture ratio: 0.89).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Low Risk] from Value Research, Rank 4 from CRISIL, and a 64/100 score from 1 Finance, managing \u20b99,124 Cr in AUM with a Direct TER of 1.14%.",
+      "summary": "ICICI Prudential Small Cap Fund is an open-ended Small Cap mutual fund offered by ICICI Prudential Mutual Fund, benchmarked against the NIFTY Smallcap 250 TRI and seeking rapid capital appreciation through high-potential companies ranked 251st and beyond.\nUnder our multi-agency quantitative framework, the fund ranks #19 in the Small Cap peer category with a composite score of 57.6/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.34% CAGR, 1-year return of 3.77%, 5-year CAGR of 13.25% CAGR, since inception: 16.17% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 14.48% and a market Beta of 0.72, resulting in a Sharpe Ratio of 0.02 and Sortino Ratio of 0.03.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -1.24%, accompanied by an upside capture of 72% and downside capture of 81% (overall capture ratio: 0.89).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Low Risk] from Value Research, Rank 4 from CRISIL, and a 64/100 score from 1 Finance, managing \u20b99,124 Cr in AUM with a Direct TER of 1.17%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -26243,7 +26243,7 @@
       "downside_capture": 88.16,
       "capture_ratio": 1.15,
       "max_drawdown_3y": 26.17,
-      "direct_ter": 1.03,
+      "direct_ter": 1.04,
       "regular_ter": 1.97,
       "morningstar_rating": 3,
       "morningstar_medalist": null,
@@ -26262,9 +26262,9 @@
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 13.34% CAGR, 1-year return of 20.73%, 5-year CAGR of 14.55% CAGR, since inception: 16.78% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 17.32% and a market Beta of 0.87, resulting in a Sharpe Ratio of 0.37 and Sortino Ratio of 0.50.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +4.50%, accompanied by an upside capture of 102% and downside capture of 88% (overall capture ratio: 1.15).",
-        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Above Average Risk] from Value Research, Rank 3 from CRISIL, and a 59/100 score from 1 Finance, managing \u20b96,120 Cr in AUM with a Direct TER of 1.03%."
+        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Above Average Risk] from Value Research, Rank 3 from CRISIL, and a 59/100 score from 1 Finance, managing \u20b96,120 Cr in AUM with a Direct TER of 1.04%."
       ],
-      "summary": "Aditya Birla Sun Life Small Cap Fund is an open-ended Small Cap mutual fund offered by Aditya Birla Sun Life Mutual Fund, benchmarked against the NIFTY Smallcap 250 TRI and seeking rapid capital appreciation through high-potential companies ranked 251st and beyond.\nUnder our multi-agency quantitative framework, the fund ranks #23 in the Small Cap peer category with a composite score of 53.4/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 13.34% CAGR, 1-year return of 20.73%, 5-year CAGR of 14.55% CAGR, since inception: 16.78% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 17.32% and a market Beta of 0.87, resulting in a Sharpe Ratio of 0.37 and Sortino Ratio of 0.50.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +4.50%, accompanied by an upside capture of 102% and downside capture of 88% (overall capture ratio: 1.15).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Above Average Risk] from Value Research, Rank 3 from CRISIL, and a 59/100 score from 1 Finance, managing \u20b96,120 Cr in AUM with a Direct TER of 1.03%.",
+      "summary": "Aditya Birla Sun Life Small Cap Fund is an open-ended Small Cap mutual fund offered by Aditya Birla Sun Life Mutual Fund, benchmarked against the NIFTY Smallcap 250 TRI and seeking rapid capital appreciation through high-potential companies ranked 251st and beyond.\nUnder our multi-agency quantitative framework, the fund ranks #23 in the Small Cap peer category with a composite score of 53.4/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 13.34% CAGR, 1-year return of 20.73%, 5-year CAGR of 14.55% CAGR, since inception: 16.78% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 17.32% and a market Beta of 0.87, resulting in a Sharpe Ratio of 0.37 and Sortino Ratio of 0.50.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +4.50%, accompanied by an upside capture of 102% and downside capture of 88% (overall capture ratio: 1.15).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Above Average Risk] from Value Research, Rank 3 from CRISIL, and a 59/100 score from 1 Finance, managing \u20b96,120 Cr in AUM with a Direct TER of 1.04%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -26848,8 +26848,8 @@
       "downside_capture": null,
       "capture_ratio": null,
       "max_drawdown_3y": null,
-      "direct_ter": 0.97,
-      "regular_ter": 2.57,
+      "direct_ter": 0.96,
+      "regular_ter": 2.56,
       "morningstar_rating": null,
       "morningstar_medalist": null,
       "valueresearch_rating": null,
@@ -26867,9 +26867,9 @@
         "As a relatively newly launched or seasoned scheme, full multi-year rolling CAGR track records are maturing over ongoing market cycles.",
         "Statistical risk parameters and annualized volatility are calibrating as the fund builds its historical trading series against the category benchmark.",
         "Active benchmark alpha and dual-market capture ratios (upside/downside) will compute once mandatory 36-month daily return histories conclude.",
-        "Across independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b91,154 Cr in AUM with a Direct TER of 0.97%."
+        "Across independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b91,154 Cr in AUM with a Direct TER of 0.96%."
       ],
-      "summary": "Groww Small Cap Fund is an open-ended Small Cap mutual fund offered by Groww Mutual Fund, benchmarked against the NIFTY Smallcap 250 TRI and seeking rapid capital appreciation through high-potential companies ranked 251st and beyond.\nUnder our multi-agency quantitative framework, the fund ranks #34 in the Small Cap peer category with a composite score of 0.0/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nAs a relatively newly launched or seasoned scheme, full multi-year rolling CAGR track records are maturing over ongoing market cycles.\nStatistical risk parameters and annualized volatility are calibrating as the fund builds its historical trading series against the category benchmark.\nActive benchmark alpha and dual-market capture ratios (upside/downside) will compute once mandatory 36-month daily return histories conclude.\nAcross independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b91,154 Cr in AUM with a Direct TER of 0.97%.",
+      "summary": "Groww Small Cap Fund is an open-ended Small Cap mutual fund offered by Groww Mutual Fund, benchmarked against the NIFTY Smallcap 250 TRI and seeking rapid capital appreciation through high-potential companies ranked 251st and beyond.\nUnder our multi-agency quantitative framework, the fund ranks #34 in the Small Cap peer category with a composite score of 0.0/100, placing it in WORST (Tier 5 - Lagging/Unproven).\nAs a relatively newly launched or seasoned scheme, full multi-year rolling CAGR track records are maturing over ongoing market cycles.\nStatistical risk parameters and annualized volatility are calibrating as the fund builds its historical trading series against the category benchmark.\nActive benchmark alpha and dual-market capture ratios (upside/downside) will compute once mandatory 36-month daily return histories conclude.\nAcross independent rating agencies, it is assigned Unrated from Morningstar, Unrated from Value Research, Unranked from CRISIL, and a N/A score from 1 Finance, managing \u20b91,154 Cr in AUM with a Direct TER of 0.96%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -28015,16 +28015,16 @@
       "one_finance_rank": "5/22",
       "advisorkhoj_volatility_rank": 9,
       "advisorkhoj_quartile": "Q2 (Moderate-Low)",
-      "aum_cr": 8979.93,
+      "aum_cr": 9958.75,
       "summary_lines": [
         "UTI Value Fund is an open-ended Value & Contra mutual fund offered by UTI Mutual Fund, benchmarked against the NIFTY 500 TRI and pursuing deep-value and contrarian opportunities trading at attractive valuations relative to intrinsic potential.",
         "Under our multi-agency quantitative framework, the fund ranks #18 in the Value & Contra peer category with a composite score of 54.9/100, placing it in Tier 3 - Average.",
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.95% CAGR, 1-year return of -2.59%, 5-year CAGR of 12.25% CAGR, since inception: 13.31% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 13.62% and a market Beta of 0.92, resulting in a Sharpe Ratio of 0.22 and Sortino Ratio of 0.30.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of +1.79%, accompanied by an upside capture of 102% and downside capture of 95% (overall capture ratio: 1.08).",
-        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Average Risk] from Value Research, Rank 4 from CRISIL, and a 71/100 score from 1 Finance, managing \u20b98,980 Cr in AUM with a Direct TER of 1.30%."
+        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Average Risk] from Value Research, Rank 4 from CRISIL, and a 71/100 score from 1 Finance, managing \u20b99,959 Cr in AUM with a Direct TER of 1.30%."
       ],
-      "summary": "UTI Value Fund is an open-ended Value & Contra mutual fund offered by UTI Mutual Fund, benchmarked against the NIFTY 500 TRI and pursuing deep-value and contrarian opportunities trading at attractive valuations relative to intrinsic potential.\nUnder our multi-agency quantitative framework, the fund ranks #18 in the Value & Contra peer category with a composite score of 54.9/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.95% CAGR, 1-year return of -2.59%, 5-year CAGR of 12.25% CAGR, since inception: 13.31% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 13.62% and a market Beta of 0.92, resulting in a Sharpe Ratio of 0.22 and Sortino Ratio of 0.30.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +1.79%, accompanied by an upside capture of 102% and downside capture of 95% (overall capture ratio: 1.08).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Average Risk] from Value Research, Rank 4 from CRISIL, and a 71/100 score from 1 Finance, managing \u20b98,980 Cr in AUM with a Direct TER of 1.30%.",
+      "summary": "UTI Value Fund is an open-ended Value & Contra mutual fund offered by UTI Mutual Fund, benchmarked against the NIFTY 500 TRI and pursuing deep-value and contrarian opportunities trading at attractive valuations relative to intrinsic potential.\nUnder our multi-agency quantitative framework, the fund ranks #18 in the Value & Contra peer category with a composite score of 54.9/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 9.95% CAGR, 1-year return of -2.59%, 5-year CAGR of 12.25% CAGR, since inception: 13.31% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 13.62% and a market Beta of 0.92, resulting in a Sharpe Ratio of 0.22 and Sortino Ratio of 0.30.\nRelative to its benchmark, the fund generates a Jensen's Alpha of +1.79%, accompanied by an upside capture of 102% and downside capture of 95% (overall capture ratio: 1.08).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Average Risk] from Value Research, Rank 4 from CRISIL, and a 71/100 score from 1 Finance, managing \u20b99,959 Cr in AUM with a Direct TER of 1.30%.",
       "summary_source": "quantitative-fallback"
     },
     {
@@ -28058,7 +28058,7 @@
       "downside_capture": 92.32,
       "capture_ratio": 0.94,
       "max_drawdown_3y": 17.98,
-      "direct_ter": 1.1,
+      "direct_ter": 1.11,
       "regular_ter": 2.23,
       "morningstar_rating": 3,
       "morningstar_medalist": null,
@@ -28077,9 +28077,9 @@
         "In terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.29% CAGR, 1-year return of -4.46%, 5-year CAGR of 14.05% CAGR, since inception: 14.09% CAGR.",
         "From a risk perspective, it displays an annualized volatility of 13.28% and a market Beta of 0.88, resulting in a Sharpe Ratio of 0.02 and Sortino Ratio of 0.03.",
         "Relative to its benchmark, the fund generates a Jensen's Alpha of -0.99%, accompanied by an upside capture of 87% and downside capture of 92% (overall capture ratio: 0.94).",
-        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Average Risk] from Value Research, Rank 5 from CRISIL, and a 73/100 score from 1 Finance, managing \u20b91,950 Cr in AUM with a Direct TER of 1.10%."
+        "Across independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Average Risk] from Value Research, Rank 5 from CRISIL, and a 73/100 score from 1 Finance, managing \u20b91,950 Cr in AUM with a Direct TER of 1.11%."
       ],
-      "summary": "Templeton India Value Fund is an open-ended Value & Contra mutual fund offered by Franklin Templeton Mutual Fund, benchmarked against the NIFTY 500 TRI and pursuing deep-value and contrarian opportunities trading at attractive valuations relative to intrinsic potential.\nUnder our multi-agency quantitative framework, the fund ranks #19 in the Value & Contra peer category with a composite score of 51.2/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.29% CAGR, 1-year return of -4.46%, 5-year CAGR of 14.05% CAGR, since inception: 14.09% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 13.28% and a market Beta of 0.88, resulting in a Sharpe Ratio of 0.02 and Sortino Ratio of 0.03.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -0.99%, accompanied by an upside capture of 87% and downside capture of 92% (overall capture ratio: 0.94).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Average Risk] from Value Research, Rank 5 from CRISIL, and a 73/100 score from 1 Finance, managing \u20b91,950 Cr in AUM with a Direct TER of 1.10%.",
+      "summary": "Templeton India Value Fund is an open-ended Value & Contra mutual fund offered by Franklin Templeton Mutual Fund, benchmarked against the NIFTY 500 TRI and pursuing deep-value and contrarian opportunities trading at attractive valuations relative to intrinsic potential.\nUnder our multi-agency quantitative framework, the fund ranks #19 in the Value & Contra peer category with a composite score of 51.2/100, placing it in Tier 3 - Average.\nIn terms of historical wealth compounding, the scheme has delivered a 3-year return of 7.29% CAGR, 1-year return of -4.46%, 5-year CAGR of 14.05% CAGR, since inception: 14.09% CAGR.\nFrom a risk perspective, it displays an annualized volatility of 13.28% and a market Beta of 0.88, resulting in a Sharpe Ratio of 0.02 and Sortino Ratio of 0.03.\nRelative to its benchmark, the fund generates a Jensen's Alpha of -0.99%, accompanied by an upside capture of 87% and downside capture of 92% (overall capture ratio: 0.94).\nAcross independent rating agencies, it is assigned 3\u2605 from Morningstar, 2\u2605 [Average Risk] from Value Research, Rank 5 from CRISIL, and a 73/100 score from 1 Finance, managing \u20b91,950 Cr in AUM with a Direct TER of 1.11%.",
       "summary_source": "quantitative-fallback"
     },
     {
