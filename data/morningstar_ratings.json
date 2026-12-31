@@ -1,8 +1,8 @@
 {
   "source": "api.moneycontrol.com/swiftapi/v1/mutualfunds/overview (Morningstar Rating)",
-  "total_isins": 528,
+  "total_isins": 529,
   "rated_count": 352,
-  "fetched_at": "2026-12-29T23:30:09Z",
+  "fetched_at": "2026-12-31T23:30:20Z",
   "ratings": {
     "INF00XX01747": {
       "isin": "INF00XX01747",
@@ -4755,6 +4755,15 @@
       "scheme_name": "Shriram Large & Mid Cap Fund Direct Growth",
       "nav_date": "",
       "category_name": "Large & Mid-Cap"
+    },
+    "INF2JJD01219": {
+      "isin": "INF2JJD01219",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": null,
+      "scheme_name": "Abakkus Dynamic Asset Allocation Fund Direct Growth",
+      "nav_date": "",
+      "category_name": "Dynamic Asset Allocation"
     }
   }
 }
