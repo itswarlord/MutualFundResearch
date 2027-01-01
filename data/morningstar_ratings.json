@@ -1,8 +1,8 @@
 {
   "source": "api.moneycontrol.com/swiftapi/v1/mutualfunds/overview (Morningstar Rating)",
-  "total_isins": 529,
-  "rated_count": 352,
-  "fetched_at": "2026-12-31T23:30:20Z",
+  "total_isins": 533,
+  "rated_count": 353,
+  "fetched_at": "2027-01-01T23:34:15Z",
   "ratings": {
     "INF00XX01747": {
       "isin": "INF00XX01747",
@@ -4764,6 +4764,42 @@
       "scheme_name": "Abakkus Dynamic Asset Allocation Fund Direct Growth",
       "nav_date": "",
       "category_name": "Dynamic Asset Allocation"
+    },
+    "INF740KA1A27": {
+      "isin": "INF740KA1A27",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": null,
+      "scheme_name": "DSP Contra Fund Direct Growth",
+      "nav_date": "",
+      "category_name": "Contra"
+    },
+    "INF917K01QA1": {
+      "isin": "INF917K01QA1",
+      "morningstar_rating": 3,
+      "is_active": "Y",
+      "aum_cr": 19099.83,
+      "scheme_name": "HSBC Small Cap Fund Fund Direct Growth",
+      "nav_date": "01 Jan, 2027",
+      "category_name": "Small-Cap"
+    },
+    "INF789F1AH18": {
+      "isin": "INF789F1AH18",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 4630.5,
+      "scheme_name": "UTI Balanced Hybrid Fund Direct Growth",
+      "nav_date": "01 Jan, 2027",
+      "category_name": "Balanced Allocation"
+    },
+    "INF223J013N7": {
+      "isin": "INF223J013N7",
+      "morningstar_rating": null,
+      "is_active": "Y",
+      "aum_cr": 110.52,
+      "scheme_name": "PGIM India Arbitrage Fund Direct Plan Growth",
+      "nav_date": "01 Jan, 2027",
+      "category_name": "Arbitrage Fund"
     }
   }
 }
